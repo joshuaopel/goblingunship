@@ -249,6 +249,14 @@
    "line": "DOUBLE POINTS! Our accountant just fainted.",
    "durationMs": 2200,
    "priority": 88
+  },
+  {
+   "event": "boss.raid",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.celebrate",
+   "line": "He's gone up top, folks! Watch the shadows \u2014 LOOK OUT BELOW!",
+   "durationMs": 2200,
+   "priority": 86
   }
  ],
  "alternateBarks": [
