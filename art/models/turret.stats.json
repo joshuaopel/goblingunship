@@ -1,0 +1,21 @@
+{
+ "slot": "turret",
+ "src": "turret.glb",
+ "tris_in": 11027,
+ "verts_in": 7693,
+ "textures": [
+  [
+   "Color_2849e435-aeb6-4709-a854-7237462d790f",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "turret"
+ ],
+ "size_units": 2.6,
+ "bytes": 154072
+}

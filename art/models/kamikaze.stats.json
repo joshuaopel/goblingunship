@@ -1,0 +1,21 @@
+{
+ "slot": "kamikaze",
+ "src": "kamikaze.glb",
+ "tris_in": 7670,
+ "verts_in": 5417,
+ "textures": [
+  [
+   "Color_57a61259-7f7f-443e-8689-60da468fe310",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2000,
+ "nodes": [
+  "kamikaze"
+ ],
+ "size_units": 1.7,
+ "bytes": 120796
+}

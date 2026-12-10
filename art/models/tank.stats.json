@@ -1,0 +1,21 @@
+{
+ "slot": "tank",
+ "src": "tank.glb",
+ "tris_in": 12542,
+ "verts_in": 17174,
+ "textures": [
+  [
+   "Color_c06188f7-ca02-4a5f-90a0-1696f26de85d",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3500,
+ "nodes": [
+  "tank"
+ ],
+ "size_units": 2.8,
+ "bytes": 288204
+}

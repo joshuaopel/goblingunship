@@ -1,0 +1,21 @@
+{
+ "slot": "mortar",
+ "src": "mortar.glb",
+ "tris_in": 9557,
+ "verts_in": 11792,
+ "textures": [
+  [
+   "Color_a78e4d7e-5ae0-4c5c-b3c3-0533ba6a92c2",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2500,
+ "nodes": [
+  "mortar"
+ ],
+ "size_units": 2.6,
+ "bytes": 206548
+}
