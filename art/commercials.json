@@ -1,0 +1,4 @@
+{
+  "how_to": "Ads listed here play before the built-in ones during the commercial break between levels. Fields: title, tag (tagline), and either video (a direct .mp4/.webm URL, plays up to maxSeconds, default 30) or img (an image URL; shown for duration seconds, default 5.5). Set muted:true to start a video silently. Players can skip after 1 second.",
+  "ads": []
+}

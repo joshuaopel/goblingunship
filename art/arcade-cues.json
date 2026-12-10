@@ -273,6 +273,30 @@
    "line": "GRAND THEFT GUNSHIP! I didn't see that. My lawyer didn't see that.",
    "durationMs": 2200,
    "priority": 88
+  },
+  {
+   "event": "fork",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.cardread",
+   "line": "Door number one or door number two, folks! One's got prizes. One's got... fewer explosions.",
+   "durationMs": 2200,
+   "priority": 80
+  },
+  {
+   "event": "ratings.prime",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.celebrate",
+   "line": "We're in PRIME TIME, baby! Sponsors, open those wallets!",
+   "durationMs": 2200,
+   "priority": 80
+  },
+  {
+   "event": "ratings.low",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.cardread",
+   "line": "Ratings are tanking! The producer's sending in some friends!",
+   "durationMs": 2200,
+   "priority": 80
   }
  ],
  "alternateBarks": [
