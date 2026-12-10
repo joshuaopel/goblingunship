@@ -23,3 +23,7 @@
 | lockgate | a037d2c5-ab90-4573-828c-48b6dc78ee4d | 80 | +X (wood gate face) | Second attempt; first task 092f4eff-1bde-4fd5-8f50-d8652eb0d8df billed 50 and had disconnected valve parts. Gate long axis Y; rotate to front-to-back during cleanup. |
 | power | a4e6ae54-51fb-461b-92ea-b99945ff999b | 50 | +X (lightning emblem) | Cropped left item from concept sheet; no visible problems in preview. |
 | shield | cdc84fa9-4b69-4496-95b9-1731897bf34a | 50 | +X (shield emblem) | Cropped middle item from concept sheet; thin cyan ring may need cleanup. |
+| repair | e1fd99d4-7370-4016-887d-de8a3d6c3bbf | 80 | +X (brass cross) | Cropped right item from concept sheet. Second attempt; first task 0d6334c0-6e36-4423-8b08-632cd7c78ac0 billed 50 and had holes through orb. |
+| bomb | 42232f99-2340-4107-9f00-3eaae5af42ee | 60 | radial (fuse on top) | Second attempt; first task 81758fec-db07-47a3-8b09-daaa2993a54a billed 40 and had an unlit white fuse. Final has glowing fuse but lacks small brass ring. |
+| env_copper_tank | 668ea647-e55d-40a5-ad73-f66b051f9ef2 | 60 | +X (porthole and ladder) | Second attempt; first task c02ec01c-7afd-4c60-b7a5-9ce6403061e7 billed 40. Final has stronger toy silhouette; ladder remains thin. |
+| env_copper_chimney | 20731b95-f36e-4fb3-a188-6821273c39ad | 40 | +X (round gauges) | Three integrated smokestacks on square iron base; no visible problems in preview. |
