@@ -599,42 +599,42 @@
     "items": [
       {
         "name": "floor_copper_a",
-        "status": "todo",
+        "status": "generated",
         "prompt": "riveted dark iron deck plates with copper seams and rust stains"
       },
       {
         "name": "floor_copper_b",
-        "status": "todo",
+        "status": "generated",
         "prompt": "copper grating over glowing orange furnace light, darker variant for rest areas"
       },
       {
         "name": "floor_moss_a",
-        "status": "todo",
+        "status": "generated",
         "prompt": "teal canal water with gentle ripples and floating lily pads"
       },
       {
         "name": "floor_moss_b",
-        "status": "todo",
+        "status": "generated",
         "prompt": "mossy flagstone paving with weeds between the stones"
       },
       {
         "name": "floor_slag_a",
-        "status": "todo",
+        "status": "generated",
         "prompt": "black basalt iron plates with thin glowing lava cracks"
       },
       {
         "name": "floor_slag_b",
-        "status": "todo",
+        "status": "generated",
         "prompt": "cooled slag crust, dark purple-grey with orange embers"
       },
       {
         "name": "edge_rail",
-        "status": "todo",
+        "status": "generated",
         "prompt": "512x128 horizontal strip: brass guard rail with rivets and yellow-black hazard stripe, tileable left-right"
       },
       {
         "name": "cloud_deck",
-        "status": "todo",
+        "status": "generated",
         "prompt": "soft lavender-white cloud tops seen from above, puffy, painterly"
       }
     ]
