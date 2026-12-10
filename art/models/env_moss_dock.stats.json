@@ -1,0 +1,21 @@
+{
+ "slot": "env_moss_dock",
+ "src": "env_moss_dock.glb",
+ "tris_in": 7548,
+ "verts_in": 10916,
+ "textures": [
+  [
+   "Color_b619b473-6a8f-4b96-98a5-16a6e01b4e9b",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1995,
+ "nodes": [
+  "env_moss_dock"
+ ],
+ "size_units": 6,
+ "bytes": 190108
+}

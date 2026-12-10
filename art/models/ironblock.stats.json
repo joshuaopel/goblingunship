@@ -2,10 +2,10 @@
  "slot": "ironblock",
  "src": "ironblock.glb",
  "tris_in": 7122,
- "verts_in": 4518,
+ "verts_in": 4632,
  "textures": [
   [
-   "Color_17d38582-0778-40c0-bacc-8ca021038a0f",
+   "Color_4e7222a9-1a6f-4327-aeb9-f0e416b8b44c",
    [
     512,
     512
@@ -17,5 +17,5 @@
   "ironblock"
  ],
  "size_units": 7.4,
- "bytes": 90464
+ "bytes": 98588
 }

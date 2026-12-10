@@ -1,0 +1,21 @@
+{
+ "slot": "env_moss_hut",
+ "src": "env_moss_hut.glb",
+ "tris_in": 11239,
+ "verts_in": 16033,
+ "textures": [
+  [
+   "Color_cf4508ca-eb4a-4a97-a316-cd9043ec1319",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2985,
+ "nodes": [
+  "env_moss_hut"
+ ],
+ "size_units": 7,
+ "bytes": 266656
+}

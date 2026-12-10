@@ -1,0 +1,21 @@
+{
+ "slot": "env_copper_gantry",
+ "src": "env_copper_gantry.glb",
+ "tris_in": 11148,
+ "verts_in": 17687,
+ "textures": [
+  [
+   "Color_d96e98cc-4ec5-4377-ae26-ff3c730be202",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2985,
+ "nodes": [
+  "env_copper_gantry"
+ ],
+ "size_units": 9,
+ "bytes": 284232
+}

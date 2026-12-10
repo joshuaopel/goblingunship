@@ -1,0 +1,21 @@
+{
+ "slot": "env_crates",
+ "src": "env_crates.glb",
+ "tris_in": 5868,
+ "verts_in": 4502,
+ "textures": [
+  [
+   "Color_6c5e4aed-bdad-42e2-b8e9-d012ef9e87f5",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1500,
+ "nodes": [
+  "env_crates"
+ ],
+ "size_units": 4,
+ "bytes": 116072
+}

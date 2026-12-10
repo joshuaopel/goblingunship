@@ -1,0 +1,21 @@
+{
+ "slot": "env_copper_shed",
+ "src": "env_copper_shed.glb",
+ "tris_in": 10878,
+ "verts_in": 17091,
+ "textures": [
+  [
+   "Color_b9503419-7580-46b6-82d3-c4cba9cb4e1a",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2941,
+ "nodes": [
+  "env_copper_shed"
+ ],
+ "size_units": 7,
+ "bytes": 268244
+}

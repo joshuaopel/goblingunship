@@ -1,0 +1,21 @@
+{
+ "slot": "env_moss_waterwheel",
+ "src": "env_moss_waterwheel.glb",
+ "tris_in": 10297,
+ "verts_in": 16500,
+ "textures": [
+  [
+   "Color_c3e51567-5bba-4ac1-aaac-bdb0e8a78054",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2939,
+ "nodes": [
+  "env_moss_waterwheel"
+ ],
+ "size_units": 7,
+ "bytes": 258496
+}

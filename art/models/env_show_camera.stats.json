@@ -1,0 +1,21 @@
+{
+ "slot": "env_show_camera",
+ "src": "env_show_camera.glb",
+ "tris_in": 11818,
+ "verts_in": 8917,
+ "textures": [
+  [
+   "Color_71e4f0ee-3848-47c2-8fe4-c873622aed54",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "env_show_camera"
+ ],
+ "size_units": 8,
+ "bytes": 178872
+}

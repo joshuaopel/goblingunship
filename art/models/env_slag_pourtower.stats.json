@@ -1,0 +1,21 @@
+{
+ "slot": "env_slag_pourtower",
+ "src": "env_slag_pourtower.glb",
+ "tris_in": 13896,
+ "verts_in": 10364,
+ "textures": [
+  [
+   "Color_fdb3c62e-18e9-45e3-90a4-99bbc6e4fca7",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3500,
+ "nodes": [
+  "env_slag_pourtower"
+ ],
+ "size_units": 12,
+ "bytes": 183012
+}

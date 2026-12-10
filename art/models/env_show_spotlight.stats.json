@@ -1,0 +1,21 @@
+{
+ "slot": "env_show_spotlight",
+ "src": "env_show_spotlight.glb",
+ "tris_in": 11582,
+ "verts_in": 9800,
+ "textures": [
+  [
+   "Color_5f078a76-b707-4750-b42a-290cadf79ab0",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "env_show_spotlight"
+ ],
+ "size_units": 10,
+ "bytes": 194820
+}

@@ -1,0 +1,21 @@
+{
+ "slot": "env_scrap_heap",
+ "src": "env_scrap_heap.glb",
+ "tris_in": 9407,
+ "verts_in": 14868,
+ "textures": [
+  [
+   "Color_33bd2871-434f-4db8-9406-e113a271875d",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2475,
+ "nodes": [
+  "env_scrap_heap"
+ ],
+ "size_units": 6,
+ "bytes": 240468
+}

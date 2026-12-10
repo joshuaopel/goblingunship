@@ -1,0 +1,21 @@
+{
+ "slot": "env_show_billboard",
+ "src": "env_show_billboard.glb",
+ "tris_in": 7619,
+ "verts_in": 10144,
+ "textures": [
+  [
+   "Color_45f87a5f-62b1-4422-a779-0e501f31dda3",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1998,
+ "nodes": [
+  "env_show_billboard"
+ ],
+ "size_units": 8,
+ "bytes": 178976
+}

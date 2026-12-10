@@ -1,0 +1,21 @@
+{
+ "slot": "env_slag_spire",
+ "src": "env_slag_spire.glb",
+ "tris_in": 9452,
+ "verts_in": 14177,
+ "textures": [
+  [
+   "Color_33b9193e-3494-4256-9675-fb31eb564173",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2474,
+ "nodes": [
+  "env_slag_spire"
+ ],
+ "size_units": 11,
+ "bytes": 237040
+}
