@@ -15,3 +15,7 @@
 | buggy | 5a4a79c4-17b9-42c8-a9e2-4ffb393f2f61 | 80 | +X (headlights) | Second attempt; first task ae64f378-a472-4a34-a46d-d0ee6fd64753 billed 40. Roll cage and tires still more realistic than concept art. |
 | railcart | c01ca979-2560-4098-bf4b-63b82e51f531 | 40 | -Y (cannon muzzle) | No rails; texture more realistic than concept art. |
 | popper | f6fb67f6-41ca-4ff7-9e0b-3e82b9c1b9ee | 40 | radial (four nozzles) | No distinct front; four nozzles confirmed from above. |
+| treads | cdc4f153-5a7e-4c31-95d3-070be8a7cfc9 | 30 | +X (spiked crusher roller) | No visible problems in preview. |
+| blimp | 07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd | 30 | +X (goblin face gondola) | Thin gondola suspension ropes may need trimming. |
+| ironblock | 17d38582-0778-40c0-bacc-8ca021038a0f | 80 | +X (hazard-striped long side) | Second attempt; first task cf3493e2-470e-4171-b30d-b80d18f3e286 billed 50 and was hollow. Solid block now; long axis X. |
+| hazblock | c50dd5d7-ce87-4adf-a6a7-45d5d42282f0 | 50 | +X (hazard-striped rock face) | Long axis Y in raw GLB; rotate to front-to-back during cleanup. |
