@@ -361,6 +361,16 @@ body.art-bomb #dBomb::before{content:'';width:62%;height:62%;background:url(art/
 .ldbar i.on:last-of-type{animation:blink .4s steps(1) infinite}
 .ldsub{font-family:Silkscreen,monospace;font-size:max(10px,calc(var(--u)*1.9));color:#f6e6b8cc}
 @media (prefers-reduced-motion:reduce){.ldbar i.on{animation:none!important}}
+/* ---- game-show segment banner ---- */
+#segBanner{left:50%;top:calc(var(--u)*12.5);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);opacity:0;scale:.6;rotate:-2deg;transition:opacity .15s,scale .18s cubic-bezier(.2,1.6,.4,1);
+  background:#120612e6;border:calc(var(--u)*.45) solid #000;box-shadow:0 0 0 calc(var(--u)*.4) var(--sc,#ffe14a),var(--off) var(--off) 0 calc(var(--u)*.4) #000;padding:calc(var(--u)*.7) calc(var(--u)*2.4) calc(var(--u)*.9);border-radius:calc(var(--u)*.8)}
+#segBanner.on{opacity:1;scale:1}
+#segBanner .sl{font-family:Silkscreen,monospace;font-size:max(9px,calc(var(--u)*1.6));color:#000;background:var(--sc,#ffe14a);padding:0 .5em;animation:blink 1s steps(1) infinite}
+#segBanner .st{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:calc(var(--u)*5);letter-spacing:.04em;color:var(--sc,#ffe14a);-webkit-text-stroke:calc(var(--u)*.25) #000;paint-order:stroke fill;line-height:1}
+#segBanner .ss{font-family:Bangers,Impact,sans-serif;font-size:max(11px,calc(var(--u)*2.2));letter-spacing:.05em;color:#fff}
+#segBanner div{width:100%;height:calc(var(--u)*.9);background:#000;border:1px solid #000}#segBanner i{display:block;height:100%;background:var(--sc,#ffe14a);width:100%}
+#box:has(#bossBar[style*="block"]) #segBanner{display:none}
+@media (prefers-reduced-motion:reduce){#segBanner .sl{animation:none}}
 /* dev-only cue preview (#cue-preview) */
 #cueDev{position:absolute;left:50%;top:calc(var(--u)*1);transform:translateX(-50%);z-index:9;display:none;flex-wrap:wrap;gap:4px;justify-content:center;max-width:96%;
   background:#000d;border:2px solid #ff4f9a;padding:6px;font-family:Silkscreen,monospace;font-size:11px;pointer-events:auto}
@@ -384,6 +394,7 @@ body[data-state=pause] #arcade{display:none}
   <div class="hud" id="lvl"></div>
   <div class="hud" id="score">0<small>BEST 0</small></div>
   <div class="hud" id="chain"></div>
+  <div class="hud" id="segBanner"><span class="sl">LIVE SEGMENT</span><b class="st"></b><span class="ss"></span><div><i></i></div></div>
   <div class="hud" id="bossBar"><span id="bossName"></span><div><i></i></div></div>
   <div class="hud" id="bombs">BOMBS<div class="row"></div><div id="meter"><i></i></div></div>
   <div class="hud" id="pow"></div>
@@ -521,6 +532,21 @@ function genBoss(lv,r){const chassis=pick(['walker','treads','blimp'],r);
  const pool=['sweep','spiral','shotgun','mortar','laser'].concat(chassis==='blimp'?[]:['smash']);const sh=shuffle(pool,r);
  const k=Math.min(4,2+(lv>2?1:0));
  return{chassis,name:'THE '+pick(ADJ,r)+' '+pick(NOUN[chassis],r),weapons:sh.slice(0,k),rage:sh[k]||sh[0],hp:130+lv*45};}
+/* Game-show segments: the host interrupts the level.
+   heat   — camera auto-scrolls over 2-3 low sections, points x2
+   bonus  — a relief section turns into a scrap-rain bonus round
+   double — one combat section pays double points */
+function showSegments(chunks,lv,r){const low=i=>chunks[i]&&chunks[i].plane==='low'&&!['launch','landing','arena'].includes(chunks[i].role);
+ const used=new Set(),out=[];const free=(a,b)=>{for(let i=a;i<=b;i++)if(!low(i)||used.has(i))return false;return true;};
+ const take=(a,b,kind)=>{for(let i=a;i<=b;i++){used.add(i);chunks[i].twist=kind;}out.push({kind,from:a,to:b});};
+ const tryHeat=()=>{for(let t=0;t<20;t++){const n=2+(r()*2|0),a=2+(r()*Math.max(1,chunks.length-4-n)|0);if(free(a,a+n-1)&&!used.has(a-1)&&!used.has(a+n)){take(a,a+n-1,'heat');return;}}
+  for(let a=2;a<chunks.length-2;a++)if(free(a,a)&&!used.has(a-1)&&!used.has(a+1)){take(a,a,'heat');return;}};
+ const tryOne=(kind,roles)=>{const c=chunks.map((_,i)=>i).filter(i=>low(i)&&!used.has(i)&&!used.has(i-1)&&!used.has(i+1)&&roles.includes(chunks[i].role));if(c.length)take(...[c[(r()*c.length)|0]].flatMap(i=>[i,i]),kind);};
+ tryHeat();
+ if(lv>=2)(r()<.5?tryOne('bonus',['relief']):tryOne('double',['crossing','pressure','nest','ambush']));
+ if(lv>=3&&r()<.6)tryOne(out.some(o=>o.kind==='bonus')?'double':'bonus',out.some(o=>o.kind==='bonus')?['crossing','pressure','nest','ambush']:['relief']);
+ if(lv>=4&&r()<.5)tryHeat();
+ return out;}
 function genLevel(run,lv){const s=levelSeed(run,lv),R={beat:rand(hash(s,'beats')),lay:rand(hash(s,'layout')),haz:rand(hash(s,'hazards')),loot:rand(hash(s,'loot')),wave:rand(hash(s,'waves')),boss:rand(hash(s,'boss'))};
  const beats=skyRuns(beatsFor(lv,R.beat),lv,rand(hash(s,'sky')));const RS=rand(hash(s,'skyhaz'));let inLane=MIDL,s0=0;const chunks=[];
  for(const[i,role]of beats.entries()){
@@ -539,7 +565,8 @@ function genLevel(run,lv){const s=levelSeed(run,lv),R={beat:rand(hash(s,'beats')
   const loot=lootT&&cand.length?{type:lootT,cell:pick(cand,R.loot)}:lootT&&role==='landing'?{type:lootT,cell:[1,1]}:null;
   chunks.push({index:i,role,plane:['climb','sky','dive'].includes(role)?role:'low',rows:g.rows,path:g.path,inLane,outLane:g.outLane,s0,len:H*8,hazards,loot,waves:squadFor(role,lv,R.wave)});
   s0+=H*8;inLane=g.outLane;}
- const plan={version:VERSION,run,level:lv,seed:s,biome:biomeOf(run,lv),chunks,boss:genBoss(lv,R.boss)};validate(plan);return plan;}
+ const twists=showSegments(chunks,lv,rand(hash(s,'twists')));
+ const plan={version:VERSION,run,level:lv,seed:s,biome:biomeOf(run,lv),chunks,twists,boss:genBoss(lv,R.boss)};validate(plan);return plan;}
 function validate(p){const ok=(c,m)=>{if(!c)throw Error(m)};
  p.chunks.forEach((c,i)=>{if(i)ok(p.chunks[i-1].outLane===c.inLane,'socket '+i);const s=reach(c.rows,[c.inLane,0]);
   ok(s.has((c.rows.length-1)*GW+c.outLane),'blocked exit '+i);if(c.loot)ok(s.has(c.loot.cell[1]*GW+c.loot.cell[0]),'loot '+i);});}
@@ -751,7 +778,8 @@ let chain=0,chainT=0,bestChain=0,rage=0,nextRage=30,freeze=0,flashA=0;
 let best=0;try{best=+localStorage.getItem('gg_best2')||0;}catch(e){}
 const pl={x:0,p:6,vx:0,vp:0,hull:3,inv:0,shield:false,power:1,bombs:2,toBomb:0,fireCd:0,bombCd:0,dead:false,mesh:null,shadow:null,bubble:null};
 const R=Math.random;
-const mult=()=>Math.min(8,1+Math.floor(chain/6));
+let seg=null,segDone=new Set();const SEGX=()=>seg&&(seg.kind==='heat'||seg.kind==='double')?2:1;
+const mult=()=>Math.min(8,1+Math.floor(chain/6))*SEGX();
 
 function shadowMesh(s){const m=mesh(G('Circle',1,10),MAT.shadow);m.rotation.x=-Math.PI/2;m.scale.setScalar(s);return m;}
 function rebuildHero(){if(pl.mesh)scene.remove(pl.mesh);pl.mesh=model('hero');pl.mesh.scale.setScalar(1.3);scene.add(pl.mesh);}
@@ -785,6 +813,17 @@ function skyDecor(B,c,cr,i){const s0=c.s0,len=c.len,zc=-(s0+len/2);
   const mat=new THREE.MeshBasicMaterial({map:deckTex,transparent:a<.99,opacity:a,depthWrite:a>.6});
   const geo=new THREE.PlaneGeometry(HALF*2+70,p1-p0+.05),pa=geo.attributes.position,uv=geo.attributes.uv;for(let v=0;v<uv.count;v++)uv.setXY(v,pa.getX(v)/18,(pa.getY(v)+(p0+p1)/2)/18);
   const d=mesh(geo,mat);d.rotation.x=-Math.PI/2;d.position.set(0,DECK_Y,-(p0+p1)/2);d.renderOrder=-1;stageG.add(d);}}
+ if(c.plane==='sky'||c.plane==='climb'||c.plane==='dive'){const nT=c.plane==='sky'?7+(cr()*4|0):4;
+  for(let k=0;k<nT;k++){const g=new THREE.Group(),side=cr()<.7?(cr()<.5?-1:1):0,x=side?side*(HALF*.55+cr()*HALF*.9):(cr()-.5)*HALF*1.4,p=s0+2+cr()*(len-4);
+   const top=DECK_Y+.8+cr()*2.4,base=DECK_Y-4;g.position.set(x,0,-p);const kind=cr();
+   if(B.id==='copper'){if(kind<.55){const n=1+(cr()*3|0);for(let j=0;j<n;j++){const r=.55+cr()*.35,h=top-base+(j?-(cr()*1.4):0),cx=(j-(n-1)/2)*1.5;
+      g.add(at(cyl(r,r*1.15,h,8,j%2?MAT.copperD:MAT.rust),cx,base+h/2,0),at(cyl(r+.15,r+.15,.35,8,MAT.brass),cx,base+h-.1,0),at(cyl(r*.7,r*.7,.1,8,MAT.black),cx,base+h+.08,0));skyFx.push({chim:1,x:x+cx,p,y:base+h+.4,t:cr()*2});}}
+    else{const r=1.6+cr()*.8;g.add(at(cyl(r,r,top-base,10,MAT.copper),0,(top+base)/2-.5,0),(o=>{o.scale.set(1,.55,1);return o;})(at(sph(r,MAT.copperD,1),0,top-.5,0)),at(cyl(r+.08,r+.08,.3,10,MAT.brass),0,top-.9,0),at(box(.5,.5,.5,MAT.glow),0,top+.3,0));}}
+   else if(B.id==='moss'){const w=2+cr()*1.2;g.add(at(box(w,top-base,w,MAT.stone),0,(top+base)/2-.6,0),at(cyl(.1,w*.85,1.8,4,MAT.moss),0,top+.3,0).rotateY(Math.PI/4),at(box(.5,.7,.12,MAT.glass),0,top-1.2,w/2+.01));
+    if(cr()<.5){g.add(at(cyl(.3,.3,1.4,6,MAT.ironD),w*.25,top+.6,0));skyFx.push({chim:1,x:x+w*.25,p,y:top+1.4,t:cr()*2});}}
+   else{if(kind<.6){const h=top-base+1;const sp=at(cyl(.05,1.4+cr()*.6,h,5,MAT.ironD),0,base+h/2,0);sp.rotation.y=cr()*3;g.add(sp,at(tor(1,.08,MAT.glow),0,top-.6,0).rotateX(Math.PI/2));}
+    else{g.add(at(box(2.2,top-base,2.2,MAT.ironD),0,(top+base)/2,0),at(box(3.2,.6,3.2,MAT.rust),0,top,0),at(cyl(.7,1,1,6,MAT.iron),0,top+.8,0),at(sph(.6,MAT.slag,0),0,top+1.2,0));skyFx.push({chim:1,x,p,y:top+1.6,t:cr()*2,hot:1});}}
+   stageG.add(g);}}
  const nC=c.plane==='sky'?9+(cr()*5|0):7;for(let k=0;k<nC;k++){const cl=new THREE.Group();const n=2+(cr()*3|0);
   for(let j=0;j<n;j++){const b=sph(1.6+cr()*1.6,cloudM,1);b.scale.y=.38;b.position.set((j-n/2)*1.9,cr()*.4,(cr()-.5)*1.6);cl.add(b);}
   const lift=c.plane==='sky'?DECK_Y+.3+cr()*1.4:DECK_Y+(cr()-.3)*5;cl.position.set((cr()-.5)*34,lift,-(s0+cr()*len));stageG.add(cl);skyFx.push({m:cl,drift:(cr()-.5)*.8});}
@@ -820,7 +859,7 @@ function decorate(bio,c,cr){const s0=c.s0,len=c.len,zc=-(s0+len/2);
 function resetLevel(){
  if(dyn)scene.remove(dyn);dyn=new THREE.Group();scene.add(dyn);
  buildStage();
- shots=[];pips=[];bits=[];enemies=[];forms=[];fx=[];teles=[];timers=[];pickups=[];hazards=[];strikes=[];boss=null;locked=false;camP=D-4;lvlT=0;lvlKills=0;shake=0;
+ shots=[];pips=[];bits=[];enemies=[];forms=[];fx=[];teles=[];timers=[];pickups=[];hazards=[];strikes=[];boss=null;locked=false;camP=D-4;lvlT=0;lvlKills=0;shake=0;seg=null;segDone=new Set();segUI(null);
  for(const p of pops)p.el.remove();pops=[];
  Object.assign(pl,{x:0,p:camP-D+7,vx:0,vp:0,inv:1.2,fireCd:0,bombCd:0,dead:false,alt:0});plHi=0;$('#box').classList.remove('sky');
  rebuildHero();if(!pl.shadow){pl.shadow=shadowMesh(1.3);pl.shadow.material=MAT.shadow.clone();scene.add(pl.shadow);pl.bubble=sph(1.9,MAT.shield,1);scene.add(pl.bubble);}
@@ -988,6 +1027,28 @@ function altSwitch(hi){noise(1.2,.18,hi?2400:900);$('#box').classList.toggle('sk
  for(const q of pips)if(!q.alt&&Math.hypot(q.x-pl.x,q.p-pl.p)<6.5)q.life=0;
  ring(pl.x,pl.p,13,0xffd080);boomFx(pl.x,pl.p,1,6);SFX.bomb();shake=Math.max(shake,.7);buzz(60);pl.inv=Math.max(pl.inv,.6);
  const pts=250*mult();score+=pts;pop('DIVE BOMB +'+pts,pl.x,pl.p+2,'#ffe14a',true);toast('DIVE BOMB!',true);}
+/* ---------- game-show segments (runtime) ---------- */
+const SEG_UI={heat:{t:"TURN UP THE HEAT!!",s:"Camera's rolling — keep up! POINTS x2",c:'#ff5a2a'},bonus:{t:"BONUS ROUND!",s:"Scrap from the sky — grab it all!",c:'#6ff6ff'},double:{t:"DOUBLE POINTS!",s:"Everything pays twice",c:'#ffe14a'}};
+function segUI(k,prog){const b=$('#segBanner');if(!b)return;if(!k){b.classList.remove('on');return;}const u=SEG_UI[k];b.style.setProperty('--sc',u.c);
+ if(b.dataset.k!==k){b.dataset.k=k;b.querySelector('.st').textContent=u.t;b.querySelector('.ss').textContent=u.s;b.classList.remove('on');void b.offsetWidth;}
+ b.classList.add('on');b.querySelector('i').style.width=Math.max(0,Math.min(1,prog))*100+'%';}
+function segTick(dt){if(!plan||!plan.twists)return;const c=chunkAt(camP+D*.35),idx=c?c.index:-1;
+ if(!seg){for(const tw of plan.twists){const k=tw.kind+tw.from;if(segDone.has(k)||idx<tw.from||idx>tw.to)continue;
+   const p0=plan.chunks[tw.from].s0,p1=plan.chunks[tw.to].s0+plan.chunks[tw.to].len;
+   seg={kind:tw.kind,key:k,p0,p1,t:0,spd:0,max:4.6+level*.45,hits0:pl.hull,score0:score,rain:0};segDone.add(k);
+   Cue.emit('twist.'+tw.kind);flashA=.35;SFX.rage();shake=Math.max(shake,.3);
+   if(tw.kind==='heat'){seg.spd=1.2;}
+   if(tw.kind==='bonus'){for(const t of['power','bomb','shield'])addPickup(t,(R()-.5)*HALF*1.4,camP+D*(.2+R()*.6),plHi);}
+   break;}}
+ if(!seg)return;seg.t+=dt;
+ if(seg.kind==='bonus'){seg.rain-=dt;if(seg.t<9&&seg.rain<=0){seg.rain=.06;const b=addBit('scrap',(R()-.5)*HALF*1.8,camP+D*(R()*.9-.1),14,(R()-.5)*2,(R()-.5)*2,-4);if(b)b.gold=1;}}
+ const prog=seg.kind==='bonus'?1-seg.t/9:1-(camP+D*.35-seg.p0)/(seg.p1-seg.p0);segUI(seg.kind,prog);
+ const over=seg.kind==='bonus'?seg.t>9.5:camP+D*.35>seg.p1;
+ if(over){let msg='',pts=0;
+  if(seg.kind==='heat'){const clean=pl.hull>=seg.hits0;pts=clean?2000*level:500*level;msg=clean?'HEAT SURVIVED! +'+pts.toLocaleString():'HEAT’S OFF! +'+pts.toLocaleString();}
+  else if(seg.kind==='bonus'){pts=1000*level;msg='BONUS BANKED! +'+pts.toLocaleString();}
+  else{msg='DOUBLE POINTS OVER';}
+  score+=pts;toast(msg);if(pts)pop(msg,pl.x,pl.p+3,'#ffe14a',true);seg=null;segUI(null);}}
 function hitPlayer(){if(pl.inv>0||pl.dead||state!=='play')return;
  if(pl.shield){pl.shield=false;pl.inv=1;SFX.clank();toast('SHIELD POP');Cue.emit('shield.pop');ring(pl.x,pl.p,6,0x6ff6ff);return;}
  pl.hull--;pl.inv=1.2;shake=.6;SFX.hurt();buzz(pl.hull<=0?[60,40,120]:45);if(pl.hull===2)Cue.emit('hull.damage');if(pl.hull===1)Cue.emit('hull.low');else if(pl.hull<=0)Cue.emit('run.death');boomFx(pl.x,pl.p,FLY,2.4);freeze=.12;flashA=.5;if(chain>5){toast('CHAIN BROKEN');Cue.emit('chain.broken');}chain=0;pl.power=Math.max(1,pl.power-1);
@@ -1070,9 +1131,12 @@ function update(dt){
   for(const c of covers){if(c.state>=2||pl.alt>.35)continue;const qx=Math.max(c.x-c.hw,Math.min(pl.x,c.x+c.hw)),qp=Math.max(c.p-c.hd,Math.min(pl.p,c.p+c.hd));
    const dx=pl.x-qx,dp=pl.p-qp,d=Math.hypot(dx,dp),r=.95;
    if(d<r){if(d>1e-4){pl.x=qx+dx/d*r;pl.p=qp+dp/d*r;}else{const ox=c.hw+r-Math.abs(pl.x-c.x),op=c.hd+r-Math.abs(pl.p-c.p);if(ox<op)pl.x+=Math.sign(pl.x-c.x||1)*ox;else pl.p+=Math.sign(pl.p-c.p||-1)*op;}}}
+  if(seg&&seg.kind==='heat'&&!locked){seg.spd=Math.min(seg.max,seg.spd+dt*.9);camP=Math.min(arenaP,camP+seg.spd*dt);if(camP>=arenaP){locked=true;startBoss();}}
   const band=camP-D+.6*2*D;
   if(!locked&&pl.p>band&&pl.vp>0){camP=Math.min(arenaP,camP+(pl.p-band));if(camP>=arenaP){locked=true;startBoss();}}
   const top=locked&&boss?Math.min(camP+D-3.5,boss.p-5):camP+D-3.5;pl.p=Math.max(camP-D+2.5,Math.min(top,pl.p));
+  if(seg&&seg.kind==='heat'&&pl.p<=camP-D+2.6&&pl.alt<.35){const c=coverAt(pl.x,pl.p,.9);if(c){pl.x+=Math.sign(pl.x-c.x||1)*14*dt;seg.pinned=(seg.pinned||0)+dt;}}
+  segTick(dt);
   pl.inv=Math.max(0,pl.inv-dt);pl.fireCd-=dt;pl.bombCd-=dt;
   if((K.Space||K.KeyJ||K.KeyZ||autofire||touch)&&pl.fireCd<=0){pl.fireCd=rage>0?.055:.1;
    for(const a of VOLLEY[Math.min(5,pl.power+(rage>0?1:0))])shots.push(mkShot(pl.x+a*3,pl.p+1.4,Math.sin(a)*44,Math.cos(a)*44));SFX.pew();}
@@ -1099,7 +1163,7 @@ function update(dt){
    if(!h.armed&&vis&&d<3.4&&!plHi){h.armed=1;h.t=.7;tele('ring',h.x,h.p,2.8,0,.7);SFX.warn();}
    if(h.armed){h.t-=dt;led.material.emissive.setHex(Math.sin(h.t*50)>0?0xffffff:0xff1000);if(h.t<=0){h.dead=1;dyn.remove(h.m);explodeAt(h.x,h.p,2.8,10,'mine');}}
    else led.material.emissive.setHex(Math.sin(lvlT*6)>0?0xff1000:0x300000);}}
- for(const f of skyFx){if(f.scroll)f.m.material.map.offset.y+=dt*.9*f.scroll;else if(f.steam){f.m.scale.x=f.m.scale.z=1+Math.sin(lvlT*3+f.x)*.08;if(R()<dt*2&&Math.abs(f.p-camP)<D)smoke(f.x,f.p,2+R()*6);}else f.m.position.x+=f.drift*dt;}
+ for(const f of skyFx){if(f.chim){f.t-=dt;if(f.t<=0&&Math.abs(f.p-camP)<D+4){f.t=.35+R()*.3;smoke(f.x+(R()-.5)*.4,f.p,f.y);}continue;}if(f.scroll)f.m.material.map.offset.y+=dt*.9*f.scroll;else if(f.steam){f.m.scale.x=f.m.scale.z=1+Math.sin(lvlT*3+f.x)*.08;if(R()<dt*2&&Math.abs(f.p-camP)<D)smoke(f.x,f.p,2+R()*6);}else f.m.position.x+=f.drift*dt;}
  // --- mortar strikes
  for(const s of strikes){s.t+=dt;const k=Math.min(1,s.t/s.dur);s.sh.position.set(s.fx+(s.x-s.fx)*k,1+Math.sin(k*Math.PI)*10,-(s.fp+(s.p-s.fp)*k));
   if(s.t>=s.dur&&!s.done){s.done=1;dyn.remove(s.sh);if(s.t<s.dur+.5)explodeAt(s.x,s.p,s.r,4,'mortar');}}
@@ -1185,7 +1249,7 @@ function update(dt){
   if(Math.abs(b.x)>HALF-b.r){b.x=Math.sign(b.x)*(HALF-b.r);b.vx=-b.vx*.7;}
   if(b.kind==='scrap'){const dx=pl.x-b.x,dp=pl.p-b.p,d=Math.hypot(dx,dp);
    if(!pl.dead&&b.t>.4&&d<7){const a=80/(d+.5);b.vx+=dx/d*a*dt;b.vp+=dp/d*a*dt;b.vx*=.95;b.vp*=.95;b.vy+=10*dt;}
-   if(!pl.dead&&b.t>.3&&d<1.2){b.life=0;collectScrap();}if(b.p<camP-D-3)b.life=0;}
+   if(!pl.dead&&b.t>.3&&d<1.2){b.life=0;collectScrap(b.gold);}if(b.p<camP-D-3)b.life=0;}
   b.m.position.set(b.x,b.y,-b.p);b.m.rotation.x+=b.spin*dt;b.m.rotation.z+=b.spin*.7*dt;}
  bits=bits.filter(b=>{if(b.life>0)return true;dyn.remove(b.m);return false;});
  // --- pickups
@@ -1206,7 +1270,7 @@ function mkShot(x,p,vx,vp){const m=box(.18,.18,1.3,rage>0?MAT.rageShot:MAT.cyan)
 function cull(a){return a.filter(o=>{if(o.life>0)return true;dyn.remove(o.m);return false;});}
 function spark(x,p){if(fx.length>200)return;const m=box(.25,.25,.25,new THREE.MeshBasicMaterial({color:0xfff0a0,transparent:true}));m.position.set(x,FLY,-p);dyn.add(m);fx.push({m,t:0,dur:.15,s0:1,s1:.2});}
 let plingN=0,plingT=0;
-function collectScrap(){score+=10*mult();pl.toBomb++;const now=performance.now();plingN=now-plingT<400?Math.min(plingN+1,16):0;plingT=now;SFX.pling(plingN);
+function collectScrap(gold){score+=(gold?60:10)*mult();pl.toBomb++;const now=performance.now();plingN=now-plingT<400?Math.min(plingN+1,16):0;plingT=now;SFX.pling(plingN);
  if(pl.toBomb>=40){pl.toBomb=0;if(pl.bombs<5){pl.bombs++;toast('BOMB +1');}else score+=300;}}
 
 /* ---------- Title attract ---------- */
@@ -1267,7 +1331,7 @@ let toastT=0;function toast(s,big){const t=$('#toast');t.textContent=s;t.classLi
 
 function drawRoute(cv,p){const H=p.chunks.reduce((a,c)=>a+c.rows.length,0);cv.width=GW;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#120a09';x.fillRect(0,0,GW,H);let y0=0;
  for(const c of p.chunks){c.rows.forEach((row,r)=>[...row].forEach((ch,l)=>{const y=H-1-(y0+r);
-   x.fillStyle=c.plane==='sky'?'#2a4a78':c.plane!=='low'?'#3a5a6a':ch==='X'?'#7a6a60':ch==='#'?'#b8582c':c.role==='relief'||c.role==='landing'?'#24301f':c.role==='gauntlet'?'#3a3010':c.role==='nest'||c.role==='pressure'?'#3a2420':c.role==='ambush'?'#2a1a30':'#2a2220';x.fillRect(l,y,1,1);}));
+   x.fillStyle=c.twist==='heat'&&ch==='.'?'#5a1a10':c.twist&&ch==='.'?'#4a4010':c.plane==='sky'?'#2a4a78':c.plane!=='low'?'#3a5a6a':ch==='X'?'#7a6a60':ch==='#'?'#b8582c':c.role==='relief'||c.role==='landing'?'#24301f':c.role==='gauntlet'?'#3a3010':c.role==='nest'||c.role==='pressure'?'#3a2420':c.role==='ambush'?'#2a1a30':'#2a2220';x.fillRect(l,y,1,1);}));
   for(const[l,r]of c.path){x.fillStyle='#6ff6ff44';x.fillRect(l,H-1-(y0+r),1,1);}
   for(const h of c.hazards){if(!h.cell)continue;x.fillStyle=h.type==='vent'?'#ffb52e':h.type==='flak'?'#ff8a2a':'#ff2020';x.fillRect(h.cell[0],H-1-(y0+h.cell[1]),1,1);}
   if(c.loot){x.fillStyle={repair:'#7cff6a',shield:'#6ff6ff',power:'#ff6a50',bomb:'#e0b04a'}[c.loot.type];x.fillRect(c.loot.cell[0],H-1-(y0+c.loot.cell[1]),1,1);}
@@ -1374,7 +1438,8 @@ function showCard(){state='card';cardT=0;show('card');const B=BIOMES[plan.biome]
  const n=k=>c.filter(x=>x.role===k).length,vents=c.reduce((a,x)=>a+x.hazards.filter(h=>h.type==='vent').length,0),mines=c.reduce((a,x)=>a+x.hazards.filter(h=>h.type==='mine').length,0);
  const units=c.reduce((a,x)=>a+(x.waves?x.waves.flat().length:0),0),elites=c.reduce((a,x)=>a+(x.waves?x.waves.flat().filter(u=>u.elite).length:0),0);
  const nForm=c.reduce((a,x)=>a+(x.waves?x.waves.flat().filter(u=>u.k==='form').length:0),0),sky=c.filter(x=>x.plane==='climb').length,flak=c.reduce((a,x)=>a+x.hazards.filter(h=>h.type==='flak').length,0);
- $('#cardInfo').innerHTML=`${c.length} SECTIONS · ${sky} SKY RUN${sky===1?'':'S'} · ${flak} FLAK<br>${nForm} FORMATIONS · ${units} ENEMY GROUPS${elites?' · '+elites+' ELITE':''}<br>${n('gauntlet')} GAUNTLET · ${n('nest')} NEST · ${n('ambush')} AMBUSH · ${vents} VENTS · ${mines} MINES<br>BOSS RIG: ${plan.boss.chassis.toUpperCase()} · ${plan.boss.weapons.join(' / ').toUpperCase()}`;
+ const segs=(plan.twists||[]).map(t=>({heat:'TURN UP THE HEAT',bonus:'BONUS ROUND',double:'DOUBLE POINTS'}[t.kind]));
+ $('#cardInfo').innerHTML=(segs.length?`<b style="color:#ff7a4a">TONIGHT'S SEGMENTS: ${segs.join(' · ')}</b><br>`:'')+`${c.length} SECTIONS · ${sky} SKY RUN${sky===1?'':'S'} · ${flak} FLAK<br>${nForm} FORMATIONS · ${units} ENEMY GROUPS${elites?' · '+elites+' ELITE':''}<br>${n('gauntlet')} GAUNTLET · ${n('nest')} NEST · ${n('ambush')} AMBUSH · ${vents} VENTS · ${mines} MINES<br>BOSS RIG: ${plan.boss.chassis.toUpperCase()} · ${plan.boss.weapons.join(' / ').toUpperCase()}`;
  drawRoute($('#cardCv'),plan);}
 function go(){if(state!=='card')return;camP=D-4;Object.assign(pl,{x:0,p:camP-D+7,vx:0,vp:0,inv:1.2});lvlT=0;state='play';show(null);if(level===1)Cue.emit('run.start');last=performance.now();toast(pick(["SCRAP 'EM ALL!",'NO BRAKES!','BURN IT DOWN!','MORE BOOM!','GOBLINS FLY!'],R));}
 function startRun(sd){audio();Cue.reset();runSeed=sd>>>0;$('#seed').value=runSeed;level=1;score=0;kills=0;runT=0;chain=0;bestChain=0;rage=0;nextRage=30;$('#box').classList.remove('rage');
@@ -1417,7 +1482,7 @@ function frame(t){requestAnimationFrame(frame);let dt=Math.min(.1,(t-last)/1000)
  Cue.tick(performance.now());draw(t);}
 
 runSeed=271828;$('#seed').value=runSeed;resize();resetLevel();show('title');loadTripo();Cue.setEnabled(Cue.enabled);Cue.load();addEventListener('hashchange',()=>{if(Cue.data&&location.hash==='#cue-preview'&&!$('#cueDev').classList.contains('on'))buildCueDev();});requestAnimationFrame(frame);
-window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{give(t){addPickup(t,pl.x,pl.p,plHi);},spawn(t,dx,dp,ex){return!!spawnEnemy(t,pl.x+dx,pl.p+dp,Object.assign({cd:.3,ph:'idle',n:0,minX:-8,maxX:8,dir:-1,tx:pl.x+dx,fire:1,spd:4,hidden:t==='popper'},ex||{}));},popper(){return enemies.find(e=>e.type==='popper'&&!e.dead);},enemyTypes(){return[...new Set(enemies.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).map(e=>e.type))];},plScreen(){const v=pl.mesh.getWorldPosition(new THREE.Vector3()).project(cam),r=$('#box').getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};},form(sh,n){spawnFormation(sh,n,plHi,false,Math.random);},formInfo(){const F=forms[forms.length-1];return F?{shape:F.shape,onScreen:F.members.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).length,alive:F.members.filter(e=>!e.dead).length}:null;},killForm(){const F=forms[forms.length-1];let k=0;for(const e of F.members)if(!e.dead){killEnemy(e);k++;}return k;},get score(){return score},get pickups(){return pickups.length},hit(){hitPlayer();},pip(x,p,vx,vp){addPip(x,p,vx,vp,false);},get pips(){return pips.length;}},get state(){return state},startRun,go,get pl(){return pl},get camP(){return camP},get boss(){return boss},get plan(){return plan},get level(){return level},K,update,genLevel,validate,get freeze(){return freeze},set freeze(v){freeze=v}};
+window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{give(t){addPickup(t,pl.x,pl.p,plHi);},seg(){return seg;},mult(){return mult();},segStart(k){segDone=new Set();const i=plan.chunks.findIndex(c=>c.plane==='low'&&c.index>1&&c.role!=='arena'&&c.role!=='landing');plan.twists=[{kind:k,from:i,to:i}];camP=Math.max(camP,plan.chunks[i].s0-D*.35+1);},spawn(t,dx,dp,ex){return!!spawnEnemy(t,pl.x+dx,pl.p+dp,Object.assign({cd:.3,ph:'idle',n:0,minX:-8,maxX:8,dir:-1,tx:pl.x+dx,fire:1,spd:4,hidden:t==='popper'},ex||{}));},popper(){return enemies.find(e=>e.type==='popper'&&!e.dead);},enemyTypes(){return[...new Set(enemies.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).map(e=>e.type))];},plScreen(){const v=pl.mesh.getWorldPosition(new THREE.Vector3()).project(cam),r=$('#box').getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};},form(sh,n){spawnFormation(sh,n,plHi,false,Math.random);},formInfo(){const F=forms[forms.length-1];return F?{shape:F.shape,onScreen:F.members.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).length,alive:F.members.filter(e=>!e.dead).length}:null;},killForm(){const F=forms[forms.length-1];let k=0;for(const e of F.members)if(!e.dead){killEnemy(e);k++;}return k;},get score(){return score},get pickups(){return pickups.length},hit(){hitPlayer();},pip(x,p,vx,vp){addPip(x,p,vx,vp,false);},get pips(){return pips.length;}},get state(){return state},startRun,go,get pl(){return pl},get camP(){return camP},get boss(){return boss},get plan(){return plan},get level(){return level},K,update,genLevel,validate,get freeze(){return freeze},set freeze(v){freeze=v}};
 }
 </script>
 </body>
