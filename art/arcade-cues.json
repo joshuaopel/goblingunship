@@ -225,6 +225,30 @@
    "priority": 70,
    "oncePerRun": false,
    "draftOnly": true
+  },
+  {
+   "event": "twist.heat",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.celebrate",
+   "line": "Let's TURN UP THE HEAT!!",
+   "durationMs": 2200,
+   "priority": 88
+  },
+  {
+   "event": "twist.bonus",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.cardread",
+   "line": "BONUS ROUND! It's raining scrap, folks! Grab it before the floor does!",
+   "durationMs": 2400,
+   "priority": 88
+  },
+  {
+   "event": "twist.double",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.wink",
+   "line": "DOUBLE POINTS! Our accountant just fainted.",
+   "durationMs": 2200,
+   "priority": 88
   }
  ],
  "alternateBarks": [

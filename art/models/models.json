@@ -3,7 +3,12 @@
   "hero": "hero.glb.json",
   "boiler": "boiler.glb.json",
   "wasp": "wasp.glb.json",
-  "walker": "walker.glb.json"
+  "walker": "walker.glb.json",
+  "dart": "dart.glb.json",
+  "kamikaze": "kamikaze.glb.json",
+  "turret": "turret.glb.json",
+  "tank": "tank.glb.json",
+  "mortar": "mortar.glb.json"
  },
  "note": "*.glb.json = a GLB packed as base64 (artifact hosting cannot serve .glb). Plain .glb paths also work when self-hosting."
 }

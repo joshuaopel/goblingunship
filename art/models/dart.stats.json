@@ -1,0 +1,21 @@
+{
+ "slot": "dart",
+ "src": "dart.glb",
+ "tris_in": 7721,
+ "verts_in": 11887,
+ "textures": [
+  [
+   "Color_cb6eeaca-f5e8-4a75-a416-338aa72f4ce9",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1789,
+ "nodes": [
+  "dart"
+ ],
+ "size_units": 2.0,
+ "bytes": 183404
+}
