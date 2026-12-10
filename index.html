@@ -694,13 +694,13 @@ const PROXY={
   for(const s of[-1,1])body.add(at(box(.3,2.2,2,MAT.iron),s*1.5,1.6,-3.4));g.userData={body,...w,bodyY:6};return g;}};
 const TPL={};
 /* per-model size trim after fitting to the proxy's bounds (the Scrap Hopper is slimmer than its proxy) */
-const GLB_SCALE={hero:1.22};
+const GLB_SCALE={hero:1.22,wasp:1.3};
 function model(k){const g=PROXY[k]();const tpl=TPL[k];if(!tpl)return g;
  const bb=new THREE.Box3().setFromObject(g),sz=bb.getSize(new THREE.Vector3());const c=tpl.clone(true);
  const cs=new THREE.Box3().setFromObject(c).getSize(new THREE.Vector3());c.scale.setScalar(Math.max(sz.x,sz.y,sz.z)/Math.max(cs.x,cs.y,cs.z,1e-3)*(GLB_SCALE[k]||1));
  const cb2=new THREE.Box3().setFromObject(c),ctr=cb2.getCenter(new THREE.Vector3());c.position.set(-ctr.x,bb.min.y-cb2.min.y,-ctr.z);
  const out=new THREE.Group();out.add(c);const ud=Object.assign({},g.userData);ud.rotor=c.getObjectByName('rotor')||null;ud.tail=c.getObjectByName('tailrotor')||null;
- for(const kk of['eye','ring','fuse'])ud[kk]=null;if(ud.body){/* keep proxy weak-point parts for readability */out.add(g);g.visible=false;}out.userData=ud;return out;}
+ for(const kk of['eye','ring','fuse'])ud[kk]=null;if(ud.body){out.add(g);g.visible=false;ud.glb=c;}out.userData=ud;return out;}
 /* Cleaned Tripo models: art/models/models.json maps slot -> file (written by tools/tripo_clean.py workflow).
    Missing list or a failed file = the procedural proxy stays. The preloader waits for every listed model. */
 /* PBR (MeshStandard) looks dark without an environment map; match the proxies' lit-flat look and keep the texture */
@@ -947,6 +947,8 @@ function updBoss(dt){const b=boss,u=b.m.userData,tempo=tempoB(),ch=b.def.chassis
  if(u.legs)u.legs.forEach((L,i)=>{L.rotation.x=Math.sin(b.walk*2+i*Math.PI)*.35;});
  if(u.body){u.body.position.y=(u.bodyY||3.4)+(ch==='blimp'?Math.sin(b.t*1.5)*.6:Math.abs(Math.sin(b.walk*2))*.25);u.body.position.x*=.8;}
  if(u.door)u.door.position.y+=((b.phase==='open'?(u.bodyY===6?-.6:2.6):(u.bodyY===6?-3.2:-.3))-u.door.position.y)*Math.min(1,dt*10);
+ if(u.glb){u.glb.position.y=(ch==='blimp'?Math.sin(b.t*1.5)*.6:Math.abs(Math.sin(b.walk*2))*.25);const hot=b.phase==='open'&&Math.sin(b.t*14)>-.2,hit=Math.abs(u.body?u.body.position.x:0)>.05;
+  u.glb.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&!o.name.endsWith('_ink')){if(o.userData.e0===undefined)o.userData.e0=o.material.emissive.getHex();o.material.emissive.setHex(hit?0xffffff:hot?0xff7a20:o.userData.e0);}});}
  const fm=u.fire&&u.fire.material;if(fm)fm.emissive.setHex(b.phase==='open'?(Math.sin(b.t*20)>0?0xffc040:0xff7a10):0x802000);
  if(Math.random()<dt*3)smoke(b.x+(R()-.5)*6,b.p+.8,9.5);
  if(ch==='blimp'&&b.phase!=='sweep'&&b.phase!=='laser'&&b.phase!=='smash')b.tx=Math.sin(b.t*.7+b.walk)*7;

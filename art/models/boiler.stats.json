@@ -1,0 +1,21 @@
+{
+ "slot": "boiler",
+ "src": "boiler.glb",
+ "tris_in": 15411,
+ "verts_in": 20201,
+ "textures": [
+  [
+   "Color_1a7d81ad-6323-44c7-bf7c-02dcb96689a9",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3970,
+ "nodes": [
+  "boiler"
+ ],
+ "size_units": 7.2,
+ "bytes": 336344
+}

@@ -1,0 +1,21 @@
+{
+ "slot": "wasp",
+ "src": "wasp.glb",
+ "tris_in": 9173,
+ "verts_in": 12917,
+ "textures": [
+  [
+   "Color_ed2bc34e-996a-4aff-aa10-a2fccf4ad01d",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2488,
+ "nodes": [
+  "wasp"
+ ],
+ "size_units": 2.2,
+ "bytes": 224956
+}

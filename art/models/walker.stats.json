@@ -1,0 +1,21 @@
+{
+ "slot": "walker",
+ "src": "walker.glb",
+ "tris_in": 28198,
+ "verts_in": 17832,
+ "textures": [
+  [
+   "Color_54f0ad5b-32e7-428c-9882-8819aabd78f0",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 12000,
+ "nodes": [
+  "walker"
+ ],
+ "size_units": 11.0,
+ "bytes": 398552
+}

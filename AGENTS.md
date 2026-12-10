@@ -59,3 +59,13 @@ art/p2/, art/*.png      2D UI/comic art — do not edit
 concepts/               concept images for image_to_model
 tools/                  Blender cleanup pipeline (tripo_clean.py, tripo_batch.py)
 ```
+
+## Environment art (priority 5, after enemies)
+
+`category: "environment"` requests are background set dressing placed beside the track, one kit per biome
+(Copperworks, Mosswater Locks, Slag Spire) plus shared and game-show props. Same rules as above. The billboard panel must
+stay blank; the game puts show art on it.
+
+`art/requests.json → textures` lists 2D seamless floor/edge tiles. These are not Tripo jobs: 512×512 PNG, seamless,
+straight top-down, flat light, no text, saved to `art/textures/<name>.png`. Make them with an image generator if you have one;
+otherwise leave them for Joshua.
