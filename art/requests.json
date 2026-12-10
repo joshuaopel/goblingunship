@@ -125,7 +125,7 @@
   {
    "slot": "barge",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.barge.png",
    "prompt": "Bellows Barge: wide flying copper hull with teal accordion bellows on top, two brass rotors, three lanterns on the front.",
@@ -134,13 +134,13 @@
    "game_size_units": 4.5,
    "raw_face_limit": 20000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "b0a05761-674e-4c32-a25b-cb38141765ef",
+   "credits": 50
   },
   {
    "slot": "vat",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.cover.vats.png",
    "prompt": "Two copper vats with bubbling orange tops on a shared iron base.",
@@ -149,8 +149,8 @@
    "game_size_units": 7.2,
    "raw_face_limit": 16000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "921e6b70-418e-461c-9744-6b503dc5dfe5",
+   "credits": 50
   },
   {
    "slot": "treads",
@@ -305,7 +305,7 @@
   {
    "slot": "buggy",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "text_to_model",
    "concept": null,
    "prompt": "Scrap Buggy: small goblin dune-buggy, rusty copper chassis, four chunky iron wheels, a brass swivel gun on top, glowing headlamp on the FRONT bumper, smoking exhaust pipe at the back. Seen from above it should read as a car. Chunky toy proportions, hand-painted steampunk, single object, no base, no ground.",
@@ -314,13 +314,13 @@
    "game_size_units": 2.6,
    "raw_face_limit": 10000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "5a4a79c4-17b9-42c8-a9e2-4ffb393f2f61",
+   "credits": 80
   },
   {
    "slot": "railcart",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "text_to_model",
    "concept": null,
    "prompt": "Rail Gun Cart: squat copper mining cart on four small iron wheels, carrying a round rusty turret with one long brass cannon barrel. Chunky toy proportions, hand-painted steampunk, single object, no rails, no base, no ground.",
@@ -329,13 +329,13 @@
    "game_size_units": 3.2,
    "raw_face_limit": 12000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "c01ca979-2560-4098-bf4b-63b82e51f531",
+   "credits": 40
   },
   {
    "slot": "popper",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "text_to_model",
    "concept": null,
    "prompt": "Hatch Popper: a round copper pop-up turret that rises out of a floor hatch: short cylinder body, domed top with four brass nozzles pointing out at angles, glowing orange ring around the middle. Chunky toy proportions, hand-painted steampunk, single object, no hatch, no ground.",
@@ -344,8 +344,8 @@
    "game_size_units": 2.4,
    "raw_face_limit": 10000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "f6fb67f6-41ca-4ff7-9e0b-3e82b9c1b9ee",
+   "credits": 40
   },
   {
    "slot": "env_copper_tank",
