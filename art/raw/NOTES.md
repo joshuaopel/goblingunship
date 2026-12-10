@@ -32,3 +32,7 @@
 | env_copper_gantry | d96e98cc-4ec5-4377-ae26-ff3c730be202 | 40 | +Y (hook side) | Thin hanging hook may need cleanup. |
 | env_moss_hut | cf4508ca-eb4a-4a97-a316-cd9043ec1319 | 40 | +X (door) | No visible problems in preview. |
 | env_moss_waterwheel | c3e51567-5bba-4ac1-aaac-bdb0e8a78054 | 40 | +X (wheel face) | Wheel reads clearly; half-filled drum-like center may need cleanup. |
+| env_moss_dock | b619b473-6a8f-4b96-98a5-16a6e01b4e9b | 40 | +X (rope-hung dock edge) | Barrel, bollards, and coiled rope integrated with dock; no visible problems in preview. |
+| env_slag_pourtower | fdb3c62e-18e9-45e3-90a4-99bbc6e4fca7 | 60 | +X (ladder and slag stream) | Second attempt; first task 838e6c0a-7484-4287-8e45-2dd7c1db88bd billed 40 and had detached lever. Check side basin connection during cleanup. |
+| env_slag_spire | 33b9193e-3494-4256-9675-fb31eb564173 | 40 | +X (orange porthole) | Integrated walkway ring; no visible problems in preview. |
+| env_scrap_heap | 33bd2871-434f-4db8-9406-e113a271875d | 40 | +X (gear face) | Clustered scrap is one pile; small peripheral bits may need trimming. |
