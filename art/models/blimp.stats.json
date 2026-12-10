@@ -1,11 +1,11 @@
 {
  "slot": "blimp",
  "src": "blimp.glb",
- "tris_in": 29736,
- "verts_in": 18799,
+ "tris_in": 28540,
+ "verts_in": 17061,
  "textures": [
   [
-   "Color_07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd",
+   "Color_f08e5091-1da7-4593-957f-781e12a1bba2",
    [
     512,
     512
@@ -17,5 +17,5 @@
   "blimp"
  ],
  "size_units": 12.0,
- "bytes": 405576
+ "bytes": 365452
 }
