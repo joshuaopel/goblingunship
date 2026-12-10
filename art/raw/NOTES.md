@@ -19,3 +19,7 @@
 | blimp | 07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd | 30 | +X (goblin face gondola) | Thin gondola suspension ropes may need trimming. |
 | ironblock | 17d38582-0778-40c0-bacc-8ca021038a0f | 80 | +X (hazard-striped long side) | Second attempt; first task cf3493e2-470e-4171-b30d-b80d18f3e286 billed 50 and was hollow. Solid block now; long axis X. |
 | hazblock | c50dd5d7-ce87-4adf-a6a7-45d5d42282f0 | 50 | +X (hazard-striped rock face) | Long axis Y in raw GLB; rotate to front-to-back during cleanup. |
+| repair | e1fd99d4-7370-4016-887d-de8a3d6c3bbf | 80 | +X (brass cross) | Cropped right item from concept sheet. Second attempt; first task 0d6334c0-6e36-4423-8b08-632cd7c78ac0 billed 50 and had holes through orb. |
+| bomb | 42232f99-2340-4107-9f00-3eaae5af42ee | 60 | radial (fuse on top) | Second attempt; first task 81758fec-db07-47a3-8b09-daaa2993a54a billed 40 and had an unlit white fuse. Final has glowing fuse but lacks small brass ring. |
+| env_copper_tank | 668ea647-e55d-40a5-ad73-f66b051f9ef2 | 60 | +X (porthole and ladder) | Second attempt; first task c02ec01c-7afd-4c60-b7a5-9ce6403061e7 billed 40. Final has stronger toy silhouette; ladder remains thin. |
+| env_copper_chimney | 20731b95-f36e-4fb3-a188-6821273c39ad | 40 | +X (round gauges) | Three integrated smokestacks on square iron base; no visible problems in preview. |
