@@ -50,7 +50,7 @@
   {
    "slot": "dart",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "text_to_model",
    "concept": null,
    "prompt": "Small fast goblin fighter plane, about half the size of the Wasp: short copper fuselage, wide teal swept wings, brass tail fin, red eye lamp on the nose, tiny glowing exhaust at the back. Chunky toy proportions, hand-painted steampunk style, thick readable shapes.",
@@ -59,13 +59,13 @@
    "game_size_units": 2.0,
    "raw_face_limit": 8000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "cb6eeaca-f5e8-4a75-a416-338aa72f4ce9",
+   "credits": 80
   },
   {
    "slot": "kamikaze",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.kamikaze.png",
    "prompt": "Black iron barrel bomb with grinning face, lit striped fuse, little propeller on top, side fins.",
@@ -74,13 +74,13 @@
    "game_size_units": 1.7,
    "raw_face_limit": 8000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "57a61259-7f7f-443e-8689-60da468fe310",
+   "credits": 50
   },
   {
    "slot": "turret",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.turret.png",
    "prompt": "Pipe turret: dark base, copper dome head, long brass horn barrel, glowing collar.",
@@ -89,13 +89,13 @@
    "game_size_units": 2.6,
    "raw_face_limit": 12000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "2849e435-aeb6-4709-a854-7237462d790f",
+   "credits": 50
   },
   {
    "slot": "tank",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.tank.png",
    "prompt": "Goblin tank: two chunky treads, copper hull, striped dome turret with twin brass barrels, smokestack.",
@@ -104,13 +104,13 @@
    "game_size_units": 2.8,
    "raw_face_limit": 14000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "c06188f7-ca02-4a5f-90a0-1696f26de85d",
+   "credits": 50
   },
   {
    "slot": "mortar",
    "priority": 2,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.mortar.png",
    "prompt": "Stubby iron mortar tube angled up on a round stone base.",
@@ -119,8 +119,8 @@
    "game_size_units": 2.6,
    "raw_face_limit": 10000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "a78e4d7e-5ae0-4c5c-b3c3-0533ba6a92c2",
+   "credits": 50
   },
   {
    "slot": "barge",
