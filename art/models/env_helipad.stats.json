@@ -1,0 +1,21 @@
+{
+ "slot": "env_helipad",
+ "src": "env_helipad.glb",
+ "tris_in": 7254,
+ "verts_in": 11567,
+ "textures": [
+  [
+   "Color_184d3f76-c53f-4d78-92cc-c13947953f3c",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2495,
+ "nodes": [
+  "env_helipad"
+ ],
+ "size_units": 8,
+ "bytes": 214564
+}

@@ -588,67 +588,73 @@
     {
       "slot": "pilot_rivet",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "image_to_model",
       "concept": "art/raw/concepts/pilot_rivet.png",
       "prompt": "Goblin pilot Rivet from the existing comic art: goggles, orange scarf, teal leather jacket, big head, short legs, A-pose, feet apart. Rigged Tripo biped with idle, run, shoot, hurt, fall baked in place. Use the raw GLB as-is; do not decimate or re-export.",
       "raw_face_limit": 8000,
       "tripo_task_id": "90ca1ea0-03c6-4582-a0c1-002a4d0b0d3c",
-      "credits": 250
+      "credits": 250,
+      "feedback": "In game."
     },
     {
       "slot": "grunt_goblin",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "image_to_model",
       "concept": "art/raw/concepts/grunt_goblin.png",
       "prompt": "Enemy goblin foot soldier with scrap helmet and chunky blunderbuss, same comic style as Rivet. Rigged Tripo biped with idle, run, shoot, hurt, fall baked in place. Use the raw GLB as-is; do not decimate or re-export.",
       "raw_face_limit": 8000,
       "tripo_task_id": "0476b8e2-5253-4d42-a86b-6e16fce02475",
-      "credits": 250
+      "credits": 250,
+      "feedback": "In game."
     },
     {
       "slot": "chopper_rival_a",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "prompt": "Scattershot stealable gunship: twin thick front barrels, green and brass livery, chunky side rotors, hand-painted steampunk comic style matching the hero.",
       "raw_face_limit": 12000,
       "tripo_task_id": "caf6b757-ebc8-49eb-83f6-4471d0422386",
-      "credits": 90
+      "credits": 90,
+      "feedback": "In game."
     },
     {
       "slot": "chopper_rival_b",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "prompt": "Lampwick stealable gunship: oversized front lens cannon, purple and copper livery, chunky side rotors, hand-painted steampunk comic style matching the hero.",
       "raw_face_limit": 12000,
       "tripo_task_id": "e59f019c-9d46-4c18-9148-c74ea360850c",
-      "credits": 40
+      "credits": 40,
+      "feedback": "In game."
     },
     {
       "slot": "env_helipad",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "category": "environment",
       "prompt": "Flat round riveted landing pad, 8 game units across, bold yellow and black hazard ring and chunky lights on top.",
       "raw_face_limit": 12000,
       "game_size_units": 8,
       "tripo_task_id": "184d3f76-c53f-4d78-92cc-c13947953f3c",
-      "credits": 80
+      "credits": 80,
+      "feedback": "In game."
     },
     {
       "slot": "env_hangar",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "category": "environment",
       "prompt": "Open-front corrugated hangar, broad patched roof, front +X in Blender Z-up.",
       "raw_face_limit": 12000,
       "tripo_task_id": "2c3d96bc-bf34-4111-881f-b52320ba7b77",
-      "credits": 40
+      "credits": 40,
+      "feedback": "In game."
     }
   ],
   "done": [

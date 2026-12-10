@@ -25,6 +25,10 @@ from mathutils import Vector, Matrix
 # Triangle budgets and longest-side sizes (game units) per ASSETS slot.
 SLOTS = {
     'hero':      dict(tris=7000, size=4.6, rotor=0.14),
+    'chopper_rival_a': dict(tris=7000, size=4.6, rotor=0.14),
+    'chopper_rival_b': dict(tris=7000, size=4.6, rotor=0.14),
+    'env_helipad': dict(tris=2500, size=8),
+    'env_hangar': dict(tris=3000, size=10),
     'dart':      dict(tris=1800, size=2.0),
     'buggy':     dict(tris=2500, size=2.6),
     'railcart':  dict(tris=3000, size=3.2),

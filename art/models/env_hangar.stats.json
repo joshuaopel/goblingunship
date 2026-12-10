@@ -1,0 +1,21 @@
+{
+ "slot": "env_hangar",
+ "src": "env_hangar.glb",
+ "tris_in": 10984,
+ "verts_in": 17229,
+ "textures": [
+  [
+   "Color_2c3d96bc-bf34-4111-881f-b52320ba7b77",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2995,
+ "nodes": [
+  "env_hangar"
+ ],
+ "size_units": 10,
+ "bytes": 262376
+}
