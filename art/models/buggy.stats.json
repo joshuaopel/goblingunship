@@ -1,0 +1,21 @@
+{
+ "slot": "buggy",
+ "src": "buggy.glb",
+ "tris_in": 9544,
+ "verts_in": 15016,
+ "textures": [
+  [
+   "Color_5a4a79c4-17b9-42c8-a9e2-4ffb393f2f61",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2475,
+ "nodes": [
+  "buggy"
+ ],
+ "size_units": 2.6,
+ "bytes": 230680
+}

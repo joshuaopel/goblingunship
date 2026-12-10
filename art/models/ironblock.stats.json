@@ -1,0 +1,21 @@
+{
+ "slot": "ironblock",
+ "src": "ironblock.glb",
+ "tris_in": 7122,
+ "verts_in": 4518,
+ "textures": [
+  [
+   "Color_17d38582-0778-40c0-bacc-8ca021038a0f",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1998,
+ "nodes": [
+  "ironblock"
+ ],
+ "size_units": 7.4,
+ "bytes": 90464
+}

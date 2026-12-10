@@ -1,0 +1,21 @@
+{
+ "slot": "popper",
+ "src": "popper.glb",
+ "tris_in": 9186,
+ "verts_in": 11835,
+ "textures": [
+  [
+   "Color_f6fb67f6-41ca-4ff7-9e0b-3e82b9c1b9ee",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2495,
+ "nodes": [
+  "popper"
+ ],
+ "size_units": 2.4,
+ "bytes": 197968
+}

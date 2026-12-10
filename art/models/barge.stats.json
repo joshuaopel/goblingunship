@@ -1,0 +1,21 @@
+{
+ "slot": "barge",
+ "src": "barge.glb",
+ "tris_in": 18726,
+ "verts_in": 27226,
+ "textures": [
+  [
+   "Color_b0a05761-674e-4c32-a25b-cb38141765ef",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 4994,
+ "nodes": [
+  "barge"
+ ],
+ "size_units": 4.5,
+ "bytes": 399948
+}

@@ -1,0 +1,21 @@
+{
+ "slot": "railcart",
+ "src": "railcart.glb",
+ "tris_in": 10978,
+ "verts_in": 16957,
+ "textures": [
+  [
+   "Color_c01ca979-2560-4098-bf4b-63b82e51f531",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2986,
+ "nodes": [
+  "railcart"
+ ],
+ "size_units": 3.2,
+ "bytes": 277828
+}

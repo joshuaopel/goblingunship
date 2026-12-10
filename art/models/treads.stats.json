@@ -1,0 +1,21 @@
+{
+ "slot": "treads",
+ "src": "treads.glb",
+ "tris_in": 29000,
+ "verts_in": 18420,
+ "textures": [
+  [
+   "Color_cdc4f153-5a7e-4c31-95d3-070be8a7cfc9",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 12000,
+ "nodes": [
+  "treads"
+ ],
+ "size_units": 11.0,
+ "bytes": 403856
+}

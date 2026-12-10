@@ -1,0 +1,21 @@
+{
+ "slot": "hazblock",
+ "src": "hazblock.glb",
+ "tris_in": 9076,
+ "verts_in": 6396,
+ "textures": [
+  [
+   "Color_c50dd5d7-ce87-4adf-a6a7-45d5d42282f0",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2499,
+ "nodes": [
+  "hazblock"
+ ],
+ "size_units": 7.0,
+ "bytes": 138100
+}

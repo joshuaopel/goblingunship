@@ -1,0 +1,21 @@
+{
+ "slot": "vat",
+ "src": "vat.glb",
+ "tris_in": 14732,
+ "verts_in": 18661,
+ "textures": [
+  [
+   "Color_921e6b70-418e-461c-9744-6b503dc5dfe5",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3991,
+ "nodes": [
+  "vat"
+ ],
+ "size_units": 7.2,
+ "bytes": 313880
+}

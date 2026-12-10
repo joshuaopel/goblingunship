@@ -8,7 +8,16 @@
   "kamikaze": "kamikaze.glb.json",
   "turret": "turret.glb.json",
   "tank": "tank.glb.json",
-  "mortar": "mortar.glb.json"
+  "mortar": "mortar.glb.json",
+  "barge": "barge.glb.json",
+  "vat": "vat.glb.json",
+  "buggy": "buggy.glb.json",
+  "railcart": "railcart.glb.json",
+  "popper": "popper.glb.json",
+  "treads": "treads.glb.json",
+  "blimp": "blimp.glb.json",
+  "ironblock": "ironblock.glb.json",
+  "hazblock": "hazblock.glb.json"
  },
  "note": "*.glb.json = a GLB packed as base64 (artifact hosting cannot serve .glb). Plain .glb paths also work when self-hosting."
 }
