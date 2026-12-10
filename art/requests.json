@@ -215,7 +215,7 @@
     {
       "slot": "pillar",
       "priority": 3,
-      "status": "todo",
+      "status": "generated",
       "mode": "image_to_model",
       "concept": "concepts/concept.cover.pillar.png",
       "prompt": "Mossy stone lock pillar with gold trim and keyhole medallion.",
@@ -224,13 +224,13 @@
       "game_size_units": 7.2,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "ff767bcc-0438-4d94-906d-8cd1463857a4",
+      "credits": 50
     },
     {
       "slot": "lockgate",
       "priority": 3,
-      "status": "todo",
+      "status": "generated",
       "mode": "image_to_model",
       "concept": "concepts/concept.cover.lockgate.png",
       "prompt": "Wooden canal lock gate in teal stone posts with a red wheel valve on top.",
@@ -239,13 +239,13 @@
       "game_size_units": 7.3,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "a037d2c5-ab90-4573-828c-48b6dc78ee4d",
+      "credits": 80
     },
     {
       "slot": "power",
       "priority": 4,
-      "status": "todo",
+      "status": "generated",
       "mode": "image_to_model",
       "concept": "concepts/concept.pickups.png",
       "prompt": "Pickup: red orb with lightning bolt and brass wings. Crop the LEFT item from the sheet before sending to Tripo.",
@@ -254,13 +254,13 @@
       "game_size_units": 1.6,
       "raw_face_limit": 8000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "a4e6ae54-51fb-461b-92ea-b99945ff999b",
+      "credits": 50
     },
     {
       "slot": "shield",
       "priority": 4,
-      "status": "todo",
+      "status": "generated",
       "mode": "image_to_model",
       "concept": "concepts/concept.pickups.png",
       "prompt": "Pickup: teal orb with shield emblem and cyan ring. Crop the MIDDLE item.",
@@ -269,8 +269,8 @@
       "game_size_units": 1.7,
       "raw_face_limit": 8000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "cdc84fa9-4b69-4496-95b9-1731897bf34a",
+      "credits": 50
     },
     {
       "slot": "repair",

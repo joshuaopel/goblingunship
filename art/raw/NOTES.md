@@ -19,3 +19,7 @@
 | blimp | 07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd | 30 | +X (goblin face gondola) | Thin gondola suspension ropes may need trimming. |
 | ironblock | 17d38582-0778-40c0-bacc-8ca021038a0f | 80 | +X (hazard-striped long side) | Second attempt; first task cf3493e2-470e-4171-b30d-b80d18f3e286 billed 50 and was hollow. Solid block now; long axis X. |
 | hazblock | c50dd5d7-ce87-4adf-a6a7-45d5d42282f0 | 50 | +X (hazard-striped rock face) | Long axis Y in raw GLB; rotate to front-to-back during cleanup. |
+| pillar | ff767bcc-0438-4d94-906d-8cd1463857a4 | 50 | +X (keyhole medallion) | No visible problems in preview. |
+| lockgate | a037d2c5-ab90-4573-828c-48b6dc78ee4d | 80 | +X (wood gate face) | Second attempt; first task 092f4eff-1bde-4fd5-8f50-d8652eb0d8df billed 50 and had disconnected valve parts. Gate long axis Y; rotate to front-to-back during cleanup. |
+| power | a4e6ae54-51fb-461b-92ea-b99945ff999b | 50 | +X (lightning emblem) | Cropped left item from concept sheet; no visible problems in preview. |
+| shield | cdc84fa9-4b69-4496-95b9-1731897bf34a | 50 | +X (shield emblem) | Cropped middle item from concept sheet; thin cyan ring may need cleanup. |
