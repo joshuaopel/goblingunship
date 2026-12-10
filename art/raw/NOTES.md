@@ -10,3 +10,7 @@
 | turret | 2849e435-aeb6-4709-a854-7237462d790f | 50 | +Y (horn muzzle) | No visible problems in preview. |
 | tank | c06188f7-ca02-4a5f-90a0-1696f26de85d | 50 | +X (twin barrels) | No visible problems in preview. |
 | mortar | a78e4d7e-5ae0-4c5c-b3c3-0533ba6a92c2 | 50 | +X (tilted muzzle) | Integrated stone footing follows concept; no separate ground plane. |
+| treads | cdc4f153-5a7e-4c31-95d3-070be8a7cfc9 | 30 | +X (spiked crusher roller) | No visible problems in preview. |
+| blimp | 07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd | 30 | +X (goblin face gondola) | Thin gondola suspension ropes may need trimming. |
+| ironblock | 17d38582-0778-40c0-bacc-8ca021038a0f | 80 | +X (hazard-striped long side) | Second attempt; first task cf3493e2-470e-4171-b30d-b80d18f3e286 billed 50 and was hollow. Solid block now; long axis X. |
+| hazblock | c50dd5d7-ce87-4adf-a6a7-45d5d42282f0 | 50 | +X (hazard-striped rock face) | Long axis Y in raw GLB; rotate to front-to-back during cleanup. |
