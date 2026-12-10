@@ -36,3 +36,7 @@
 | env_slag_pourtower | fdb3c62e-18e9-45e3-90a4-99bbc6e4fca7 | 60 | +X (ladder and slag stream) | Second attempt; first task 838e6c0a-7484-4287-8e45-2dd7c1db88bd billed 40 and had detached lever. Check side basin connection during cleanup. |
 | env_slag_spire | 33b9193e-3494-4256-9675-fb31eb564173 | 40 | +X (orange porthole) | Integrated walkway ring; no visible problems in preview. |
 | env_scrap_heap | 33bd2871-434f-4db8-9406-e113a271875d | 40 | +X (gear face) | Clustered scrap is one pile; small peripheral bits may need trimming. |
+| env_crates | 6c5e4aed-bdad-42e2-b8e9-d012ef9e87f5 | 60 | +X (striped crate faces) | Second attempt; first task 1bb31a53-d6ab-42cd-b70c-6628e27a03ca billed 40 and had letter-like marks. Final has hazard stripes and no visible text. |
+| env_show_camera | 71e4f0ee-3848-47c2-8fe4-c873622aed54 | 60 | diagonal +X/-Y (camera lens) | Second attempt; first task 6dfd6b5d-c765-4f87-8e50-63b328fd56a7 billed 40 and put lettering in lens. Final has blank lens and red bulb; attached cable loops beside base. |
+| env_show_spotlight | 5f078a76-b707-4750-b42a-290cadf79ab0 | 60 | +X (two lamp lenses) | Second attempt; first task a0787a78-841b-4f16-90fe-fd0e9f3514b5 billed 40 and had extra figure. Final has empty platform. |
+| env_show_billboard | 45f87a5f-62b1-4422-a779-0e501f31dda3 | 40 | +X (blank copper panel) | Panel is blank and framed by bulbs; no visible text or logo. |

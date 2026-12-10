@@ -520,7 +520,7 @@
     {
       "slot": "env_crates",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -531,13 +531,13 @@
       "game_size_units": 4,
       "raw_face_limit": 6000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "6c5e4aed-bdad-42e2-b8e9-d012ef9e87f5",
+      "credits": 60
     },
     {
       "slot": "env_show_camera",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -548,13 +548,13 @@
       "game_size_units": 8,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "71e4f0ee-3848-47c2-8fe4-c873622aed54",
+      "credits": 60
     },
     {
       "slot": "env_show_spotlight",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -565,13 +565,13 @@
       "game_size_units": 10,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "5f078a76-b707-4750-b42a-290cadf79ab0",
+      "credits": 60
     },
     {
       "slot": "env_show_billboard",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -582,8 +582,8 @@
       "game_size_units": 8,
       "raw_face_limit": 8000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "45f87a5f-62b1-4422-a779-0e501f31dda3",
+      "credits": 40
     }
   ],
   "done": [
