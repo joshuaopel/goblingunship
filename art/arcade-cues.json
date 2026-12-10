@@ -257,6 +257,22 @@
    "line": "He's gone up top, folks! Watch the shadows \u2014 LOOK OUT BELOW!",
    "durationMs": 2200,
    "priority": 86
+  },
+  {
+   "event": "foot.start",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.celebrate",
+   "line": "It's HOSTILE TAKEOVER time! Our pilot's on foot, folks \u2014 somebody get that goblin a helmet!",
+   "durationMs": 2400,
+   "priority": 88
+  },
+  {
+   "event": "foot.win",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.wink",
+   "line": "GRAND THEFT GUNSHIP! I didn't see that. My lawyer didn't see that.",
+   "durationMs": 2200,
+   "priority": 88
   }
  ],
  "alternateBarks": [
