@@ -1,0 +1,302 @@
+{
+ "version": 2,
+ "coordinateSystem": "Pixel rectangles from top left. Values are x,y,width,height. Multiply opacity by fade only in game.",
+ "atlases": {
+  "goblin-pilot.png": {
+   "width": 1536,
+   "height": 1024,
+   "sprites": {
+    "pilot.smug": [
+     10,
+     15,
+     482,
+     459
+    ],
+    "pilot.panic": [
+     516,
+     13,
+     485,
+     460
+    ],
+    "pilot.dazed": [
+     1027,
+     16,
+     488,
+     457
+    ],
+    "pilot.cackle": [
+     8,
+     524,
+     486,
+     461
+    ],
+    "pilot.focused": [
+     512,
+     533,
+     487,
+     452
+    ],
+    "pilot.victory": [
+     1014,
+     535,
+     516,
+     450
+    ]
+   }
+  },
+  "arcade-cast.png": {
+   "width": 1536,
+   "height": 1024,
+   "sprites": {
+    "host.wink": [
+     0,
+     0,
+     507,
+     497
+    ],
+    "host.shock": [
+     522,
+     0,
+     509,
+     495
+    ],
+    "host.sympathy": [
+     1041,
+     0,
+     494,
+     497
+    ],
+    "mechanic.suspicious": [
+     9,
+     509,
+     464,
+     508
+    ],
+    "mechanic.laugh": [
+     483,
+     510,
+     528,
+     506
+    ],
+    "boss.furnace": [
+     1011,
+     515,
+     525,
+     501
+    ]
+   }
+  },
+  "comic-popups.png": {
+   "width": 1536,
+   "height": 1024,
+   "sprites": {
+    "pop.dodge": [
+     35,
+     4,
+     730,
+     348
+    ],
+    "pop.spread": [
+     791,
+     0,
+     699,
+     330
+    ],
+    "pop.repair": [
+     28,
+     352,
+     712,
+     333
+    ],
+    "pop.boss": [
+     796,
+     329,
+     686,
+     357
+    ],
+    "pop.win": [
+     34,
+     685,
+     691,
+     337
+    ],
+    "pop.wipeout": [
+     774,
+     686,
+     730,
+     336
+    ]
+   }
+  }
+ },
+ "files": {
+  "note": "Art pack 2: one image per sprite. Key = filename stem; rect is the whole image. Overrides same-named sheet sprites.",
+  "sprites": {
+   "boss.crusher": {
+    "src": "p2/boss.crusher.webp",
+    "w": 512,
+    "h": 512
+   },
+   "boss.furnace.damaged": {
+    "src": "p2/boss.furnace.damaged.webp",
+    "w": 512,
+    "h": 512
+   },
+   "boss.zeppelin": {
+    "src": "p2/boss.zeppelin.webp",
+    "w": 512,
+    "h": 512
+   },
+   "enemy.kamikaze": {
+    "src": "p2/enemy.kamikaze.webp",
+    "w": 512,
+    "h": 512
+   },
+   "enemy.wasp": {
+    "src": "p2/enemy.wasp.webp",
+    "w": 512,
+    "h": 512
+   },
+   "host.cardread": {
+    "src": "p2/host.cardread.webp",
+    "w": 512,
+    "h": 512
+   },
+   "host.celebrate": {
+    "src": "p2/host.celebrate.webp",
+    "w": 512,
+    "h": 512
+   },
+   "icon.auto": {
+    "src": "p2/icon.auto.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.bomb": {
+    "src": "p2/icon.bomb.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.chain": {
+    "src": "p2/icon.chain.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.hull": {
+    "src": "p2/icon.hull.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.pause": {
+    "src": "p2/icon.pause.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.power": {
+    "src": "p2/icon.power.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.repair": {
+    "src": "p2/icon.repair.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.scrap": {
+    "src": "p2/icon.scrap.webp",
+    "w": 160,
+    "h": 160
+   },
+   "icon.shield": {
+    "src": "p2/icon.shield.webp",
+    "w": 160,
+    "h": 160
+   },
+   "mechanic.laugh": {
+    "src": "p2/mechanic.laugh.webp",
+    "w": 512,
+    "h": 512
+   },
+   "mechanic.proud": {
+    "src": "p2/mechanic.proud.webp",
+    "w": 512,
+    "h": 512
+   },
+   "mechanic.suspicious": {
+    "src": "p2/mechanic.suspicious.webp",
+    "w": 512,
+    "h": 512
+   },
+   "mechanic.worried": {
+    "src": "p2/mechanic.worried.webp",
+    "w": 512,
+    "h": 512
+   },
+   "pilot.rage": {
+    "src": "p2/pilot.rage.webp",
+    "w": 512,
+    "h": 512
+   },
+   "pilot.wince": {
+    "src": "p2/pilot.wince.webp",
+    "w": 512,
+    "h": 512
+   },
+   "pop.ambush": {
+    "src": "p2/pop.ambush.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.bombup": {
+    "src": "p2/pop.bombup.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.chainbroken": {
+    "src": "p2/pop.chainbroken.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.clear": {
+    "src": "p2/pop.clear.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.elite": {
+    "src": "p2/pop.elite.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.kaboom": {
+    "src": "p2/pop.kaboom.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.max": {
+    "src": "p2/pop.max.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.powerup": {
+    "src": "p2/pop.powerup.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.rage": {
+    "src": "p2/pop.rage.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.shieldpop": {
+    "src": "p2/pop.shieldpop.webp",
+    "w": 768,
+    "h": 384
+   },
+   "pop.shieldup": {
+    "src": "p2/pop.shieldup.webp",
+    "w": 768,
+    "h": 384
+   }
+  }
+ }
+}

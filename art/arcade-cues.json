@@ -1,0 +1,256 @@
+{
+ "showTitle": "Copperworks Scrap Hour",
+ "pilot": "Rivet",
+ "announcer": "Vince Brassmouth",
+ "mechanic": "Auntie Sprocket",
+ "oneAtATime": true,
+ "lowPriorityGlobalCooldownMs": 4500,
+ "cues": [
+  {
+   "event": "run.start",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.wink",
+   "line": "Tonight's grand prize: getting back down.",
+   "durationMs": 2100,
+   "priority": 20,
+   "oncePerRun": true
+  },
+  {
+   "event": "enemy.nearMiss",
+   "speaker": "Rivet",
+   "portrait": "pilot.panic",
+   "sticker": "pop.dodge",
+   "line": "That was on purpose. The second one wasn't.",
+   "durationMs": 1300,
+   "priority": 10,
+   "cooldownMs": 9000
+  },
+  {
+   "event": "pickup.repair",
+   "speaker": "Auntie Sprocket",
+   "portrait": "mechanic.suspicious",
+   "sticker": "pop.repair",
+   "line": "That tape is load-bearing now.",
+   "durationMs": 1500,
+   "priority": 20,
+   "cooldownMs": 3500
+  },
+  {
+   "event": "pickup.spread",
+   "speaker": "Rivet",
+   "portrait": "pilot.cackle",
+   "sticker": "pop.spread",
+   "line": "Now it's a three-barrel safety violation.",
+   "durationMs": 1500,
+   "priority": 25,
+   "cooldownMs": 3500
+  },
+  {
+   "event": "hull.low",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.sympathy",
+   "line": "Good news! You can see daylight through it.",
+   "durationMs": 1600,
+   "priority": 30,
+   "oncePerRun": true
+  },
+  {
+   "event": "boss.intro",
+   "speaker": "Vince Brassmouth",
+   "portrait": "boss.furnace",
+   "sticker": "pop.boss",
+   "line": "Give it up for the Walking Furnace. Not literally.",
+   "durationMs": 2100,
+   "priority": 90,
+   "oncePerRun": true,
+   "portraitByBoss": {
+    "walker": "boss.furnace",
+    "treads": "boss.crusher",
+    "blimp": "boss.zeppelin"
+   },
+   "draft": {
+    "lineByBoss": {
+     "treads": "Give it up for the Crusher! It's asking for your helicopter.",
+     "blimp": "It's the Zeppelin! Mind the hot air. Most of it's mine."
+    }
+   }
+  },
+  {
+   "event": "run.death",
+   "speaker": "Rivet",
+   "portrait": "pilot.dazed",
+   "sticker": "pop.wipeout",
+   "line": "Put 'wind' on the insurance form.",
+   "durationMs": 2000,
+   "priority": 100,
+   "oncePerRun": true
+  },
+  {
+   "event": "run.win",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.celebrate",
+   "sticker": "pop.win",
+   "line": "Congratulations! You now owe us one helicopter.",
+   "durationMs": 2200,
+   "priority": 100,
+   "oncePerRun": true
+  },
+  {
+   "event": "rage.start",
+   "sticker": "pop.rage",
+   "durationMs": 1300,
+   "priority": 60,
+   "cooldownMs": 6000,
+   "draft": {
+    "speaker": "Rivet",
+    "portrait": "pilot.rage",
+    "line": "NOBODY scrapes this chopper but ME!"
+   }
+  },
+  {
+   "event": "bomb.drop",
+   "sticker": "pop.kaboom",
+   "durationMs": 1000,
+   "priority": 55,
+   "cooldownMs": 2500
+  },
+  {
+   "event": "level.clear",
+   "sticker": "pop.clear",
+   "durationMs": 1800,
+   "priority": 80,
+   "draft": {
+    "speaker": "Auntie Sprocket",
+    "portrait": "mechanic.proud",
+    "line": "Held together! Mostly by spite, but held!"
+   }
+  },
+  {
+   "event": "chain.max",
+   "sticker": "pop.max",
+   "durationMs": 1200,
+   "priority": 45,
+   "cooldownMs": 15000
+  },
+  {
+   "event": "shield.pop",
+   "sticker": "pop.shieldpop",
+   "durationMs": 1000,
+   "priority": 35,
+   "cooldownMs": 4000,
+   "draft": {
+    "speaker": "Rivet",
+    "portrait": "pilot.wince",
+    "line": "Shield's gone. Courage is next."
+   }
+  },
+  {
+   "event": "chain.broken",
+   "sticker": "pop.chainbroken",
+   "durationMs": 1100,
+   "priority": 32,
+   "cooldownMs": 8000
+  },
+  {
+   "event": "wave.ambush",
+   "sticker": "pop.ambush",
+   "durationMs": 1100,
+   "priority": 30,
+   "cooldownMs": 6000,
+   "draft": {
+    "speaker": "Tin Wasp",
+    "portrait": "enemy.wasp",
+    "line": "Surprise! We charge by the bullet!"
+   }
+  },
+  {
+   "event": "wave.elite",
+   "sticker": "pop.elite",
+   "durationMs": 1100,
+   "priority": 28,
+   "cooldownMs": 8000
+  },
+  {
+   "event": "pickup.bomb",
+   "sticker": "pop.bombup",
+   "durationMs": 1000,
+   "priority": 22,
+   "cooldownMs": 3500
+  },
+  {
+   "event": "pickup.shield",
+   "sticker": "pop.shieldup",
+   "durationMs": 1000,
+   "priority": 22,
+   "cooldownMs": 3500
+  },
+  {
+   "event": "pickup.power",
+   "sticker": "pop.powerup",
+   "durationMs": 1000,
+   "priority": 22,
+   "cooldownMs": 3500
+  },
+  {
+   "event": "hull.damage",
+   "speaker": "Auntie Sprocket",
+   "portrait": "mechanic.worried",
+   "line": "Not the paint job! I JUST did the paint job!",
+   "durationMs": 1500,
+   "priority": 26,
+   "cooldownMs": 12000,
+   "draftOnly": true
+  },
+  {
+   "event": "wave.kamikaze",
+   "speaker": "Kamikaze Goblin",
+   "portrait": "enemy.kamikaze",
+   "line": "I don't have a plan! I have a FUSE!",
+   "durationMs": 1400,
+   "priority": 24,
+   "cooldownMs": 15000,
+   "draftOnly": true
+  },
+  {
+   "event": "boss.half",
+   "speaker": "Vince Brassmouth",
+   "portrait": "boss.furnace.damaged",
+   "portraitByBoss": {
+    "walker": "boss.furnace.damaged",
+    "treads": "boss.crusher",
+    "blimp": "boss.zeppelin"
+   },
+   "line": "It's leaking, folks! That's either great or terrible!",
+   "durationMs": 1700,
+   "priority": 70,
+   "oncePerRun": false,
+   "draftOnly": true
+  }
+ ],
+ "alternateBarks": [
+  {
+   "speaker": "Rivet",
+   "portrait": "pilot.smug",
+   "line": "It's not a leak. It's a feature."
+  },
+  {
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.shock",
+   "line": "That was dangerously close to competence!"
+  },
+  {
+   "speaker": "Rivet",
+   "portrait": "pilot.focused",
+   "line": "If it's got a warranty, aim for that."
+  },
+  {
+   "speaker": "Auntie Sprocket",
+   "portrait": "mechanic.laugh",
+   "line": "That part's been missing since Tuesday."
+  }
+ ],
+ "approval": {
+  "note": "Fields under \"draft\" and cues with \"draftOnly\": true are proposed dialogue. The game ignores them until set approved:true here. The dev preview (#cue-preview) shows them tagged DRAFT.",
+  "approved": false
+ }
+}
