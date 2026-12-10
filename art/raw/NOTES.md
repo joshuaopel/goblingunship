@@ -27,3 +27,7 @@
 | bomb | 42232f99-2340-4107-9f00-3eaae5af42ee | 60 | radial (fuse on top) | Second attempt; first task 81758fec-db07-47a3-8b09-daaa2993a54a billed 40 and had an unlit white fuse. Final has glowing fuse but lacks small brass ring. |
 | env_copper_tank | 668ea647-e55d-40a5-ad73-f66b051f9ef2 | 60 | +X (porthole and ladder) | Second attempt; first task c02ec01c-7afd-4c60-b7a5-9ce6403061e7 billed 40. Final has stronger toy silhouette; ladder remains thin. |
 | env_copper_chimney | 20731b95-f36e-4fb3-a188-6821273c39ad | 40 | +X (round gauges) | Three integrated smokestacks on square iron base; no visible problems in preview. |
+| env_crates | 6c5e4aed-bdad-42e2-b8e9-d012ef9e87f5 | 60 | +X (striped crate faces) | Second attempt; first task 1bb31a53-d6ab-42cd-b70c-6628e27a03ca billed 40 and had letter-like marks. Final has hazard stripes and no visible text. |
+| env_show_camera | 71e4f0ee-3848-47c2-8fe4-c873622aed54 | 60 | diagonal +X/-Y (camera lens) | Second attempt; first task 6dfd6b5d-c765-4f87-8e50-63b328fd56a7 billed 40 and put lettering in lens. Final has blank lens and red bulb; attached cable loops beside base. |
+| env_show_spotlight | 5f078a76-b707-4750-b42a-290cadf79ab0 | 60 | +X (two lamp lenses) | Second attempt; first task a0787a78-841b-4f16-90fe-fd0e9f3514b5 billed 40 and had extra figure. Final has empty platform. |
+| env_show_billboard | 45f87a5f-62b1-4422-a779-0e501f31dda3 | 40 | +X (blank copper panel) | Panel is blank and framed by bulbs; no visible text or logo. |
