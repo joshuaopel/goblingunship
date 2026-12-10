@@ -301,6 +301,51 @@
    "feedback": null,
    "tripo_task_id": null,
    "credits": null
+  },
+  {
+   "slot": "buggy",
+   "priority": 2,
+   "status": "todo",
+   "mode": "text_to_model",
+   "concept": null,
+   "prompt": "Scrap Buggy: small goblin dune-buggy, rusty copper chassis, four chunky iron wheels, a brass swivel gun on top, glowing headlamp on the FRONT bumper, smoking exhaust pipe at the back. Seen from above it should read as a car. Chunky toy proportions, hand-painted steampunk, single object, no base, no ground.",
+   "notes": "Front = headlamp/bumper end. Gun can stay part of the mesh.",
+   "game_triangles": 2500,
+   "game_size_units": 2.6,
+   "raw_face_limit": 10000,
+   "feedback": null,
+   "tripo_task_id": null,
+   "credits": null
+  },
+  {
+   "slot": "railcart",
+   "priority": 2,
+   "status": "todo",
+   "mode": "text_to_model",
+   "concept": null,
+   "prompt": "Rail Gun Cart: squat copper mining cart on four small iron wheels, carrying a round rusty turret with one long brass cannon barrel. Chunky toy proportions, hand-painted steampunk, single object, no rails, no base, no ground.",
+   "notes": "Barrel points FRONT. Do not include the rails; the game draws them.",
+   "game_triangles": 3000,
+   "game_size_units": 3.2,
+   "raw_face_limit": 12000,
+   "feedback": null,
+   "tripo_task_id": null,
+   "credits": null
+  },
+  {
+   "slot": "popper",
+   "priority": 2,
+   "status": "todo",
+   "mode": "text_to_model",
+   "concept": null,
+   "prompt": "Hatch Popper: a round copper pop-up turret that rises out of a floor hatch: short cylinder body, domed top with four brass nozzles pointing out at angles, glowing orange ring around the middle. Chunky toy proportions, hand-painted steampunk, single object, no hatch, no ground.",
+   "notes": "Round and symmetric; the game supplies the floor hatch.",
+   "game_triangles": 2500,
+   "game_size_units": 2.4,
+   "raw_face_limit": 10000,
+   "feedback": null,
+   "tripo_task_id": null,
+   "credits": null
   }
  ],
  "done": [

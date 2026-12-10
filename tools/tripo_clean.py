@@ -26,6 +26,9 @@ from mathutils import Vector, Matrix
 SLOTS = {
     'hero':      dict(tris=7000, size=4.6, rotor=0.14),
     'dart':      dict(tris=1800, size=2.0),
+    'buggy':     dict(tris=2500, size=2.6),
+    'railcart':  dict(tris=3000, size=3.2),
+    'popper':    dict(tris=2500, size=2.4),
     'wasp':      dict(tris=2500, size=2.2, rotor=0.12),
     'kamikaze':  dict(tris=2000, size=1.7),
     'turret':    dict(tris=3000, size=2.6),
