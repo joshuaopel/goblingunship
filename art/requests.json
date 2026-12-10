@@ -260,7 +260,7 @@
     {
       "slot": "shield",
       "priority": 4,
-      "status": "in_game",
+      "status": "generated",
       "mode": "image_to_model",
       "concept": "concepts/concept.pickups.png",
       "prompt": "Pickup: teal orb with shield emblem and cyan ring. Crop the MIDDLE item.",
@@ -269,8 +269,8 @@
       "game_size_units": 1.7,
       "raw_face_limit": 8000,
       "feedback": "In game. Ring needed a higher triangle budget (6k) to survive cleanup.",
-      "tripo_task_id": "cdc84fa9-4b69-4496-95b9-1731897bf34a",
-      "credits": 50
+      "tripo_task_id": "34758e80-9f97-4e1b-98ec-fb2f8ddca2e3",
+      "credits": 80
     },
     {
       "slot": "repair",
@@ -401,7 +401,7 @@
     {
       "slot": "env_copper_gantry",
       "priority": 5,
-      "status": "in_game",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -412,8 +412,8 @@
       "game_size_units": 9,
       "raw_face_limit": 12000,
       "feedback": "Cleaned and in game.",
-      "tripo_task_id": "d96e98cc-4ec5-4377-ae26-ff3c730be202",
-      "credits": 40
+      "tripo_task_id": "893ff43c-4fbe-4cda-ba35-4d32e233b4a7",
+      "credits": 60
     },
     {
       "slot": "env_moss_hut",
@@ -520,7 +520,7 @@
     {
       "slot": "env_crates",
       "priority": 5,
-      "status": "in_game",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -531,8 +531,8 @@
       "game_size_units": 4,
       "raw_face_limit": 6000,
       "feedback": "Cleaned and in game.",
-      "tripo_task_id": "6c5e4aed-bdad-42e2-b8e9-d012ef9e87f5",
-      "credits": 60
+      "tripo_task_id": "51652657-5a2a-4171-94d0-39fb46d6358b",
+      "credits": 80
     },
     {
       "slot": "env_show_camera",
@@ -636,6 +636,21 @@
         "name": "cloud_deck",
         "status": "generated",
         "prompt": "soft lavender-white cloud tops seen from above, puffy, painterly"
+      },
+      {
+        "name": "poster_vince",
+        "status": "generated",
+        "prompt": "512x256 text-free comic poster: Vince Brassmouth grinning with a microphone"
+      },
+      {
+        "name": "poster_auntie",
+        "status": "generated",
+        "prompt": "512x256 text-free comic poster: Auntie Sprocket with wrench and thumbs up"
+      },
+      {
+        "name": "poster_gunship",
+        "status": "generated",
+        "prompt": "512x256 text-free comic poster: goblin gunship blasting through scrap"
       }
     ]
   }
