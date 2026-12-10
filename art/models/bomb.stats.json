@@ -1,0 +1,21 @@
+{
+ "slot": "bomb",
+ "src": "bomb.glb",
+ "tris_in": 7588,
+ "verts_in": 4674,
+ "textures": [
+  [
+   "Color_42232f99-2340-4107-9f00-3eaae5af42ee",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1200,
+ "nodes": [
+  "bomb"
+ ],
+ "size_units": 1.4,
+ "bytes": 71268
+}

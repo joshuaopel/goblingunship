@@ -1,0 +1,21 @@
+{
+ "slot": "pillar",
+ "src": "pillar.glb",
+ "tris_in": 10508,
+ "verts_in": 13940,
+ "textures": [
+  [
+   "Color_ff767bcc-0438-4d94-906d-8cd1463857a4",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2999,
+ "nodes": [
+  "pillar"
+ ],
+ "size_units": 7.2,
+ "bytes": 247020
+}

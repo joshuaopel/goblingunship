@@ -1,0 +1,21 @@
+{
+ "slot": "env_copper_tank",
+ "src": "env_copper_tank.glb",
+ "tris_in": 9878,
+ "verts_in": 7176,
+ "textures": [
+  [
+   "Color_668ea647-e55d-40a5-ad73-f66b051f9ef2",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2500,
+ "nodes": [
+  "env_copper_tank"
+ ],
+ "size_units": 8,
+ "bytes": 150280
+}
