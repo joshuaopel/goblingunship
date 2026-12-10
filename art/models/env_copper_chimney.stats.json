@@ -1,0 +1,21 @@
+{
+ "slot": "env_copper_chimney",
+ "src": "env_copper_chimney.glb",
+ "tris_in": 9135,
+ "verts_in": 12076,
+ "textures": [
+  [
+   "Color_20731b95-f36e-4fb3-a188-6821273c39ad",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2499,
+ "nodes": [
+  "env_copper_chimney"
+ ],
+ "size_units": 10,
+ "bytes": 201964
+}

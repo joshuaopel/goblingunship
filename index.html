@@ -461,7 +461,7 @@ body[data-state=pause] #arcade{display:none}
    ===================================================================== */
 const ASSETS={hero:{glb:null},dart:{glb:null},buggy:{glb:null},railcart:{glb:null},popper:{glb:null},wasp:{glb:null},kamikaze:{glb:null},turret:{glb:null},tank:{glb:null},mortar:{glb:null},barge:{glb:null},
   boiler:{glb:null},vat:{glb:null},ironblock:{glb:null},pillar:{glb:null},lockgate:{glb:null},hazblock:{glb:null},
-  walker:{glb:null},treads:{glb:null},blimp:{glb:null},power:{glb:null},shield:{glb:null},repair:{glb:null},bomb:{glb:null}};
+  walker:{glb:null},env_copper_tank:{glb:null},env_copper_chimney:{glb:null},treads:{glb:null},blimp:{glb:null},power:{glb:null},shield:{glb:null},repair:{glb:null},bomb:{glb:null}};
 
 const $=s=>document.querySelector(s);
 if(!window.THREE){$('#title').innerHTML='<h2>3D ENGINE FAILED TO LOAD</h2><p class="sub">Check your connection and reload.</p>';throw Error('no three');}
@@ -808,6 +808,10 @@ const steamM=new THREE.MeshBasicMaterial({color:0xfff2d8,transparent:true,opacit
 const chevTex=ctex(16,16,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#ffe14a';x.beginPath();x.moveTo(2,12);x.lineTo(8,5);x.lineTo(14,12);x.lineTo(11,12);x.lineTo(8,8.5);x.lineTo(5,12);x.fill();},[1,1]);
 const gustTex=ctex(32,8,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#ffffffcc';for(let i=0;i<w;i+=8){x.fillRect(i,3,5,2);}},[6,1]);
 let skyFx=[];
+/* Environment props from Tripo (art/models): clone scaled to a height, base at y=0, centred. null if not loaded. */
+function envProp(k,h,rot){const t=TPL[k];if(!t)return null;const c=t.clone(true);if(rot)c.rotation.y=rot;const b=new THREE.Box3().setFromObject(c),sz=b.getSize(new THREE.Vector3());
+ const s=h/Math.max(sz.y,1e-3);c.scale.multiplyScalar(s);const b2=new THREE.Box3().setFromObject(c),ct=b2.getCenter(new THREE.Vector3());c.position.set(c.position.x-ct.x,c.position.y-b2.min.y,c.position.z-ct.z);
+ const g=new THREE.Group();g.add(c);g.userData.w=Math.max(b2.max.x-b2.min.x,b2.max.z-b2.min.z);return g;}
 function skyDecor(B,c,cr,i){const s0=c.s0,len=c.len,zc=-(s0+len/2);
  {const N=c.plane==='sky'?1:14;for(let k=0;k<N;k++){const p0=s0+len*k/N,p1=s0+len*(k+1)/N,a=cloudAt((p0+p1)/2);if(a<.01)continue;
   const mat=new THREE.MeshBasicMaterial({map:deckTex,transparent:a<.99,opacity:a,depthWrite:a>.6});
@@ -816,7 +820,9 @@ function skyDecor(B,c,cr,i){const s0=c.s0,len=c.len,zc=-(s0+len/2);
  if(c.plane==='sky'||c.plane==='climb'||c.plane==='dive'){const nT=c.plane==='sky'?7+(cr()*4|0):4;
   for(let k=0;k<nT;k++){const g=new THREE.Group(),side=cr()<.7?(cr()<.5?-1:1):0,x=side?side*(HALF*.55+cr()*HALF*.9):(cr()-.5)*HALF*1.4,p=s0+2+cr()*(len-4);
    const top=DECK_Y+.8+cr()*2.4,base=DECK_Y-4;g.position.set(x,0,-p);const kind=cr();
-   if(B.id==='copper'){if(kind<.55){const n=1+(cr()*3|0);for(let j=0;j<n;j++){const r=.55+cr()*.35,h=top-base+(j?-(cr()*1.4):0),cx=(j-(n-1)/2)*1.5;
+   if(B.id==='copper'){const ch=kind<.55&&envProp('env_copper_chimney',top-base+.6,cr()*6.283);
+    if(ch){ch.position.y=base;g.add(ch);const w=ch.userData.w*.28;for(const dx of[-w,0,w])skyFx.push({chim:1,x:x+dx,p,y:top+.9,t:cr()*2});}
+    else if(kind<.55){const n=1+(cr()*3|0);for(let j=0;j<n;j++){const r=.55+cr()*.35,h=top-base+(j?-(cr()*1.4):0),cx=(j-(n-1)/2)*1.5;
       g.add(at(cyl(r,r*1.15,h,8,j%2?MAT.copperD:MAT.rust),cx,base+h/2,0),at(cyl(r+.15,r+.15,.35,8,MAT.brass),cx,base+h-.1,0),at(cyl(r*.7,r*.7,.1,8,MAT.black),cx,base+h+.08,0));skyFx.push({chim:1,x:x+cx,p,y:base+h+.4,t:cr()*2});}}
     else{const r=1.6+cr()*.8;g.add(at(cyl(r,r,top-base,10,MAT.copper),0,(top+base)/2-.5,0),(o=>{o.scale.set(1,.55,1);return o;})(at(sph(r,MAT.copperD,1),0,top-.5,0)),at(cyl(r+.08,r+.08,.3,10,MAT.brass),0,top-.9,0),at(box(.5,.5,.5,MAT.glow),0,top+.3,0));}}
    else if(B.id==='moss'){const w=2+cr()*1.2;g.add(at(box(w,top-base,w,MAT.stone),0,(top+base)/2-.6,0),at(cyl(.1,w*.85,1.8,4,MAT.moss),0,top+.3,0).rotateY(Math.PI/4),at(box(.5,.7,.12,MAT.glass),0,top-1.2,w/2+.01));
@@ -850,7 +856,9 @@ function decorate(bio,c,cr){const s0=c.s0,len=c.len,zc=-(s0+len/2);
    for(let z=0;z<len;z+=4)stageG.add(at(box(.3,.9,.3,MAT.iron),s*(HALF+.15),.45,-(s0+z)));
    for(let z=4;z<len;z+=16)stageG.add(at(cyl(.12,.12,3,4,MAT.ironD),s*(HALF+1.2),1,-(s0+z)),at(box(.5,.5,.5,MAT.glow),s*(HALF+1.2),2.7,-(s0+z)));
    const n=1+(cr()*2|0);for(let k=0;k<n;k++){const zz=-(s0+4+cr()*Math.max(1,len-8)),xx=s*(HALF+3+cr()*3),r=1.6+cr()*1.4,kind=cr();
-    if(kind<.5){const t=new THREE.Group();t.position.set(xx,-.6,zz);t.add(at(cyl(r,r,5+cr()*4,8,cr()<.5?MAT.copper:MAT.copperD),0,3,0));
+    const tk=kind<.5&&(kind<.18?envProp('env_copper_chimney',8+cr()*3,cr()*6.283):envProp('env_copper_tank',5+cr()*3,cr()*6.283));
+    if(tk){tk.position.set(xx+s*.6,-.6,zz);stageG.add(tk);if(kind<.18)skyFx.push({chim:1,x:xx,p:-zz,y:8.5,t:cr()*2});}
+    else if(kind<.5){const t=new THREE.Group();t.position.set(xx,-.6,zz);t.add(at(cyl(r,r,5+cr()*4,8,cr()<.5?MAT.copper:MAT.copperD),0,3,0));
      for(const y of[1.2,3,4.8])t.add(at(cyl(r+.08,r+.08,.25,8,MAT.brass),0,y,0));t.add(at(box(1.2,.8,.3,MAT.glow),0,1.4,r));stageG.add(t);}
     else if(kind<.8){const p=at(cyl(.5,.5,10,6,MAT.copper),xx,1+cr()*1.5,zz);p.rotation.x=Math.PI/2;stageG.add(p);}
     else stageG.add(at(box(2,2,2,MAT.rust),xx,.4,zz),at(box(1.4,1.4,1.4,MAT.moss),xx,2.1,zz+.3));}

@@ -1,0 +1,21 @@
+{
+ "slot": "power",
+ "src": "power.glb",
+ "tris_in": 7798,
+ "verts_in": 9295,
+ "textures": [
+  [
+   "Color_a4e6ae54-51fb-461b-92ea-b99945ff999b",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1200,
+ "nodes": [
+  "power"
+ ],
+ "size_units": 1.6,
+ "bytes": 129812
+}

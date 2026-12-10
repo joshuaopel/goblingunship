@@ -19,6 +19,14 @@
 | blimp | 07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd | 30 | +X (goblin face gondola) | Thin gondola suspension ropes may need trimming. |
 | ironblock | 17d38582-0778-40c0-bacc-8ca021038a0f | 80 | +X (hazard-striped long side) | Second attempt; first task cf3493e2-470e-4171-b30d-b80d18f3e286 billed 50 and was hollow. Solid block now; long axis X. |
 | hazblock | c50dd5d7-ce87-4adf-a6a7-45d5d42282f0 | 50 | +X (hazard-striped rock face) | Long axis Y in raw GLB; rotate to front-to-back during cleanup. |
+| pillar | ff767bcc-0438-4d94-906d-8cd1463857a4 | 50 | +X (keyhole medallion) | No visible problems in preview. |
+| lockgate | a037d2c5-ab90-4573-828c-48b6dc78ee4d | 80 | +X (wood gate face) | Second attempt; first task 092f4eff-1bde-4fd5-8f50-d8652eb0d8df billed 50 and had disconnected valve parts. Gate long axis Y; rotate to front-to-back during cleanup. |
+| power | a4e6ae54-51fb-461b-92ea-b99945ff999b | 50 | +X (lightning emblem) | Cropped left item from concept sheet; no visible problems in preview. |
+| shield | cdc84fa9-4b69-4496-95b9-1731897bf34a | 50 | +X (shield emblem) | Cropped middle item from concept sheet; thin cyan ring may need cleanup. |
+| repair | e1fd99d4-7370-4016-887d-de8a3d6c3bbf | 80 | +X (brass cross) | Cropped right item from concept sheet. Second attempt; first task 0d6334c0-6e36-4423-8b08-632cd7c78ac0 billed 50 and had holes through orb. |
+| bomb | 42232f99-2340-4107-9f00-3eaae5af42ee | 60 | radial (fuse on top) | Second attempt; first task 81758fec-db07-47a3-8b09-daaa2993a54a billed 40 and had an unlit white fuse. Final has glowing fuse but lacks small brass ring. |
+| env_copper_tank | 668ea647-e55d-40a5-ad73-f66b051f9ef2 | 60 | +X (porthole and ladder) | Second attempt; first task c02ec01c-7afd-4c60-b7a5-9ce6403061e7 billed 40. Final has stronger toy silhouette; ladder remains thin. |
+| env_copper_chimney | 20731b95-f36e-4fb3-a188-6821273c39ad | 40 | +X (round gauges) | Three integrated smokestacks on square iron base; no visible problems in preview. |
 | ironblock | 4e7222a9-1a6f-4327-aeb9-f0e416b8b44c | 110 | +X (long side); stripes on top | Redo for top-down view: bold yellow/black stripes on lighter riveted top, plain dark sides. New task billed 30; prior attempts billed 80. |
 | env_copper_shed | b9503419-7580-46b6-82d3-c4cba9cb4e1a | 40 | +Y (door) | Glowing porthole on roof; no visible problems in preview. |
 | env_copper_gantry | d96e98cc-4ec5-4377-ae26-ff3c730be202 | 40 | +Y (hook side) | Thin hanging hook may need cleanup. |

@@ -1,0 +1,21 @@
+{
+ "slot": "lockgate",
+ "src": "lockgate.glb",
+ "tris_in": 11118,
+ "verts_in": 8433,
+ "textures": [
+  [
+   "Color_a037d2c5-ab90-4573-828c-48b6dc78ee4d",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "lockgate"
+ ],
+ "size_units": 7.3,
+ "bytes": 172500
+}

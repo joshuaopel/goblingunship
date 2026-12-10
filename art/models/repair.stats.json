@@ -1,0 +1,21 @@
+{
+ "slot": "repair",
+ "src": "repair.glb",
+ "tris_in": 7908,
+ "verts_in": 4739,
+ "textures": [
+  [
+   "Color_e1fd99d4-7370-4016-887d-de8a3d6c3bbf",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1200,
+ "nodes": [
+  "repair"
+ ],
+ "size_units": 1.4,
+ "bytes": 85128
+}

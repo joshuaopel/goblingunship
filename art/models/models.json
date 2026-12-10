@@ -17,7 +17,15 @@
   "treads": "treads.glb.json",
   "blimp": "blimp.glb.json",
   "ironblock": "ironblock.glb.json",
-  "hazblock": "hazblock.glb.json"
+  "hazblock": "hazblock.glb.json",
+  "pillar": "pillar.glb.json",
+  "lockgate": "lockgate.glb.json",
+  "power": "power.glb.json",
+  "shield": "shield.glb.json",
+  "repair": "repair.glb.json",
+  "bomb": "bomb.glb.json",
+  "env_copper_tank": "env_copper_tank.glb.json",
+  "env_copper_chimney": "env_copper_chimney.glb.json"
  },
  "note": "*.glb.json = a GLB packed as base64 (artifact hosting cannot serve .glb). Plain .glb paths also work when self-hosting."
 }
