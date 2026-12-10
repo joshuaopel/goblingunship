@@ -185,7 +185,7 @@
     {
       "slot": "ironblock",
       "priority": 3,
-      "status": "needs_rework",
+      "status": "generated",
       "mode": "image_to_model",
       "concept": "concepts/concept.cover.ironblock.png",
       "prompt": "Heavy riveted iron block with hazard stripes. Indestructible-looking.",
@@ -194,8 +194,8 @@
       "game_size_units": 7.4,
       "raw_face_limit": 8000,
       "feedback": "In game but reads almost black from the top-down camera; hazard stripes ended up on the sides. Please regenerate with bold yellow/black hazard stripes on the TOP face and a lighter riveted-iron top.",
-      "tripo_task_id": "17d38582-0778-40c0-bacc-8ca021038a0f",
-      "credits": 80
+      "tripo_task_id": "4e7222a9-1a6f-4327-aeb9-f0e416b8b44c",
+      "credits": 110
     },
     {
       "slot": "hazblock",
@@ -384,7 +384,7 @@
     {
       "slot": "env_copper_shed",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -395,13 +395,13 @@
       "game_size_units": 7,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "b9503419-7580-46b6-82d3-c4cba9cb4e1a",
+      "credits": 40
     },
     {
       "slot": "env_copper_gantry",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -412,13 +412,13 @@
       "game_size_units": 9,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "d96e98cc-4ec5-4377-ae26-ff3c730be202",
+      "credits": 40
     },
     {
       "slot": "env_moss_hut",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -429,13 +429,13 @@
       "game_size_units": 7,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "cf4508ca-eb4a-4a97-a316-cd9043ec1319",
+      "credits": 40
     },
     {
       "slot": "env_moss_waterwheel",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -446,8 +446,8 @@
       "game_size_units": 7,
       "raw_face_limit": 12000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "c3e51567-5bba-4ac1-aaac-bdb0e8a78054",
+      "credits": 40
     },
     {
       "slot": "env_moss_dock",

@@ -19,3 +19,8 @@
 | blimp | 07e1704e-2f5b-44c3-b6d4-5b88c8dafbbd | 30 | +X (goblin face gondola) | Thin gondola suspension ropes may need trimming. |
 | ironblock | 17d38582-0778-40c0-bacc-8ca021038a0f | 80 | +X (hazard-striped long side) | Second attempt; first task cf3493e2-470e-4171-b30d-b80d18f3e286 billed 50 and was hollow. Solid block now; long axis X. |
 | hazblock | c50dd5d7-ce87-4adf-a6a7-45d5d42282f0 | 50 | +X (hazard-striped rock face) | Long axis Y in raw GLB; rotate to front-to-back during cleanup. |
+| ironblock | 4e7222a9-1a6f-4327-aeb9-f0e416b8b44c | 110 | +X (long side); stripes on top | Redo for top-down view: bold yellow/black stripes on lighter riveted top, plain dark sides. New task billed 30; prior attempts billed 80. |
+| env_copper_shed | b9503419-7580-46b6-82d3-c4cba9cb4e1a | 40 | +Y (door) | Glowing porthole on roof; no visible problems in preview. |
+| env_copper_gantry | d96e98cc-4ec5-4377-ae26-ff3c730be202 | 40 | +Y (hook side) | Thin hanging hook may need cleanup. |
+| env_moss_hut | cf4508ca-eb4a-4a97-a316-cd9043ec1319 | 40 | +X (door) | No visible problems in preview. |
+| env_moss_waterwheel | c3e51567-5bba-4ac1-aaac-bdb0e8a78054 | 40 | +X (wheel face) | Wheel reads clearly; half-filled drum-like center may need cleanup. |
