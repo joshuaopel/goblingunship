@@ -1124,12 +1124,12 @@ function updFoot(dt){const f=foot;f.t+=dt;pl.inv=Math.max(0,pl.inv-dt);pl.fireCd
   return;}
  const P=f.pilot,u=P.userData;
  if(f.phase==='walk'){if(pl.dead){P.visible=false;return;}
-  const [ix,iy]=footInput(),mv=Math.hypot(ix,iy);if(mv>.15)f.dir=[ix/mv,iy/mv];
+  const [ix,iy]=footInput(),mv=Math.hypot(ix,iy);f.dir=[0,1];/* always fire forward on foot */
   pl.x+=ix*7*dt;pl.p+=iy*7*dt;pl.x=Math.max(-fw(),Math.min(fw(),pl.x));pl.p=Math.max(camP-fd()+2.2,Math.min(camP+fd()-2.5,pl.p));
   for(const c of covers){if(c.state>=2)continue;const qx=Math.max(c.x-c.hw,Math.min(pl.x,c.x+c.hw)),qp=Math.max(c.p-c.hd,Math.min(pl.p,c.p+c.hd)),dx=pl.x-qx,dp=pl.p-qp,d=Math.hypot(dx,dp);if(d<.6&&d>1e-4){pl.x=qx+dx/d*.6;pl.p=qp+dp/d*.6;}}
   {const dx=pl.x-f.rx,dp=pl.p-f.rp,d=Math.hypot(dx,dp);if(d<2.2&&d>1e-4){pl.x=f.rx+dx/d*2.2;pl.p=f.rp+dp/d*2.2;}}
   {const dx=pl.x-f.cx,dp=pl.p-f.cp,d=Math.hypot(dx,dp);if(d<2&&d>1e-4){pl.x=f.cx+dx/d*2;pl.p=f.cp+dp/d*2;}}
-  P.position.set(pl.x,0,-pl.p);P.rotation.y=Math.atan2(-f.dir[0],f.dir[1]);P.visible=!(pl.inv>0&&Math.floor(f.t*12)%2);
+  P.position.set(pl.x,0,-pl.p);P.rotation.y=-ix*.25;P.visible=!(pl.inv>0&&Math.floor(f.t*12)%2);
   f.walk=(f.walk||0)+mv*dt*11;const sw=Math.sin(f.walk)*(mv>.15?.75:0);if(u.legs){u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;}if(u.arms){u.arms[0].rotation.x=-sw*.6;u.arms[1].rotation.x=-1.35;}
   if((K.Space||K.KeyJ||K.KeyZ||autofire||touch)&&pl.fireCd<=0){pl.fireCd=.13;const a0=Math.atan2(f.dir[0],f.dir[1]),sp=pl.power>=3?[-.12,0,.12]:pl.power>=2?[-.06,.06]:[0];
    for(const o of sp){const a=a0+o;shots.push(mkShot(pl.x+Math.sin(a)*.3,pl.p+Math.cos(a)*.3,Math.sin(a)*30,Math.cos(a)*30));}SFX.pew();}
@@ -1293,8 +1293,9 @@ function update(dt){
  updForms(dt);
  for(const e of enemies){e.t+=dt;e.pop=Math.max(0,e.pop-dt);FIRE_ALT=e.alt||0;const u=e.m.userData,onScreen=e.p<camP+D-1&&e.p>camP-D,sameP=(e.alt||0)===plHi;
   if(e.ground){e.rise=Math.min(1,e.rise+dt*3);if(u.head&&e.type!=='buggy')u.head.rotation.y=Math.atan2(pl.x-e.x,e.p-pl.p);if(e.p<camP-D-3)e.dead=true;}
-  if(e.type==='grunt'){const dx=pl.x-e.x,dp=pl.p-e.p,d=Math.hypot(dx,dp)||1,want=pl.dead?0:d>6.5?1:d<3.8?-.7:0;
-   e.x+=(dx/d*want*e.spd+Math.sin(e.t*1.3+e.sd)*1.2)*dt;e.p+=dp/d*want*e.spd*dt;if(d<1.7&&!pl.dead){e.x-=dx/d*(1.7-d);e.p-=dp/d*(1.7-d);}for(const c of covers){if(c.state>=2)continue;const qx=Math.max(c.x-c.hw,Math.min(e.x,c.x+c.hw)),qp=Math.max(c.p-c.hd,Math.min(e.p,c.p+c.hd)),ex=e.x-qx,ep=e.p-qp,dd=Math.hypot(ex,ep);if(dd<.7){if(dd>1e-4){e.x=qx+ex/dd*.7;e.p=qp+ep/dd*.7;}else e.x+=(e.x<c.x?-1:1)*(c.hw+.7);}}e.x=Math.max(-HALF+1,Math.min(HALF-1,e.x));if(foot){e.x=Math.max(-fw(),Math.min(fw(),e.x));e.p=Math.max(camP-fd()+2.5,Math.min(camP+fd()-2,e.p));}
+  if(e.type==='grunt'){const dx=pl.x-e.x,dp=pl.p-e.p,d=Math.hypot(dx,dp)||1;
+   const gx=Math.max(-fw(),Math.min(fw(),pl.x+Math.sin(e.sd*3.7)*6+Math.sin(e.t*.9+e.sd)*2.5)),gp=Math.min(camP+fd()-2.5,pl.p+6+Math.cos(e.sd*2.3)*2.5),tx=gx-e.x,tp=gp-e.p,td=Math.hypot(tx,tp)||1,want=pl.dead?0:Math.min(1,td/1.5);
+   e.x+=tx/td*want*e.spd*dt;e.p+=tp/td*want*e.spd*dt;if(d<1.7&&!pl.dead){e.x-=dx/d*(1.7-d);e.p-=dp/d*(1.7-d);}for(const c of covers){if(c.state>=2)continue;const qx=Math.max(c.x-c.hw,Math.min(e.x,c.x+c.hw)),qp=Math.max(c.p-c.hd,Math.min(e.p,c.p+c.hd)),ex=e.x-qx,ep=e.p-qp,dd=Math.hypot(ex,ep);if(dd<.7){if(dd>1e-4){e.x=qx+ex/dd*.7;e.p=qp+ep/dd*.7;}else e.x+=(e.x<c.x?-1:1)*(c.hw+.7);}}e.x=Math.max(-HALF+1,Math.min(HALF-1,e.x));if(foot){e.x=Math.max(-fw(),Math.min(fw(),e.x));e.p=Math.max(camP-fd()+2.5,Math.min(camP+fd()-2,e.p));}
    e.m.rotation.y=Math.atan2(-dx,dp);const sw=Math.sin(e.t*9)*(want?.7:.08);if(u.legs){u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;}if(u.arms)u.arms[0].rotation.x=-1.3;
    e.cd-=dt*e.fm;if(e.cd<=0&&onScreen&&!pl.dead){e.cd=(level<=1?1.9:1.35)+R()*.7;aimPip(e.x,e.p,8.5,R()<.5);if(u.arms)u.arms[1].rotation.x=-1.6;}}
   else if(e.type==='wasp'){if(u.rotor)u.rotor.rotation.y+=dt*30;
