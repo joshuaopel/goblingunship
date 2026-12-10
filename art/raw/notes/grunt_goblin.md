@@ -1,8 +1,8 @@
 # grunt_goblin
 
-- Tripo task IDs: image `c05dc658-6338-4257-b5ba-01a195f08710`; rig `c4e77c35-18a8-4952-a246-bb63df9275d5`; final retarget `6dfa535a-4dc6-4c50-8e2c-abd9a0f34c41`.
-- Credits: 125 total (50 image, 25 rig, 50 for five clips). Rig check: 0.
-- Blender Z-up front: +X, face and chest armor.
-- Long axis: none; upright biped.
-- Animation clip names in GLB, exactly: `fall`, `hurt`, `idle`, `run`, `shoot`.
-- Issues: Blunderbuss points downward beside the body in bind pose. Check weapon motion during `shoot` in game. Final Tripo rig and baked GLB copied unchanged, with no decimation or re-export.
+- Latest Tripo task IDs: image `cbf0abd2-a811-4c22-a573-b1589c024f6b`; rig check `835b8318-4589-4c3d-bf01-4c9fae1c8556`; biped rig `92ff4252-8c6f-4605-9698-d6530a06aa78`; final retarget `0476b8e2-5253-4d42-a86b-6e16fce02475`.
+- Credits: 125 for this regeneration (50 image, 25 rig, 50 retarget); 250 cumulative including previous version. Rig check free.
+- Blender Z-up front: +X, face and red vest. Long axis: none; upright biped.
+- Skeleton: 78 bones in one GLB skin. No morph targets or blend-shape animation.
+- Exact GLB animation clips: `fall`, `hurt`, `idle`, `run`, `shoot`. All five contain skeletal transform channels; retarget requested in place with baked animation.
+- Issues: Blunderbuss touches both hands across the waist in bind pose. Verify the two-hand grip during `shoot` in game. Dented pot helmet with amber slit and red padded vest. The final Tripo retargeted GLB was copied byte-for-byte with no decimation, re-export or Blender edit.

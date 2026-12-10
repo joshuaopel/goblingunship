@@ -593,8 +593,8 @@
       "concept": "art/raw/concepts/pilot_rivet.png",
       "prompt": "Goblin pilot Rivet from the existing comic art: goggles, orange scarf, teal leather jacket, big head, short legs, A-pose, feet apart. Rigged Tripo biped with idle, run, shoot, hurt, fall baked in place. Use the raw GLB as-is; do not decimate or re-export.",
       "raw_face_limit": 8000,
-      "tripo_task_id": "ef676b46-0325-4eaf-b62d-97667fbed97c",
-      "credits": 125
+      "tripo_task_id": "90ca1ea0-03c6-4582-a0c1-002a4d0b0d3c",
+      "credits": 250
     },
     {
       "slot": "grunt_goblin",
@@ -604,8 +604,8 @@
       "concept": "art/raw/concepts/grunt_goblin.png",
       "prompt": "Enemy goblin foot soldier with scrap helmet and chunky blunderbuss, same comic style as Rivet. Rigged Tripo biped with idle, run, shoot, hurt, fall baked in place. Use the raw GLB as-is; do not decimate or re-export.",
       "raw_face_limit": 8000,
-      "tripo_task_id": "6dfa535a-4dc6-4c50-8e2c-abd9a0f34c41",
-      "credits": 125
+      "tripo_task_id": "0476b8e2-5253-4d42-a86b-6e16fce02475",
+      "credits": 250
     },
     {
       "slot": "chopper_rival_a",
@@ -614,8 +614,8 @@
       "mode": "text_to_model",
       "prompt": "Scattershot stealable gunship: twin thick front barrels, green and brass livery, chunky side rotors, hand-painted steampunk comic style matching the hero.",
       "raw_face_limit": 12000,
-      "tripo_task_id": "4f6be301-fcd8-4f87-884a-79e7350695c3",
-      "credits": 40
+      "tripo_task_id": "caf6b757-ebc8-49eb-83f6-4471d0422386",
+      "credits": 90
     },
     {
       "slot": "chopper_rival_b",
@@ -636,8 +636,8 @@
       "prompt": "Flat round riveted landing pad, 8 game units across, bold yellow and black hazard ring and chunky lights on top.",
       "raw_face_limit": 12000,
       "game_size_units": 8,
-      "tripo_task_id": "2e892948-5648-4dda-a877-fa9809cf4763",
-      "credits": 40
+      "tripo_task_id": "184d3f76-c53f-4d78-92cc-c13947953f3c",
+      "credits": 80
     },
     {
       "slot": "env_hangar",
