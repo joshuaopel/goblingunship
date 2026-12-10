@@ -5,7 +5,7 @@
   {
    "slot": "boiler",
    "priority": 1,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.cover.boiler.png",
    "prompt": "Copper steam boiler lying on its side on an iron skid, hazard-striped firebox end. Cover block: long axis runs front-to-back.",
@@ -14,13 +14,13 @@
    "game_size_units": 7.2,
    "raw_face_limit": 16000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "1a7d81ad-6323-44c7-bf7c-02dcb96689a9",
+   "credits": 50
   },
   {
    "slot": "wasp",
    "priority": 1,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.wasp.png",
    "prompt": "Tin Wasp: small rust-orange one-seat goblin flyer, red glass nose lamp, two side fan pods.",
@@ -29,13 +29,13 @@
    "game_size_units": 2.2,
    "raw_face_limit": 10000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "ed2bc34e-996a-4aff-aa10-a2fccf4ad01d",
+   "credits": 50
   },
   {
    "slot": "walker",
    "priority": 1,
-   "status": "todo",
+   "status": "generated",
    "mode": "image_to_model",
    "concept": "concepts/concept.boss.walker.png",
    "prompt": "The Walking Furnace boss: boxy rusted furnace on two stubby legs, four chimneys, barred fire door on the FRONT.",
@@ -44,8 +44,8 @@
    "game_size_units": 11.0,
    "raw_face_limit": 30000,
    "feedback": null,
-   "tripo_task_id": null,
-   "credits": null
+   "tripo_task_id": "54f0ad5b-32e7-428c-9882-8819aabd78f0",
+   "credits": 30
   },
   {
    "slot": "dart",
