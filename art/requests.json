@@ -452,7 +452,7 @@
     {
       "slot": "env_moss_dock",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -463,13 +463,13 @@
       "game_size_units": 6,
       "raw_face_limit": 8000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "b619b473-6a8f-4b96-98a5-16a6e01b4e9b",
+      "credits": 40
     },
     {
       "slot": "env_slag_pourtower",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -480,13 +480,13 @@
       "game_size_units": 12,
       "raw_face_limit": 14000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "fdb3c62e-18e9-45e3-90a4-99bbc6e4fca7",
+      "credits": 60
     },
     {
       "slot": "env_slag_spire",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -497,13 +497,13 @@
       "game_size_units": 11,
       "raw_face_limit": 10000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "33b9193e-3494-4256-9675-fb31eb564173",
+      "credits": 40
     },
     {
       "slot": "env_scrap_heap",
       "priority": 5,
-      "status": "todo",
+      "status": "generated",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -514,8 +514,8 @@
       "game_size_units": 6,
       "raw_face_limit": 10000,
       "feedback": null,
-      "tripo_task_id": null,
-      "credits": null
+      "tripo_task_id": "33bd2871-434f-4db8-9406-e113a271875d",
+      "credits": 40
     },
     {
       "slot": "env_crates",

@@ -27,3 +27,7 @@
 | bomb | 42232f99-2340-4107-9f00-3eaae5af42ee | 60 | radial (fuse on top) | Second attempt; first task 81758fec-db07-47a3-8b09-daaa2993a54a billed 40 and had an unlit white fuse. Final has glowing fuse but lacks small brass ring. |
 | env_copper_tank | 668ea647-e55d-40a5-ad73-f66b051f9ef2 | 60 | +X (porthole and ladder) | Second attempt; first task c02ec01c-7afd-4c60-b7a5-9ce6403061e7 billed 40. Final has stronger toy silhouette; ladder remains thin. |
 | env_copper_chimney | 20731b95-f36e-4fb3-a188-6821273c39ad | 40 | +X (round gauges) | Three integrated smokestacks on square iron base; no visible problems in preview. |
+| env_moss_dock | b619b473-6a8f-4b96-98a5-16a6e01b4e9b | 40 | +X (rope-hung dock edge) | Barrel, bollards, and coiled rope integrated with dock; no visible problems in preview. |
+| env_slag_pourtower | fdb3c62e-18e9-45e3-90a4-99bbc6e4fca7 | 60 | +X (ladder and slag stream) | Second attempt; first task 838e6c0a-7484-4287-8e45-2dd7c1db88bd billed 40 and had detached lever. Check side basin connection during cleanup. |
+| env_slag_spire | 33b9193e-3494-4256-9675-fb31eb564173 | 40 | +X (orange porthole) | Integrated walkway ring; no visible problems in preview. |
+| env_scrap_heap | 33bd2871-434f-4db8-9406-e113a271875d | 40 | +X (gear face) | Clustered scrap is one pile; small peripheral bits may need trimming. |
