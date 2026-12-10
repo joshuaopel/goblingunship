@@ -778,10 +778,13 @@ function loadTripo(){if(!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader();
  PRE.add(fetch('art/models/models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(list=>{
   for(const[k,f]of Object.entries(list.slots||{}))if(ASSETS[k]&&f)ASSETS[k].glb='art/models/'+f;
   const fail=(k,e,res)=>{console.warn('GLB failed, keeping proxy:',k,e);res(null);};
-  const jobs=Object.entries(ASSETS).filter(([,a])=>a.glb).map(([k,a])=>PRE.add(new Promise(res=>{
+  const LATE=new Set(Object.values(CHAR_SLOT));/* rigged characters (~9 MB) load after the game is playable; stand-ins until then */
+  const job=([k,a])=>new Promise(res=>{
    if(/\.json$/.test(a.glb))fetch(a.glb).then(r=>r.json()).then(j=>{const bin=atob(j.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
      L.parse(u8.buffer,'',gl=>{if(j.rigged)CHAR[k]={scene:toonSkin(gl.scene),clips:gl.animations||[]};else TPL[k]=toonify(gl.scene);res(k);},e=>fail(k,e,res));}).catch(e=>fail(k,e,res));
-   else L.load(a.glb,gl=>{TPL[k]=toonify(gl.scene);res(k);},undefined,e=>fail(k,e,res));})));
+   else L.load(a.glb,gl=>{TPL[k]=toonify(gl.scene);res(k);},undefined,e=>fail(k,e,res));});
+  const all=Object.entries(ASSETS).filter(([,a])=>a.glb),jobs=all.filter(([k])=>!LATE.has(k)).map(e=>PRE.add(job(e))),late=all.filter(([k])=>LATE.has(k));
+  const lateGo=()=>{if(!PRE.done)return setTimeout(lateGo,400);late.reduce((p,e)=>p.then(()=>job(e)),Promise.resolve());};lateGo();
   return Promise.all(jobs).then(done=>{if(done.some(Boolean)){rebuildHero();if(state==='title')resetLevel();}});}));}
 
 /* ---------- Audio (all synth) ---------- */
