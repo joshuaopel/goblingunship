@@ -260,7 +260,7 @@
     {
       "slot": "shield",
       "priority": 4,
-      "status": "generated",
+      "status": "in_game",
       "mode": "image_to_model",
       "concept": "concepts/concept.pickups.png",
       "prompt": "Pickup: teal orb with shield emblem and cyan ring. Crop the MIDDLE item.",
@@ -268,7 +268,7 @@
       "game_triangles": 1200,
       "game_size_units": 1.7,
       "raw_face_limit": 8000,
-      "feedback": "In game. Ring needed a higher triangle budget (6k) to survive cleanup.",
+      "feedback": "Redo works; in game.",
       "tripo_task_id": "34758e80-9f97-4e1b-98ec-fb2f8ddca2e3",
       "credits": 80
     },
@@ -401,7 +401,7 @@
     {
       "slot": "env_copper_gantry",
       "priority": 5,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -411,7 +411,7 @@
       "game_triangles": 3000,
       "game_size_units": 9,
       "raw_face_limit": 12000,
-      "feedback": "Cleaned and in game.",
+      "feedback": "Redo works; in game.",
       "tripo_task_id": "893ff43c-4fbe-4cda-ba35-4d32e233b4a7",
       "credits": 60
     },
@@ -520,7 +520,7 @@
     {
       "slot": "env_crates",
       "priority": 5,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "concept": null,
       "category": "environment",
@@ -530,7 +530,7 @@
       "game_triangles": 1500,
       "game_size_units": 4,
       "raw_face_limit": 6000,
-      "feedback": "Cleaned and in game.",
+      "feedback": "Redo works; in game.",
       "tripo_task_id": "51652657-5a2a-4171-94d0-39fb46d6358b",
       "credits": 80
     },

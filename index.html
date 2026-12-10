@@ -737,13 +737,14 @@ function toonify(root){const ink=[];root.traverse(o=>{if(!o.isMesh)return;ink.pu
  const nm=ms.map(m=>{const t=m.map||null;if(t){t.magFilter=THREE.NearestFilter;t.anisotropy=1;}return new THREE.MeshLambertMaterial({map:t,emissiveMap:t,color:t?0xffffff:(m.color?m.color.getHex():0xb8582c),emissive:t?0xc8c8c8:0x1a0e08,transparent:m.transparent,opacity:m.opacity,side:m.side});});
  o.material=Array.isArray(o.material)?nm:nm[0];});for(const o of ink){const sh=new THREE.Mesh(o.geometry,inkMat);sh.name=o.name+'_ink';o.add(sh);}return root;}
 /* Painted 512px tiles (art/textures): swap into the procedural materials once loaded; failures keep the canvas art. */
-const TEX_TILE=7.6;let edgeTex=null;const edgeMat=new THREE.MeshLambertMaterial({color:0xffffff,visible:false});
+const TEX_TILE=7.6,POSTERS=[];let edgeTex=null;const edgeMat=new THREE.MeshLambertMaterial({color:0xffffff,visible:false});
 function loadTextures(){const TL=new THREE.TextureLoader();
  const put=(t,img,rep)=>{t.image=img;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);t.needsUpdate=true;};
  const get=(f,cb)=>PRE.add(new Promise(res=>TL.load('art/textures/'+f+'.png',t=>{try{cb(t.image);}catch(e){console.warn(e);}res(f);},undefined,()=>{console.warn('texture missing, keeping canvas art:',f);res(null);})));
  BIOMES.forEach((b,i)=>{const BM=BIOME_MATS[i],rep=[HALF*2/TEX_TILE,32/TEX_TILE];
   get('floor_'+b.id+'_a',img=>{put(BM.a.map,img,rep);BM.a.emissiveMap=null;BM.a.needsUpdate=true;});get('floor_'+b.id+'_b',img=>{put(BM.b.map,img,rep);BM.b.needsUpdate=true;});});
  get('cloud_deck',img=>put(deckTex,img,[1,1]));
+ ['vince','auntie','gunship'].forEach(n=>get('poster_'+n,img=>{const t=new THREE.Texture();put(t,img);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;POSTERS.push(new THREE.MeshBasicMaterial({map:t,color:0xf2f2f2}));}));
  get('edge_rail',img=>{edgeTex=new THREE.Texture();put(edgeTex,img);edgeMat.map=edgeTex;edgeMat.visible=true;edgeMat.needsUpdate=true;});}
 function edgeStrip(len){const w=1.6,g=new THREE.PlaneGeometry(w,len),pa=g.attributes.position,uv=g.attributes.uv;
  for(let v=0;v<uv.count;v++)uv.setXY(v,(pa.getY(v)/len+.5)*len/(w*4),pa.getX(v)>0?1:0);return g;}
@@ -810,7 +811,9 @@ function buildStage(){
    const heavy=ch==='X',kind=heavy?B.heavy:B.cover[(l+r+i)%2],m=model(kind);const x=laneX(l),p=s0+r*ROW+ROW/2;
    m.position.set(x,0,-p);stageG.add(m);covers.push({x,p,hw:1.8,hd:3.6,h:5,hp:heavy?150:50,max:heavy?150:50,state:0,mesh:m,chunk:i});}));
   c.waves&&c.waves.forEach((w,k)=>encs.push({units:w,trig:s0+4+k*Math.max(8,c.len*.5),done:false,i,s0,c,amb:c.role==='ambush'}));});
- arenaIdx=plan.chunks.length-1;const A=plan.chunks[arenaIdx];arenaP=A.s0+A.len/2;drawRoute($('#routeCv'),plan);}
+ arenaIdx=plan.chunks.length-1;const A=plan.chunks[arenaIdx];arenaP=A.s0+A.len/2;
+ /* Studio wall behind the boss: two show billboards with posters at the top of the arena. */
+ for(const sd of[-1,1]){const p=envProp('env_show_billboard',7.5,0);if(!p)break;if(POSTERS.length){const z=p.userData.sz,pm=new THREE.Mesh(new THREE.PlaneGeometry(z.x*.8,z.y*.46),POSTERS[(plan.seed+(sd>0?1:0))%POSTERS.length]);pm.position.set(0,z.y*.66,p.userData.zf+.03);p.add(pm);}p.position.set(sd*9.4,0,-(arenaP+D-11.5));p.rotation.order="YXZ";p.rotation.y=-sd*.18;p.rotation.x=-.95;stageG.add(p);}drawRoute($('#routeCv'),plan);}
 const hazeM=new THREE.MeshBasicMaterial({color:0xbfd4ff,transparent:true,opacity:.2,depthWrite:false});
 const cloudM=new THREE.MeshLambertMaterial({color:0xfff6ea,emissive:0x3a3048,transparent:true,opacity:.62,depthWrite:false});
 const deckTex=ctex(64,64,(x,w,h)=>{const r=rand(99);x.fillStyle='#efe2f1';x.fillRect(0,0,w,h);
@@ -823,7 +826,7 @@ let skyFx=[];
 /* Environment props from Tripo (art/models): clone scaled to a height, base at y=0, centred. null if not loaded. */
 function envProp(k,h,rot){const t=TPL[k];if(!t)return null;const c=t.clone(true);if(rot)c.rotation.y=rot;const b=new THREE.Box3().setFromObject(c),sz=b.getSize(new THREE.Vector3());
  const s=h/Math.max(sz.y,1e-3);c.scale.multiplyScalar(s);const b2=new THREE.Box3().setFromObject(c),ct=b2.getCenter(new THREE.Vector3());c.position.set(c.position.x-ct.x,c.position.y-b2.min.y,c.position.z-ct.z);
- const g=new THREE.Group();g.add(c);g.userData.w=Math.max(b2.max.x-b2.min.x,b2.max.z-b2.min.z);return g;}
+ const g=new THREE.Group();g.add(c);g.userData.w=Math.max(b2.max.x-b2.min.x,b2.max.z-b2.min.z);g.userData.sz=b2.getSize(new THREE.Vector3());g.userData.zf=b2.max.z-ct.z;return g;}
 function envAt(k,h,x,y,z,s,cr){const p=envProp(k,h,-s*.4+(cr()-.5)*.5);if(!p)return null;p.position.set(x,y,z);stageG.add(p);return p;}
 function skyDecor(B,c,cr,i){const s0=c.s0,len=c.len,zc=-(s0+len/2);
  {const N=c.plane==='sky'?1:14;for(let k=0;k<N;k++){const p0=s0+len*k/N,p1=s0+len*(k+1)/N,a=cloudAt((p0+p1)/2);if(a<.01)continue;
@@ -855,7 +858,9 @@ function skyDecor(B,c,cr,i){const s0=c.s0,len=c.len,zc=-(s0+len/2);
 function decorate(bio,c,cr){const s0=c.s0,len=c.len,zc=-(s0+len/2);
  /* Copperworks Scrap Hour is a TV show: camera cranes, spotlight rigs and billboards line the course. */
  if(c.index>0&&cr()<.3){const sd=cr()<.5?-1:1,SP=[['env_show_camera',6.5],['env_show_spotlight',8],['env_show_billboard',6]],k=SP[cr()*3|0],z=-(s0+3+cr()*Math.max(1,len-6));
-  const p=envProp(k[0],k[1]*(bio==='slag'?1.9:1),-sd*(k[0]==='env_show_billboard'?.35:.85));if(p){p.position.set(sd*(HALF+(k[0]==='env_show_billboard'?3.6:2.7)),bio==='slag'?-8:-.6,z);stageG.add(p);}}
+  const bb=k[0]==='env_show_billboard',rot=-sd*(bb?1.05:.85),p=envProp(k[0],k[1]*(bio==='slag'?1.9:1),bb?0:rot);
+  if(p&&bb){if(POSTERS.length){const z=p.userData.sz,pm=new THREE.Mesh(new THREE.PlaneGeometry(z.x*.8,z.y*.46),POSTERS[cr()*POSTERS.length|0]);pm.position.set(0,z.y*.66,p.userData.zf+.03);p.add(pm);}p.rotation.y=rot;}
+  if(p){p.position.set(sd*(HALF+(k[0]==='env_show_billboard'?2.1:2.7)),bio==='slag'?-8:-.6,z);stageG.add(p);}}
  for(const s of[-1,1]){
   if(bio==='moss'){for(let z=0;z<len;z+=4){const w=at(box(1.2,1.2,4,z%8?MAT.stone:MAT.stoneD),s*(HALF+.6),.1,-(s0+z+2));stageG.add(w);}
    for(let k=0;k<4;k++){const ly=mesh(G('Circle',.6+cr()*.5,6),MAT.lily);ly.rotation.x=-Math.PI/2;ly.position.set(s*(HALF+2+cr()*6),-.6,-(s0+cr()*len));stageG.add(ly);}
@@ -1527,7 +1532,7 @@ function frame(t){requestAnimationFrame(frame);let dt=Math.min(.1,(t-last)/1000)
  Cue.tick(performance.now());draw(t);}
 
 runSeed=271828;$('#seed').value=runSeed;resize();resetLevel();show('title');loadTextures();loadTripo();Cue.setEnabled(Cue.enabled);Cue.load();addEventListener('hashchange',()=>{if(Cue.data&&location.hash==='#cue-preview'&&!$('#cueDev').classList.contains('on'))buildCueDev();});requestAnimationFrame(frame);
-window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{give(t){addPickup(t,pl.x,pl.p,plHi);},seg(){return seg;},mult(){return mult();},segStart(k){segDone=new Set();const i=plan.chunks.findIndex(c=>c.plane==='low'&&c.index>1&&c.role!=='arena'&&c.role!=='landing');plan.twists=[{kind:k,from:i,to:i}];camP=Math.max(camP,plan.chunks[i].s0-D*.35+1);},spawn(t,dx,dp,ex){return!!spawnEnemy(t,pl.x+dx,pl.p+dp,Object.assign({cd:.3,ph:'idle',n:0,minX:-8,maxX:8,dir:-1,tx:pl.x+dx,fire:1,spd:4,hidden:t==='popper'},ex||{}));},popper(){return enemies.find(e=>e.type==='popper'&&!e.dead);},enemyTypes(){return[...new Set(enemies.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).map(e=>e.type))];},plScreen(){const v=pl.mesh.getWorldPosition(new THREE.Vector3()).project(cam),r=$('#box').getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};},form(sh,n){spawnFormation(sh,n,plHi,false,Math.random);},formInfo(){const F=forms[forms.length-1];return F?{shape:F.shape,onScreen:F.members.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).length,alive:F.members.filter(e=>!e.dead).length}:null;},killForm(){const F=forms[forms.length-1];let k=0;for(const e of F.members)if(!e.dead){killEnemy(e);k++;}return k;},get score(){return score},get pickups(){return pickups.length},hit(){hitPlayer();},pip(x,p,vx,vp){addPip(x,p,vx,vp,false);},get pips(){return pips.length;}},get state(){return state},startRun,go,get pl(){return pl},get camP(){return camP},get boss(){return boss},get plan(){return plan},get level(){return level},K,update,genLevel,validate,get freeze(){return freeze},set freeze(v){freeze=v}};
+window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{posters(){const r=[];stageG.traverse(o=>{if(o.material&&POSTERS.includes(o.material)){const v=o.getWorldPosition(new THREE.Vector3());r.push([+v.x.toFixed(1),+(-v.z).toFixed(1)]);}});return r;},jumpTo(p){camP=p;pl.p=p-6;},give(t){addPickup(t,pl.x,pl.p,plHi);},seg(){return seg;},mult(){return mult();},segStart(k){segDone=new Set();const i=plan.chunks.findIndex(c=>c.plane==='low'&&c.index>1&&c.role!=='arena'&&c.role!=='landing');plan.twists=[{kind:k,from:i,to:i}];camP=Math.max(camP,plan.chunks[i].s0-D*.35+1);},spawn(t,dx,dp,ex){return!!spawnEnemy(t,pl.x+dx,pl.p+dp,Object.assign({cd:.3,ph:'idle',n:0,minX:-8,maxX:8,dir:-1,tx:pl.x+dx,fire:1,spd:4,hidden:t==='popper'},ex||{}));},popper(){return enemies.find(e=>e.type==='popper'&&!e.dead);},enemyTypes(){return[...new Set(enemies.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).map(e=>e.type))];},plScreen(){const v=pl.mesh.getWorldPosition(new THREE.Vector3()).project(cam),r=$('#box').getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};},form(sh,n){spawnFormation(sh,n,plHi,false,Math.random);},formInfo(){const F=forms[forms.length-1];return F?{shape:F.shape,onScreen:F.members.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).length,alive:F.members.filter(e=>!e.dead).length}:null;},killForm(){const F=forms[forms.length-1];let k=0;for(const e of F.members)if(!e.dead){killEnemy(e);k++;}return k;},get score(){return score},get pickups(){return pickups.length},hit(){hitPlayer();},pip(x,p,vx,vp){addPip(x,p,vx,vp,false);},get pips(){return pips.length;}},get state(){return state},startRun,go,get pl(){return pl},get camP(){return camP},get boss(){return boss},get plan(){return plan},get level(){return level},K,update,genLevel,validate,get freeze(){return freeze},set freeze(v){freeze=v}};
 }
 </script>
 </body>

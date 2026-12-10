@@ -1,21 +1,21 @@
 {
  "slot": "shield",
  "src": "shield.glb",
- "tris_in": 8373,
- "verts_in": 8303,
+ "tris_in": 7884,
+ "verts_in": 5061,
  "textures": [
   [
-   "Color_cdc84fa9-4b69-4496-95b9-1731897bf34a",
+   "Color_34758e80-9f97-4e1b-98ec-fb2f8ddca2e3",
    [
     512,
     512
    ]
   ]
  ],
- "tris_out": 5998,
+ "tris_out": 1200,
  "nodes": [
   "shield"
  ],
  "size_units": 1.7,
- "bytes": 316096
+ "bytes": 92984
 }
