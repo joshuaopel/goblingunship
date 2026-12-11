@@ -812,7 +812,9 @@
       "slot": "env_launch_ramp",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "0474ce1e-bd07-43a6-85cf-9d5dc06d6b26",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Steam catapult launch ramp: a riveted steel ramp rising toward +Y with brass steam pistons, hazard stripes and arrow lights on the deck. 10 units long along Y, 6 wide. Marks the start of a climb to the sky map. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -820,7 +822,9 @@
       "slot": "env_landing_strip",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "77896ab5-839c-4162-adb8-31ec334c1e46",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Sky landing deck / touchdown strip: flat riveted platform with yellow chevrons and runway lamps, 10 units along Y, 6 wide, flat top. Marks the dive back to the ground. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -828,7 +832,9 @@
       "slot": "env_cloud_gate",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "88a521b8-dc3f-4d20-8496-16526a6ffe59",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Giant brass ring gate wrapped in cloud wisps with blinking lamps, 9 units across, ring faces +Y (you fly through it). Sky-map entrance. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
