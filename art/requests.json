@@ -700,7 +700,9 @@
       "slot": "env_light_truss",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "67870010-2ac7-44c6-a5e3-d0e50d9c20a3",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Lighting tower: square truss, two big cyan stage lights and a camera-crane arm. 9 units tall. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -708,7 +710,9 @@
       "slot": "env_tv_camera_crane",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "failed",
+      "tripo_task_id": "5d39365b-d909-41ba-bd37-2789c18d6a9e",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Studio TV camera on a thick crane boom. Front +X = lens. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -716,7 +720,9 @@
       "slot": "env_host_podium",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "5a1a68f7-885e-4de1-9384-d2f98441d6e2",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Vince's announcer podium: old ribbon microphone, skull-gear banner on the front. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
