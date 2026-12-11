@@ -724,7 +724,9 @@
       "slot": "env_conveyor",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "6272b77b-deb8-4fbc-af89-59e4b913962c",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Conveyor belt segment, exactly 8 units long along Y, rollers and side rails, flat top. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -732,7 +734,9 @@
       "slot": "env_spike_roller",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "a9fbea58-5fb8-4b79-b97a-c6705f2f7d8f",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Rotating spiked drum on a frame; chunky blunt toy spikes. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -740,7 +744,9 @@
       "slot": "env_cage_gate",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "1e0992c0-3843-4003-b00c-143f6ebad802",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Arena entry gate: portcullis in a riveted frame with two warning lamps. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
