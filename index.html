@@ -427,7 +427,7 @@ body[data-state=pause] #arcade{display:none}
     <div class="ribbon tribbon">STARRING RIVET IN <b>GOBLIN GUNSHIP: STEAM &amp; SCRAP</b></div>
     <p class="sub">Every round rebuilt from scratch · <b>no level is ever the same</b></p>
     <div class="row2"><label for="seed">RUN SEED</label><input id="seed" inputmode="numeric" autocomplete="off" spellcheck="false"><button class="alt" id="reroll">REROLL</button></div>
-    <div class="row2"><button id="fly">FLY!</button><button class="alt" id="pix">PIXELS: CHUNKY</button><button class="alt cueTog" aria-pressed="true">ARCADE COMMENTARY: ON</button></div>
+    <div class="row2"><button id="fly">FLY!</button><button class="alt" id="pix">PIXELS: CHUNKY</button><button class="alt" id="camb">CAMERA: CHASE</button><button class="alt cueTog" aria-pressed="true">ARCADE COMMENTARY: ON</button></div>
     <p class="keys"><span class="tch"><b>MOVE</b> with the stick or drag the screen · <b>AUTO FIRE</b> is on · smash <b>BOMB</b> to wipe the screen<br>chain kills → multiplier → <b style="color:var(--rage)">GOBLIN RAGE</b></span><span class="legend" id="legend"></span><span class="kb"><kbd>WASD</kbd>/<kbd>←↑→↓</kbd> fly · hold <kbd>SPACE</kbd> fire · <kbd>SHIFT</kbd>/<kbd>K</kbd> BOILER BOMB<br>
       <kbd>F</kbd> autofire · <kbd>M</kbd> mute · <kbd>C</kbd> commentary · <kbd>ESC</kbd> pause · chain kills → multiplier → <b style="color:var(--rage)">GOBLIN RAGE</b></span></p>
   </div>
@@ -618,7 +618,14 @@ const laneX=l=>(l-MIDL)*LANE;
 const canvas=$('#gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 const scene=new THREE.Scene();
-const cam=new THREE.OrthographicCamera(-VIEW_W/2,VIEW_W/2,VIEW_H/2,-VIEW_H/2,1,200);
+const ocam=new THREE.OrthographicCamera(-VIEW_W/2,VIEW_W/2,VIEW_H/2,-VIEW_H/2,1,200);
+/* Chase camera: lower 38° perspective. Framed so the play window's near and far edges sit exactly at the screen's bottom and top
+   (same D as the classic view, so spawns and timing are unchanged); it slides sideways with the pilot to keep his side of the field in view. */
+const CH_TH=38*Math.PI/180,CH_FOV=26,CH_A=CH_FOV/2*Math.PI/180,CH_Y=2*D/(Math.tan(CH_TH+CH_A)-Math.tan(CH_TH-CH_A)),CH_C=-D+CH_Y*(Math.tan(CH_TH)-Math.tan(CH_TH-CH_A));
+const pcam=new THREE.PerspectiveCamera(CH_FOV,3/4,1,500);let camX=0;
+let camMode=(()=>{try{return localStorage.getItem('gg_cam')||'chase';}catch(e){return 'chase';}})();
+let cam=camMode==='chase'?pcam:ocam;
+function setCam(m){camMode=m;cam=m==='chase'?pcam:ocam;cam.zoom=1;cam.updateProjectionMatrix();try{localStorage.setItem('gg_cam',m);}catch(e){}const b=$('#camb');if(b)b.textContent='CAMERA: '+(m==='chase'?'CHASE':'CLASSIC');}
 const hemi=new THREE.HemisphereLight(0xffd9a8,0x1a0c0a,0.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d0,0.7);sun.position.set(-8,10,6);scene.add(sun);
 const fireL=new THREE.DirectionalLight(0xff7a30,0.22);fireL.position.set(5,3,-6);scene.add(fireL);
@@ -1309,6 +1316,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.code==='Enter
  if(e.code==='KeyF'&&state==='play'){autofire=!autofire;toast(autofire?'AUTOFIRE ON':'AUTOFIRE OFF');}
  if((e.code==='Space'||e.code==='Enter')&&state==='card'&&cardT>.6)go();
  if(state==='ad'&&['Space','Enter','Escape','KeyX'].includes(e.code)){e.preventDefault();skipAd();}
+ if(e.code==='KeyC'&&!e.repeat)setCam(camMode==='chase'?'classic':'chase');
  if(e.code==='Enter'&&state==='title')startRun(parseSeed($('#seed').value));});
 addEventListener('keyup',e=>{K[e.code]=false;});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;if(state==='play')setPause(true);});
@@ -1516,7 +1524,8 @@ function attract(dt){titleT+=dt;camP=D-4+((Math.sin(titleT*.06-1.57)+1)/2)*(aren
 /* ---------- Render ---------- */
 const v3=new THREE.Vector3();
 function draw(t){const sx=shake>0?(R()-.5)*shake*1.8:0,sz=shake>0?(R()-.5)*shake*1.8:0,dist=60;
- cam.position.set(sx,dist*Math.cos(TILT),-camP+dist*Math.sin(TILT)+sz);cam.lookAt(sx,0,-camP+sz);
+ if(cam===pcam){const tx=Math.max(-4.8,Math.min(4.8,pl.x*.45));camX+=(tx-camX)*.08;const lp=camP+CH_C;pcam.position.set(camX+sx,CH_Y,-(lp-CH_Y*Math.tan(CH_TH))+sz);pcam.lookAt(camX+sx,0,-lp+sz);}
+ else{cam.position.set(sx,dist*Math.cos(TILT),-camP+dist*Math.sin(TILT)+sz);cam.lookAt(sx,0,-camP+sz);}
  {const a=pl.alt||0,cc=cloudAt(pl.p),z=foot?1+(FZ-1)*Math.min(1,foot.phase==='land'?foot.t/1.3:foot.phase==='lift'?1-foot.t/1.2:1):1/(1+.22*a);$('#mist').style.opacity=(state==='play'?Math.min(.8,3.2*cc*(1-cc)):0).toFixed(3);if(Math.abs(cam.zoom-z)>.002){cam.zoom=z;cam.updateProjectionMatrix();}}
  if(pl.mesh){const a=pl.alt||0;pl.mesh.position.set(pl.x,altY(a)+Math.sin(t*.004)*.12,-pl.p);if(foot){pl.mesh.position.set(foot.cx,foot.cy,-foot.cp);}pl.mesh.scale.setScalar(1.3*(1+.3*a));pl.mesh.rotation.z=foot?0:-pl.vx*.035;pl.mesh.rotation.x=foot?0:-pl.vp*.02;
   const u=pl.mesh.userData;if(u.rotor)u.rotor.rotation.y+=foot?foot.rot:rage>0?.9:.55;if(u.tail)u.tail.rotation.x+=.4;
@@ -1694,6 +1703,7 @@ $('#fly').onclick=()=>startRun(parseSeed($('#seed').value));
 $('#go').onclick=go;
 $('#reroll').onclick=()=>{runSeed=newSeed();$('#seed').value=runSeed;level=1;resetLevel();};
 $('#seed').addEventListener('change',()=>{runSeed=parseSeed($('#seed').value);level=1;resetLevel();});
+$('#camb').onclick=()=>setCam(camMode==='chase'?'classic':'chase');setCam(camMode);
 $('#pix').onclick=()=>{pixMode=pixMode==='chunky'?'crisp':'chunky';$('#pix').textContent='PIXELS: '+pixMode.toUpperCase();resize();};
 $('#resume').onclick=()=>setPause(false);
 for(const b of document.querySelectorAll('.cueTog'))b.onclick=()=>Cue.setEnabled(!Cue.enabled);
@@ -1716,7 +1726,7 @@ function frame(t){requestAnimationFrame(frame);let dt=Math.min(.1,(t-last)/1000)
  Cue.tick(performance.now());draw(t);}
 
 runSeed=271828;$('#seed').value=runSeed;resize();resetLevel();show('title');loadTextures();loadTripo();Cue.setEnabled(Cue.enabled);Cue.load();addEventListener('hashchange',()=>{if(Cue.data&&location.hash==='#cue-preview'&&!$('#cueDev').classList.contains('on'))buildCueDev();});requestAnimationFrame(frame);
-window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{rate(d){rate(d);},ratings(){return Math.round(ratings);},ad(){playAd(()=>{state='card';show('card');});},chars(){return Object.fromEntries(Object.entries(CHAR).map(([k,v])=>[k,v.clips.map(c=>c.name)]));},footAnim(){return foot&&foot.pilot.userData.cur;},gdbg(){return enemies.filter(e=>e.foot&&!e.dead).map(e=>({x:+e.x.toFixed(1),p:+e.p.toFixed(1),hp:e.hp,alt:e.alt,hid:e.hidden,rise:e.rise}));},rival(){return foot?{x:foot.rx,p:foot.rp}:null;},grunts(){return enemies.filter(e=>e.foot&&!e.dead).map(e=>({x:e.x,p:e.p}));},foot(){return foot?{phase:foot.phase,wave:foot.wave,nWave:foot.nWave,clear:foot.clear,wire:+foot.wire.toFixed(2),grunts:enemies.filter(e=>e.foot&&!e.dead).length}:null;},pad(){return pad?{p:pad.p,used:pad.used}:null;},toPad(){if(!pad)return false;camP=Math.max(camP,pad.p-D*.3);pl.x=pad.x;pl.p=pad.p;pl.vx=pl.vp=0;return true;},livery(){return pl.livery;},posters(){const r=[];stageG.traverse(o=>{if(o.material&&POSTERS.includes(o.material)){const v=o.getWorldPosition(new THREE.Vector3());r.push([+v.x.toFixed(1),+(-v.z).toFixed(1)]);}});return r;},jumpTo(p){camP=p;pl.p=p-6;},give(t){addPickup(t,pl.x,pl.p,plHi);},seg(){return seg;},mult(){return mult();},segStart(k){segDone=new Set();const i=plan.chunks.findIndex(c=>c.plane==='low'&&c.index>1&&c.role!=='arena'&&c.role!=='landing');plan.twists=[{kind:k,from:i,to:i}];camP=Math.max(camP,plan.chunks[i].s0-D*.35+1);},spawn(t,dx,dp,ex){return!!spawnEnemy(t,pl.x+dx,pl.p+dp,Object.assign({cd:.3,ph:'idle',n:0,minX:-8,maxX:8,dir:-1,tx:pl.x+dx,fire:1,spd:4,hidden:t==='popper'},ex||{}));},popper(){return enemies.find(e=>e.type==='popper'&&!e.dead);},enemyTypes(){return[...new Set(enemies.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).map(e=>e.type))];},plScreen(){const v=(foot&&foot.pilot.visible?foot.pilot:pl.mesh).getWorldPosition(new THREE.Vector3()).project(cam),r=$('#box').getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};},form(sh,n){spawnFormation(sh,n,plHi,false,Math.random);},formInfo(){const F=forms[forms.length-1];return F?{shape:F.shape,onScreen:F.members.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).length,alive:F.members.filter(e=>!e.dead).length}:null;},killForm(){const F=forms[forms.length-1];let k=0;for(const e of F.members)if(!e.dead){killEnemy(e);k++;}return k;},get score(){return score},get pickups(){return pickups.length},hit(){hitPlayer();},pip(x,p,vx,vp){addPip(x,p,vx,vp,false);},get pips(){return pips.length;}},get state(){return state},startRun,go,get pl(){return pl},get camP(){return camP},get boss(){return boss},get plan(){return plan},get level(){return level},K,update,genLevel,validate,get freeze(){return freeze},set freeze(v){freeze=v}};
+window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{cam(m){setCam(m);return camMode;},rate(d){rate(d);},ratings(){return Math.round(ratings);},ad(){playAd(()=>{state='card';show('card');});},chars(){return Object.fromEntries(Object.entries(CHAR).map(([k,v])=>[k,v.clips.map(c=>c.name)]));},footAnim(){return foot&&foot.pilot.userData.cur;},gdbg(){return enemies.filter(e=>e.foot&&!e.dead).map(e=>({x:+e.x.toFixed(1),p:+e.p.toFixed(1),hp:e.hp,alt:e.alt,hid:e.hidden,rise:e.rise}));},rival(){return foot?{x:foot.rx,p:foot.rp}:null;},grunts(){return enemies.filter(e=>e.foot&&!e.dead).map(e=>({x:e.x,p:e.p}));},foot(){return foot?{phase:foot.phase,wave:foot.wave,nWave:foot.nWave,clear:foot.clear,wire:+foot.wire.toFixed(2),grunts:enemies.filter(e=>e.foot&&!e.dead).length}:null;},pad(){return pad?{p:pad.p,used:pad.used}:null;},toPad(){if(!pad)return false;camP=Math.max(camP,pad.p-D*.3);pl.x=pad.x;pl.p=pad.p;pl.vx=pl.vp=0;return true;},livery(){return pl.livery;},posters(){const r=[];stageG.traverse(o=>{if(o.material&&POSTERS.includes(o.material)){const v=o.getWorldPosition(new THREE.Vector3());r.push([+v.x.toFixed(1),+(-v.z).toFixed(1)]);}});return r;},jumpTo(p){camP=p;pl.p=p-6;},give(t){addPickup(t,pl.x,pl.p,plHi);},seg(){return seg;},mult(){return mult();},segStart(k){segDone=new Set();const i=plan.chunks.findIndex(c=>c.plane==='low'&&c.index>1&&c.role!=='arena'&&c.role!=='landing');plan.twists=[{kind:k,from:i,to:i}];camP=Math.max(camP,plan.chunks[i].s0-D*.35+1);},spawn(t,dx,dp,ex){return!!spawnEnemy(t,pl.x+dx,pl.p+dp,Object.assign({cd:.3,ph:'idle',n:0,minX:-8,maxX:8,dir:-1,tx:pl.x+dx,fire:1,spd:4,hidden:t==='popper'},ex||{}));},popper(){return enemies.find(e=>e.type==='popper'&&!e.dead);},enemyTypes(){return[...new Set(enemies.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).map(e=>e.type))];},plScreen(){const v=(foot&&foot.pilot.visible?foot.pilot:pl.mesh).getWorldPosition(new THREE.Vector3()).project(cam),r=$('#box').getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};},form(sh,n){spawnFormation(sh,n,plHi,false,Math.random);},formInfo(){const F=forms[forms.length-1];return F?{shape:F.shape,onScreen:F.members.filter(e=>!e.dead&&e.p<camP+D&&e.p>camP-D).length,alive:F.members.filter(e=>!e.dead).length}:null;},killForm(){const F=forms[forms.length-1];let k=0;for(const e of F.members)if(!e.dead){killEnemy(e);k++;}return k;},get score(){return score},get pickups(){return pickups.length},hit(){hitPlayer();},pip(x,p,vx,vp){addPip(x,p,vx,vp,false);},get pips(){return pips.length;}},get state(){return state},startRun,go,get pl(){return pl},get camP(){return camP},get boss(){return boss},get plan(){return plan},get level(){return level},K,update,genLevel,validate,get freeze(){return freeze},set freeze(v){freeze=v}};
 }
 </script>
 </body>
