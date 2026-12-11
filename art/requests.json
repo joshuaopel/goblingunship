@@ -908,7 +908,9 @@
       "slot": "sky_floating_island",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "42e08281-99f0-4d3a-ba26-60c7a1d3bc17",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Floating rock island with a tiny goblin shack, pipes and a windmill, roots hanging below; 8 units across, 6 tall. Seen from above in a sea of clouds. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -916,7 +918,9 @@
       "slot": "sky_balloon_buoy",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "7abfe539-3d56-4d07-8819-fdee3db74621",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Tethered observation balloon with a striped envelope and a basket with a lamp, 3 units across, 5 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -924,7 +928,9 @@
       "slot": "sky_rock_spire",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "42c9f092-9cbd-464f-a0d0-fad6149bf004",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Tall rock spire punching up through clouds, with a brass beacon on top, 3 units across, 10 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -932,7 +938,9 @@
       "slot": "sky_mooring_mast",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "c24f84ac-161b-4f6d-a758-298423c5264a",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Airship mooring mast tower: lattice tower with a rotating cap and signal lamps, 3 units across, 12 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -940,7 +948,9 @@
       "slot": "sky_wreck_drifter",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "aa786917-25ca-4e97-8b77-69d867238923",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Drifting wrecked airship gondola caught on a cloud, broken propellers (chunky), smoke stack, 6 units long along Y. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -948,7 +958,9 @@
       "slot": "cloud_tile",
       "category": "texture",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": null,
+      "credits": 0,
       "mode": "2d_image",
       "prompt": "512x512 seamless top-down cloud sea texture, soft lilac/cream clouds with depth, painted style, no text (save to art/textures/cloud_sea.png)."
     },
@@ -956,7 +968,9 @@
       "slot": "cloud_puffs",
       "category": "texture",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": null,
+      "credits": 0,
       "mode": "2d_image",
       "prompt": "1024x512 transparent sheet, 4x2 cells of 256: individual fluffy cloud puffs seen from above at 35 degrees, painted, soft edges (art/textures/cloud_puffs.png)."
     }
