@@ -772,7 +772,9 @@
       "slot": "env_cable_spool",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "151ed792-3328-44a5-96e8-e735c9a2f74c",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Big cable drum with chunky attached cables. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -780,7 +782,9 @@
       "slot": "env_lamp_post",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "e70d6256-209d-4722-8fe4-78adafcc258a",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Riveted lantern post, 3 units; lantern is a solid glowing box. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -788,7 +792,9 @@
       "slot": "env_flag_banner",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "0d3dfaa8-5b94-4238-a8d3-453c8bd895ca",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Skull-gear banner (purple/yellow) on a thick pole; banner is a solid slab. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
