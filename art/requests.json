@@ -876,7 +876,9 @@
       "slot": "env_raised_platform",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "failed",
+      "tripo_task_id": "8924c6e1-fc76-427d-99ca-02ff3511f0c0",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Raised steel platform with a ramp on one end (+Y) and railings on the sides: 8 units along Y, 4 wide, 1.5 tall. Ground units can drive up it. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -884,7 +886,9 @@
       "slot": "env_scaffold_tower",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "d0bcffa5-969c-423d-9e50-9268fb8bde0d",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Scaffold tower with two catwalk levels, ladder and a lamp on top: 3 by 3 footprint, 8 tall, thick beams. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -892,7 +896,9 @@
       "slot": "env_catwalk_bridge",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "b89913c9-9202-4268-b02d-097469ea167b",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Overhead catwalk bridge on two pylons spanning the arena, 30 units long along X, 4 high, with railings and banners. Players fly under it. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
@@ -900,7 +906,9 @@
       "slot": "env_stepped_terrace",
       "category": "environment",
       "priority": 8,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "381f7e34-3d28-4518-8db0-3623a02f7ecf",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Three stepped concrete/brick terraces with rusty edges, 8 units along Y, 6 deep, total height 3, to build tiers at the arena edge. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
     },
