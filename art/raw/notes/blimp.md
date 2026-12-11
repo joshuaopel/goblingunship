@@ -1,9 +1,10 @@
 # blimp
 
-- Tripo task ID: `f08e5091-1da7-4593-957f-781e12a1bba2` (`multiview_to_model`, v3.1, raw face limit 30,000). Inputs: matched orthographic `front`, `left`, `back`, `right` in `art/raw/concepts/blimp/`; `top` there for visual alignment review.
-- Credits: 30 this regeneration; 60 cumulative including the earlier blimp.
-- Blender Z-up front: +X, balloon nose and goblin-face gondola. Long axis: X, nose to tail.
-- Measured top-view yaw error: +0.03° from the balloon XY principal axis. Side-view balloon-top pitch: -0.50°. Front-view roll: -0.98°. Bottom Z: 0.000 (normalized raw units).
-- Bounding box X/Y/Z: 1.000 × 0.503 × 0.679 (normalized raw units). Balloon length/height from orthographic side view: approximately 2.3×; overall height/length 0.68.
-- Mirror check: 95th-percentile mirrored surface deviation 2.48% of width (mean 1.46%). Four thick struts, side propellers and tail fins appear attached; no visible floating parts.
-- Issues: Tripo output needed a small level and ground transform in Blender. The flat-shaded orthographic references produce a simpler paint finish than the original comic concept; top bands and patches remain visible. No letters or logos seen.
+- Tripo task ID: `5f4f18bf-68dc-4e3c-ba18-d5506d68aca0` (`multiview_to_model`, v3.1, 30,000 raw face limit, detailed hand-painted non-PBR texture).
+- Credits: 40 for the delivered generation, plus 20 for an unsuccessful repaint trial of the prior mesh; 120 cumulative for this slot.
+- Inputs: newly painted orthographic `front`, `left`, `back` views in `art/raw/concepts/blimp/`. The new `top` view documents the top-face paint design. The original boss concept and game comic art informed these views.
+- Blender Z-up front: +X, balloon nose and goblin face. Long axis: X, nose to tail.
+- Top-view yaw error: +0.54° from the balloon XY principal axis. Side-view balloon pitch: +0.16°. Front-view roll: -0.66°. Bottom Z: 0.000 normalized raw units.
+- Bounding box X/Y/Z: 1.002 × 0.503 × 0.679 normalized raw units, matching the approved prior model's dimensions. Overall height/length: 0.68.
+- Mirror check: 95th-percentile surface deviation 4.94% of width (mean 2.19%); stitched patches create most of the surface variation, while the balloon, gondola, struts, fins and side propellers appear aligned and attached.
+- Issues: Tripo's first repaint kept the old shape but remained too smooth, so it was rejected. The delivered multiview model has pronounced seams, rivets, repairs, and a readable face. Blender leveled, grounded and scaled this unrigged GLB to the previous bounding dimensions. No visible floating parts, text, or logos.
