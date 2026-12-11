@@ -1,0 +1,21 @@
+{
+ "slot": "env_jumbotron",
+ "src": "env_jumbotron.glb",
+ "tris_in": 11230,
+ "verts_in": 8798,
+ "textures": [
+  [
+   "Color_1c055330-bf41-45f4-a386-cd257af2d6e4",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 4000,
+ "nodes": [
+  "env_jumbotron"
+ ],
+ "size_units": 6,
+ "bytes": 208136
+}

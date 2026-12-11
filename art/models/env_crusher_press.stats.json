@@ -1,0 +1,23 @@
+{
+ "slot": "env_crusher_press",
+ "src": "env_crusher_press.glb",
+ "tris_in": 15226,
+ "verts_in": 10327,
+ "ram_tris": 461,
+ "textures": [
+  [
+   "Color_5e953af5-c3a2-4372-b0b0-56302e23b842",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3998,
+ "nodes": [
+  "env_crusher_press",
+  "ram"
+ ],
+ "size_units": 4,
+ "bytes": 186792
+}

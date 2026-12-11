@@ -1,0 +1,21 @@
+{
+ "slot": "env_barrel_hazard",
+ "src": "env_barrel_hazard.glb",
+ "tris_in": 7828,
+ "verts_in": 5359,
+ "textures": [
+  [
+   "Color_47dc5a72-bbc4-4a0d-b815-e66ddfeeba5d",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1200,
+ "nodes": [
+  "env_barrel_hazard"
+ ],
+ "size_units": 1.6,
+ "bytes": 116184
+}

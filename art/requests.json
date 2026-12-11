@@ -655,6 +655,158 @@
       "tripo_task_id": "2c3d96bc-bf34-4111-881f-b52320ba7b77",
       "credits": 40,
       "feedback": "In game."
+    },
+    {
+      "slot": "env_bleacher",
+      "category": "environment",
+      "priority": 6,
+      "status": "in_game",
+      "feedback": "Instanced along both rails with the sprite crowd seated on the steps.",
+      "prompt": "See arena kit order (batch 1)."
+    },
+    {
+      "slot": "env_jumbotron",
+      "category": "environment",
+      "priority": 6,
+      "status": "in_game",
+      "feedback": "Boss-arena backdrop; host video/art plays on the screen.",
+      "prompt": "See arena kit order (batch 1)."
+    },
+    {
+      "slot": "env_crusher_press",
+      "category": "environment",
+      "priority": 6,
+      "status": "in_game",
+      "feedback": "Timed crusher hazard on the route; ram animates (kept as its own node).",
+      "prompt": "See arena kit order (batch 1)."
+    },
+    {
+      "slot": "env_flame_jet",
+      "category": "environment",
+      "priority": 6,
+      "status": "in_game",
+      "feedback": "Timed floor flame hazard.",
+      "prompt": "See arena kit order (batch 1)."
+    },
+    {
+      "slot": "env_barrel_hazard",
+      "category": "environment",
+      "priority": 6,
+      "status": "in_game",
+      "feedback": "Shootable explosive barrels.",
+      "prompt": "See arena kit order (batch 1)."
+    },
+    {
+      "slot": "env_light_truss",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Lighting tower: square truss, two big cyan stage lights and a camera-crane arm. 9 units tall. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_tv_camera_crane",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Studio TV camera on a thick crane boom. Front +X = lens. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_host_podium",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Vince's announcer podium: old ribbon microphone, skull-gear banner on the front. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_conveyor",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Conveyor belt segment, exactly 8 units long along Y, rollers and side rails, flat top. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_spike_roller",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Rotating spiked drum on a frame; chunky blunt toy spikes. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_cage_gate",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Arena entry gate: portcullis in a riveted frame with two warning lamps. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_pipe_run",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Tileable straight bundle of 3 pipes with valves and brackets, exactly 8 units along Y, flat-cut ends. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_pipe_corner",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Matching 90-degree elbow for env_pipe_run. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_vent_stack",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Wall vent with louvres and a heat-glow grille, 3 units tall. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_cable_spool",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Big cable drum with chunky attached cables. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_lamp_post",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Riveted lantern post, 3 units; lantern is a solid glowing box. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_flag_banner",
+      "category": "environment",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Skull-gear banner (purple/yellow) on a thick pole; banner is a solid slab. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "gladiator_crusher",
+      "category": "character",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "RIGGED like pilot_rivet: huge armored goblin Stalker, padded shoulders, one glowing eye-slit helmet, giant wrench club attached to the hand. Clips idle/run/shoot/hurt/fall, in place. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "gladiator_sizzle",
+      "category": "character",
+      "priority": 7,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "RIGGED like pilot_rivet: goblin with fuel tanks on its back and an attached flamethrower nozzle. Clips idle/run/shoot/hurt/fall, in place. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     }
   ],
   "done": [

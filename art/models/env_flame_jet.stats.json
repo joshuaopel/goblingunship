@@ -1,0 +1,21 @@
+{
+ "slot": "env_flame_jet",
+ "src": "env_flame_jet.glb",
+ "tris_in": 9450,
+ "verts_in": 6746,
+ "textures": [
+  [
+   "Color_3321b7b1-debc-4652-af17-fb41144214ec",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1500,
+ "nodes": [
+  "env_flame_jet"
+ ],
+ "size_units": 2.5,
+ "bytes": 117260
+}

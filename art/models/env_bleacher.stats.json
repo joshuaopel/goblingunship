@@ -1,0 +1,21 @@
+{
+ "slot": "env_bleacher",
+ "src": "env_bleacher.glb",
+ "tris_in": 10950,
+ "verts_in": 7500,
+ "textures": [
+  [
+   "Color_b29fb56d-d447-4fc1-8f28-4f11ee1c59b3",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1500,
+ "nodes": [
+  "env_bleacher"
+ ],
+ "size_units": 8,
+ "bytes": 113676
+}
