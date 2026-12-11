@@ -100,11 +100,9 @@
    "durationMs": 1300,
    "priority": 60,
    "cooldownMs": 6000,
-   "draft": {
-    "speaker": "Rivet",
-    "portrait": "pilot.rage",
-    "line": "NOBODY scrapes this chopper but ME!"
-   }
+   "speaker": "Rivet",
+   "portrait": "pilot.rage",
+   "line": "NOBODY scrapes this chopper but ME!"
   },
   {
    "event": "bomb.drop",
@@ -118,11 +116,9 @@
    "sticker": "pop.clear",
    "durationMs": 1800,
    "priority": 80,
-   "draft": {
-    "speaker": "Auntie Sprocket",
-    "portrait": "mechanic.proud",
-    "line": "Held together! Mostly by spite, but held!"
-   }
+   "speaker": "Auntie Sprocket",
+   "portrait": "mechanic.proud",
+   "line": "Held together! Mostly by spite, but held!"
   },
   {
    "event": "chain.max",
@@ -137,11 +133,9 @@
    "durationMs": 1000,
    "priority": 35,
    "cooldownMs": 4000,
-   "draft": {
-    "speaker": "Rivet",
-    "portrait": "pilot.wince",
-    "line": "Shield's gone. Courage is next."
-   }
+   "speaker": "Rivet",
+   "portrait": "pilot.wince",
+   "line": "Shield's gone. Courage is next."
   },
   {
    "event": "chain.broken",
@@ -156,11 +150,9 @@
    "durationMs": 1100,
    "priority": 30,
    "cooldownMs": 6000,
-   "draft": {
-    "speaker": "Tin Wasp",
-    "portrait": "enemy.wasp",
-    "line": "Surprise! We charge by the bullet!"
-   }
+   "speaker": "Tin Wasp",
+   "portrait": "enemy.wasp",
+   "line": "Surprise! We charge by the bullet!"
   },
   {
    "event": "wave.elite",
