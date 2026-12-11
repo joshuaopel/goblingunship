@@ -305,6 +305,22 @@
    "line": "Uh-oh! Looks like SOMEBODY cut our contestant's fuel line. No idea who. Definitely not the producer.",
    "durationMs": 2400,
    "priority": 90
+  },
+  {
+   "event": "sky.up",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.celebrate",
+   "line": "Let's take this show to HIGHER ELEVATION!",
+   "durationMs": 2000,
+   "priority": 89
+  },
+  {
+   "event": "sky.down",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.cardread",
+   "line": "Back to the ground floor, folks! Mind the landing!",
+   "durationMs": 2000,
+   "priority": 89
   }
  ],
  "alternateBarks": [

@@ -178,7 +178,7 @@
       "game_triangles": 12000,
       "game_size_units": 12.0,
       "raw_face_limit": 30000,
-      "feedback": "Hand-painted remake in game; blimp propellers kept as separate spinning nodes.",
+      "feedback": "Turned 180 in cleanup (yaw 90) so its guns face the player.",
       "tripo_task_id": "3a3cecc2-c37f-401a-82cd-294cb7787259",
       "credits": 160
     },
@@ -807,6 +807,158 @@
       "status": "todo",
       "mode": "text_to_model",
       "prompt": "RIGGED like pilot_rivet: goblin with fuel tanks on its back and an attached flamethrower nozzle. Clips idle/run/shoot/hurt/fall, in place. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_launch_ramp",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Steam catapult launch ramp: a riveted steel ramp rising toward +Y with brass steam pistons, hazard stripes and arrow lights on the deck. 10 units long along Y, 6 wide. Marks the start of a climb to the sky map. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_landing_strip",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Sky landing deck / touchdown strip: flat riveted platform with yellow chevrons and runway lamps, 10 units along Y, 6 wide, flat top. Marks the dive back to the ground. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_cloud_gate",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Giant brass ring gate wrapped in cloud wisps with blinking lamps, 9 units across, ring faces +Y (you fly through it). Sky-map entrance. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_manhole_steam",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Round manhole cover with a steam vent grille, flat (height under 0.3), 2 units across, readable from above. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_rail_track",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Straight mine-cart rail segment with wooden sleepers, exactly 8 units along Y, flat (height under 0.4), flat-cut ends that tile. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_floor_hatch",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Square hazard-striped floor hatch with two doors, flat, 3 units across, rivets and a warning lamp. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_cargo_pallet",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Wooden pallet with strapped crates and a tarp, 2.5 units wide, 1.5 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_puddle_slag",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Flat glowing slag puddle with a cooled crust rim, height under 0.2, 3 units across. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_raised_platform",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Raised steel platform with a ramp on one end (+Y) and railings on the sides: 8 units along Y, 4 wide, 1.5 tall. Ground units can drive up it. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_scaffold_tower",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Scaffold tower with two catwalk levels, ladder and a lamp on top: 3 by 3 footprint, 8 tall, thick beams. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_catwalk_bridge",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Overhead catwalk bridge on two pylons spanning the arena, 30 units long along X, 4 high, with railings and banners. Players fly under it. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "env_stepped_terrace",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Three stepped concrete/brick terraces with rusty edges, 8 units along Y, 6 deep, total height 3, to build tiers at the arena edge. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "sky_floating_island",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Floating rock island with a tiny goblin shack, pipes and a windmill, roots hanging below; 8 units across, 6 tall. Seen from above in a sea of clouds. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "sky_balloon_buoy",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Tethered observation balloon with a striped envelope and a basket with a lamp, 3 units across, 5 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "sky_rock_spire",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Tall rock spire punching up through clouds, with a brass beacon on top, 3 units across, 10 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "sky_mooring_mast",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Airship mooring mast tower: lattice tower with a rotating cap and signal lamps, 3 units across, 12 tall. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "sky_wreck_drifter",
+      "category": "environment",
+      "priority": 8,
+      "status": "todo",
+      "mode": "text_to_model",
+      "prompt": "Drifting wrecked airship gondola caught on a cloud, broken propellers (chunky), smoke stack, 6 units long along Y. Chunky toy steampunk, no letters, nothing thin or floating. Front +X unless the prompt says otherwise. Target look: concepts/arena_mockup.png."
+    },
+    {
+      "slot": "cloud_tile",
+      "category": "texture",
+      "priority": 8,
+      "status": "todo",
+      "mode": "2d_image",
+      "prompt": "512x512 seamless top-down cloud sea texture, soft lilac/cream clouds with depth, painted style, no text (save to art/textures/cloud_sea.png)."
+    },
+    {
+      "slot": "cloud_puffs",
+      "category": "texture",
+      "priority": 8,
+      "status": "todo",
+      "mode": "2d_image",
+      "prompt": "1024x512 transparent sheet, 4x2 cells of 256: individual fluffy cloud puffs seen from above at 35 degrees, painted, soft edges (art/textures/cloud_puffs.png)."
     }
   ],
   "done": [
