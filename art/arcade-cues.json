@@ -262,7 +262,7 @@
    "event": "foot.start",
    "speaker": "Vince Brassmouth",
    "portrait": "host.celebrate",
-   "line": "It's HOSTILE TAKEOVER time! Our pilot's on foot, folks \u2014 somebody get that goblin a helmet!",
+   "line": "Our pilot's on foot, folks! The only way out is THEIR gunship \u2014 and they want it back!",
    "durationMs": 2400,
    "priority": 88
   },
@@ -297,6 +297,14 @@
    "line": "Ratings are tanking! The producer's sending in some friends!",
    "durationMs": 2200,
    "priority": 80
+  },
+  {
+   "event": "foot.sabotage",
+   "speaker": "Vince Brassmouth",
+   "portrait": "host.cardread",
+   "line": "Uh-oh! Looks like SOMEBODY cut our contestant's fuel line. No idea who. Definitely not the producer.",
+   "durationMs": 2400,
+   "priority": 90
   }
  ],
  "alternateBarks": [
