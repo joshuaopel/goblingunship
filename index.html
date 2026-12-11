@@ -774,7 +774,7 @@ function model(k){const g=PROXY[k]();const tpl=TPL[k];if(!tpl)return g;
  const bb=new THREE.Box3().setFromObject(g),sz=bb.getSize(new THREE.Vector3());const c=tpl.clone(true);
  const cs=new THREE.Box3().setFromObject(c).getSize(new THREE.Vector3());c.scale.setScalar(Math.max(sz.x,sz.y,sz.z)/Math.max(cs.x,cs.y,cs.z,1e-3)*(GLB_SCALE[k]||1));
  const cb2=new THREE.Box3().setFromObject(c),ctr=cb2.getCenter(new THREE.Vector3());c.position.set(-ctr.x,bb.min.y-cb2.min.y,-ctr.z);
- const out=new THREE.Group();out.add(c);const ud=Object.assign({},g.userData);ud.rotor=c.getObjectByName('rotor')||null;ud.tail=c.getObjectByName('tailrotor')||null;
+ const out=new THREE.Group();out.add(c);const ud=Object.assign({},g.userData);ud.rotor=c.getObjectByName('rotor')||null;ud.tail=c.getObjectByName('tailrotor')||null;ud.props=['blimp_rotor_port','blimp_rotor_starboard'].map(n=>c.getObjectByName(n)).filter(Boolean);
  for(const kk of['eye','ring','fuse'])ud[kk]=null;if(ud.body){out.add(g);g.visible=false;ud.glb=c;}out.userData=ud;return out;}
 /* Cleaned Tripo models: art/models/models.json maps slot -> file (written by tools/tripo_clean.py workflow).
    Missing list or a failed file = the procedural proxy stays. The preloader waits for every listed model. */
@@ -1103,7 +1103,7 @@ function startPass(b){const top=Math.min(b.p-4,camP+D-2),bot=camP-D+3,dir=b.pass
  b.fc=.35;SFX.warn();tele('stripe',b.ps.x0===b.ps.x1?b.ps.x0:0,b.ps.p0===b.ps.p1?b.ps.p0:(b.ps.p0+b.ps.p1)/2,b.ps.x0===b.ps.x1?3.6:HALF*2,b.ps.p0===b.ps.p1?3.6:b.ps.p0-b.ps.p1,.5);}
 function bossHit(d){if(!boss||boss.phase==='dead'||boss.phase==='gone'||boss.phase==='raid')return;const h0=boss.hp;boss.hp-=d;if(h0>boss.max/2&&boss.hp<=boss.max/2&&boss.hp>0)Cue.emit('boss.half',{boss:boss.def.chassis});boss.m.userData.body.position.x=(R()-.5)*.4;score+=d*10*mult();
  if(boss.hp<=0){boss.hp=0;boss.phase='dead';boss.t=0;frenzy(6);rate(30);SFX.boom(true);toast('SCRAPPED!!');freeze=.35;flashA=1;}}
-function updBoss(dt){const b=boss,u=b.m.userData,tempo=tempoB(),ch=b.def.chassis;b.t+=dt;
+function updBoss(dt){const b=boss,u=b.m.userData,tempo=tempoB(),ch=b.def.chassis;b.t+=dt;if(u.props)for(const p of u.props)p.rotation.z+=dt*(b.phase==='open'?4:14);
  const dx=b.tx-b.x,mv=Math.sign(dx)*Math.min(Math.abs(dx),5*tempo*dt);b.x+=mv;b.walk+=Math.abs(mv)*1.4+dt*.6;
  if(u.legs)u.legs.forEach((L,i)=>{L.rotation.x=Math.sin(b.walk*2+i*Math.PI)*.35;});
  if(u.body){u.body.position.y=(u.bodyY||3.4)+(ch==='blimp'?Math.sin(b.t*1.5)*.6:Math.abs(Math.sin(b.walk*2))*.25);u.body.position.x*=.8;}

@@ -170,7 +170,7 @@
     {
       "slot": "blimp",
       "priority": 3,
-      "status": "generated",
+      "status": "in_game",
       "mode": "image_to_model",
       "concept": "concepts/concept.boss.zeppelin.png",
       "prompt": "The Molten Zeppelin boss: patched red gasbag with brass bands, hanging copper gondola with goblin face grill at the FRONT, side propellers.",
@@ -178,7 +178,7 @@
       "game_triangles": 12000,
       "game_size_units": 12.0,
       "raw_face_limit": 30000,
-      "feedback": "Aligned remake in game.",
+      "feedback": "Hand-painted remake in game; blimp propellers kept as separate spinning nodes.",
       "tripo_task_id": "3a3cecc2-c37f-401a-82cd-294cb7787259",
       "credits": 160
     },
@@ -612,13 +612,13 @@
     {
       "slot": "chopper_rival_a",
       "priority": 6,
-      "status": "generated",
+      "status": "in_game",
       "mode": "text_to_model",
       "prompt": "Scattershot stealable gunship: twin thick front barrels, green and brass livery, chunky side rotors, hand-painted steampunk comic style matching the hero.",
       "raw_face_limit": 12000,
       "tripo_task_id": "ece2b69f-936e-48ed-aaf7-78510f51837b",
       "credits": 160,
-      "feedback": "Aligned remake in game."
+      "feedback": "Hand-painted remake in game; blimp propellers kept as separate spinning nodes."
     },
     {
       "slot": "chopper_rival_b",

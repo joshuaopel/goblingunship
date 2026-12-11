@@ -47,7 +47,7 @@ SLOTS = {
     'lockgate':  dict(tris=3000, size=7.3),
     'walker':    dict(tris=12000, size=11.0),
     'treads':    dict(tris=12000, size=11.0),
-    'blimp':     dict(tris=12000, size=12.0),
+    'blimp':     dict(tris=12000, size=12.0, keep=['blimp_rotor_port', 'blimp_rotor_starboard']),
     'env_copper_tank': dict(tris=2500, size=8),
     'env_copper_chimney': dict(tris=2500, size=10),
     'env_copper_shed': dict(tris=3000, size=7),
@@ -97,6 +97,13 @@ def main():
     meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
     if not meshes: raise SystemExit('no mesh in ' + a.src)
 
+    # 0. parts to keep as separate nodes (e.g. propellers): tag their vertices before the join
+    keep = [k for k in cfg.get('keep', []) if any(o.name.startswith(k) for o in meshes)]
+    for o in meshes:
+        for k in keep:
+            if o.name.startswith(k):
+                vg = o.vertex_groups.new(name='keep_' + k); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
+
     # 1. bake parent transforms, then join into one mesh
     for o in bpy.context.scene.objects: o.select_set(False)
     for o in meshes:
@@ -144,8 +151,31 @@ def main():
     ob.data.transform(Matrix.Scale(s, 4))
     ob.location = (0, 0, 0)
 
-    # 6. optional rotor split (top slice of the model)
+    # 6a. split the kept parts back out, origin at their own centre, parented to the body
     parts = [ob.name]
+    for k in keep:
+        gi = ob.vertex_groups.get('keep_' + k)
+        if gi is None: continue
+        bpy.context.view_layer.objects.active = ob
+        for o in bpy.context.scene.objects: o.select_set(o is ob)
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='DESELECT'); bpy.ops.object.mode_set(mode='OBJECT')
+        sel = 0
+        for p in ob.data.polygons:
+            p.select = all(any(g.group == gi.index and g.weight > .5 for g in ob.data.vertices[i].groups) for i in p.vertices)
+            sel += p.select
+        if not sel: continue
+        before = set(bpy.context.scene.objects)
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT')
+        part = [o for o in bpy.context.scene.objects if o not in before][0]; part.name = k
+        for o in bpy.context.scene.objects: o.select_set(o is part)
+        bpy.context.view_layer.objects.active = part
+        bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')
+        part.parent = ob; part.matrix_parent_inverse = ob.matrix_world.inverted()
+        parts.append(k); stats[k + '_tris'] = tri_count(part)
+    bpy.context.view_layer.objects.active = ob
+    for o in bpy.context.scene.objects: o.select_set(o is ob)
+
+    # 6. optional rotor split (top slice of the model)
     if cfg.get('rotor'):
         h = max(v.co.z for v in ob.data.vertices)
         cut = h * (1 - cfg['rotor'])

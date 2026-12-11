@@ -1,12 +1,12 @@
 {
  "slot": "chopper_rival_a",
  "src": "chopper_rival_a.glb",
- "tris_in": 29042,
- "verts_in": 18102,
- "rotor_tris": 1837,
+ "tris_in": 29286,
+ "verts_in": 18733,
+ "rotor_tris": 634,
  "textures": [
   [
-   "Color_e0ba7473-f705-42d5-a0aa-8bb82014b823",
+   "Color_ece2b69f-936e-48ed-aaf7-78510f51837b",
    [
     512,
     512
@@ -19,5 +19,5 @@
   "rotor"
  ],
  "size_units": 4.6,
- "bytes": 256832
+ "bytes": 301188
 }
