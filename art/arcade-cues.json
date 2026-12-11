@@ -68,11 +68,10 @@
     "treads": "boss.crusher",
     "blimp": "boss.zeppelin"
    },
-   "draft": {
-    "lineByBoss": {
-     "treads": "Give it up for the Crusher! It's asking for your helicopter.",
-     "blimp": "It's the Zeppelin! Mind the hot air. Most of it's mine."
-    }
+   "lineByBoss": {
+    "walker": "Give it up for the Walking Furnace. Not literally.",
+    "treads": "Give it up for the Crusher! It's asking for your helicopter.",
+    "blimp": "It's the Zeppelin! Mind the hot air. Most of it's mine."
    }
   },
   {
