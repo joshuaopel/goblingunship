@@ -748,7 +748,9 @@
       "slot": "env_pipe_run",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "6b1eff5a-73e2-4471-b5d4-1b3bcf6c287a",
+      "credits": 60,
       "mode": "text_to_model",
       "prompt": "Tileable straight bundle of 3 pipes with valves and brackets, exactly 8 units along Y, flat-cut ends. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -756,7 +758,9 @@
       "slot": "env_pipe_corner",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "2931ab09-0323-43d6-9568-7d2952242930",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Matching 90-degree elbow for env_pipe_run. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
@@ -764,7 +768,9 @@
       "slot": "env_vent_stack",
       "category": "environment",
       "priority": 7,
-      "status": "todo",
+      "status": "generated",
+      "tripo_task_id": "598a11c8-78b5-4d19-bc7c-a18ed1ac09a2",
+      "credits": 30,
       "mode": "text_to_model",
       "prompt": "Wall vent with louvres and a heat-glow grille, 3 units tall. Front +X. Chunky toy steampunk, no letters, nothing thin or floating. Target look: concepts/arena_mockup.png."
     },
