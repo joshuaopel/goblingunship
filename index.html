@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;overscroll-behavior:none;-webkit-tap-highlight-co
 #cab{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 40%,#3a1c12 0%,#1a0e0b 55%,#0b0605 100%)}
 #box{position:relative;width:min(calc(100vw - 16px),calc((100dvh - 16px)*.75));aspect-ratio:3/4;border:calc(var(--u)*.9) solid #6d3419;border-radius:calc(var(--u)*1.6);overflow:hidden;
   box-shadow:0 0 0 calc(var(--u)*.4) var(--brass),0 0 0 calc(var(--u)*1.2) #2a140c,0 30px 80px #000c;background:#140c0b}
-canvas#gl{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px);mix-blend-mode:multiply}
 #vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(var(--u)*10) #000c;transition:box-shadow .3s}
 #mist{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 55%,#fff8f0cc,#f0e2f4ee 60%,#e6d3ecff)}
@@ -457,7 +457,7 @@ body[data-state=pause] #arcade{display:none}
     <div class="ribbon tribbon">STARRING RIVET IN <b>GOBLIN GUNSHIP: STEAM &amp; SCRAP</b></div>
     <p class="sub">Every round rebuilt from scratch · <b>no level is ever the same</b></p>
     <div class="row2"><label for="seed">RUN SEED</label><input id="seed" inputmode="numeric" autocomplete="off" spellcheck="false"><button class="alt" id="reroll">REROLL</button></div>
-    <div class="row2"><button id="fly">FLY!</button><button class="alt" id="pix">PIXELS: CHUNKY</button><button class="alt" id="camb">CAMERA: CHASE</button><button class="alt cueTog" aria-pressed="true">ARCADE COMMENTARY: ON</button></div>
+    <div class="row2"><button id="fly">FLY!</button><button class="alt" id="pix">SCREEN: CRT</button><button class="alt cueTog" aria-pressed="true">ARCADE COMMENTARY: ON</button></div>
     <p class="keys"><span class="tch"><b>MOVE</b> with the stick or drag the screen · <b>AUTO FIRE</b> is on · smash <b>BOMB</b> to wipe the screen<br>chain kills → multiplier → <b style="color:var(--rage)">GOBLIN RAGE</b></span><span class="legend" id="legend"></span><span class="kb"><kbd>WASD</kbd>/<kbd>←↑→↓</kbd> fly · hold <kbd>SPACE</kbd> fire · <kbd>SHIFT</kbd>/<kbd>K</kbd> BOILER BOMB<br>
       <kbd>F</kbd> autofire · <kbd>M</kbd> mute · <kbd>C</kbd> commentary · <kbd>ESC</kbd> pause · chain kills → multiplier → <b style="color:var(--rage)">GOBLIN RAGE</b></span></p>
   </div>
@@ -652,14 +652,37 @@ const laneX=l=>(l-MIDL)*LANE;
 const canvas=$('#gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 const scene=new THREE.Scene();
+/* Screen treatment. The 3D scene renders into RT at a modest internal resolution, then one full-screen pass draws it to
+   the canvas at display resolution: PS1-style 15-bit colour with 4x4 ordered dither (on the internal pixel grid),
+   soft linear upscale instead of hard pixel blocks, CRT scanlines every 3 output pixels, a hint of RGB convergence
+   and a vignette. 'clean' skips the effects and renders at display resolution. */
+const RT=new THREE.WebGLRenderTarget(4,4,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat});
+const postS=new THREE.Scene(),postC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const postM=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
+ uniforms:{tDiffuse:{value:RT.texture},res:{value:new THREE.Vector2(4,4)},crt:{value:1},scan:{value:3}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 res;uniform float crt,scan;varying vec2 vUv;
+ float b2(vec2 p){return mod(p.x*2.+p.y*3.,4.);}
+ float bayer(vec2 p){p=mod(floor(p),4.);vec2 lo=mod(p,2.),hi=floor(p/2.);return (4.*b2(lo)+b2(hi))/16.;}
+ void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;
+  if(crt>.5){float o=.55/res.x;c.r=texture2D(tDiffuse,vUv+vec2(o,0.)).r;c.b=texture2D(tDiffuse,vUv-vec2(o,0.)).b;
+   float d=bayer(vUv*res)-.47;c=clamp(floor(c*31.+.5+d*.9)/31.,0.,1.);
+   float ph=fract(gl_FragCoord.y/scan);float sl=sin(ph*3.14159);c*=.8+.27*sl;
+   c=mix(c,c*c*(3.-2.*c),.12);
+   vec2 q=vUv-.5;c*=1.-dot(q,q)*.5;}
+  gl_FragColor=vec4(c,1.);}`});
+postS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),postM));
+function present(){renderer.setRenderTarget(RT);renderer.render(scene,cam);
+ lastInfo={calls:renderer.info.render.calls,tris:renderer.info.render.triangles,objs:stageG.children.length};
+ renderer.setRenderTarget(null);renderer.render(postS,postC);}
 const ocam=new THREE.OrthographicCamera(-VIEW_W/2,VIEW_W/2,VIEW_H/2,-VIEW_H/2,1,200);
 /* Chase camera: lower 38° perspective. Framed so the play window's near and far edges sit exactly at the screen's bottom and top
    (same D as the classic view, so spawns and timing are unchanged); it slides sideways with the pilot to keep his side of the field in view. */
 const CH_TH=38*Math.PI/180,CH_FOV=26,CH_A=CH_FOV/2*Math.PI/180,CH_Y=2*D/(Math.tan(CH_TH+CH_A)-Math.tan(CH_TH-CH_A)),CH_C=-D+CH_Y*(Math.tan(CH_TH)-Math.tan(CH_TH-CH_A));
 const pcam=new THREE.PerspectiveCamera(CH_FOV,3/4,1,500);let camX=0;
-let camMode=(()=>{try{return localStorage.getItem('gg_cam')||'chase';}catch(e){return 'chase';}})();
-let cam=camMode==='chase'?pcam:ocam;
-function setCam(m){camMode=m;cam=m==='chase'?pcam:ocam;cam.zoom=1;cam.updateProjectionMatrix();try{localStorage.setItem('gg_cam',m);}catch(e){}const b=$('#camb');if(b)b.textContent='CAMERA: '+(m==='chase'?'CHASE':'CLASSIC');}
+let camMode='chase';try{localStorage.removeItem('gg_cam');}catch(e){}
+let cam=pcam;
+function setCam(m){if(!(window.__gg_dev&&m==='classic'))m='chase';camMode=m;cam=m==='chase'?pcam:ocam;cam.zoom=1;cam.updateProjectionMatrix();try{localStorage.setItem('gg_cam',m);}catch(e){}}
 const hemi=new THREE.HemisphereLight(0xffd9a8,0x1a0c0a,0.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d0,0.7);sun.position.set(-8,10,6);scene.add(sun);
 const fireL=new THREE.DirectionalLight(0xff7a30,0.22);fireL.position.set(5,3,-6);scene.add(fireL);
@@ -888,7 +911,7 @@ function music(){if(!AC||muted||state!=='play')return;const bpm=(boss&&boss.phas
 /* ---------- State ---------- */
 let state='title',runSeed=271828,level=1,plan=null,stageG=null,dyn=null,covers=[],encs=[],pickups=[],timers=[],hazards=[],strikes=[];
 let shots=[],pips=[],bits=[],enemies=[],fx=[],teles=[],pops=[];
-let camP=0,locked=false,arenaP=0,arenaIdx=0,boss=null,shake=0,runT=0,lvlT=0,score=0,kills=0,lvlKills=0,autofire=false,pixMode='chunky',titleT=0;
+let camP=0,locked=false,arenaP=0,arenaIdx=0,boss=null,shake=0,runT=0,lvlT=0,score=0,kills=0,lvlKills=0,autofire=false,pixMode=(()=>{try{return localStorage.getItem('gg_scr')||'crt';}catch(e){return 'crt';}})(),titleT=0;
 let chain=0,chainT=0,bestChain=0,rage=0,nextRage=30,freeze=0,flashA=0,whiteT=-1;/* whiteout through the cloud deck */
 let best=0;try{best=+localStorage.getItem('gg_best2')||0;}catch(e){}
 const SHIELD_FWD=1.25;/* hero body sits ahead of its bbox centre (long tail boom) */
@@ -1540,7 +1563,6 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.code==='Enter
  if((e.code==='Space'||e.code==='Enter')&&state==='card'&&cardT>.6)go();
  if(state==='ad'&&['Space','Enter','Escape','KeyX'].includes(e.code)){e.preventDefault();skipAd();}
  if(state==='intro'&&['Space','Enter','Escape','KeyX'].includes(e.code)){e.preventDefault();skipIntro();}
- if(e.code==='KeyC'&&!e.repeat)setCam(camMode==='chase'?'classic':'chase');
  if(e.code==='Enter'&&state==='title')startRun(parseSeed($('#seed').value));});
 addEventListener('keyup',e=>{K[e.code]=false;});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;if(state==='play')setPause(true);});
@@ -1756,7 +1778,7 @@ function draw(t){const sx=shake>0?(R()-.5)*shake*1.8:0,sz=shake>0?(R()-.5)*shake
   const u=pl.mesh.userData;if(u.rotor)u.rotor.rotation.y+=foot?foot.rot:rage>0?.9:.55;if(u.tail)u.tail.rotation.x+=.4;
   pl.mesh.visible=foot?!(pl.dead&&foot.phase!=='walk'):!pl.dead&&!(pl.inv>0&&state==='play'&&Math.floor(t/60)%2);
   {const cc=cloudAt(pl.p),sy=cc>.5?DECK_Y+.05:.05,ra=cc>.5?Math.max(0,a-.45)/.55:a;pl.shadow.position.set(pl.x+.5+2.2*ra,sy,-pl.p+.4+1.5*ra);}pl.shadow.scale.setScalar(foot?.55:1.3*(1-.45*a));pl.shadow.material.opacity=.38*(1-.35*a);pl.shadow.visible=!pl.dead;pl.bubble.scale.setScalar(1+.3*a);pl.bubble.visible=pl.shield&&!pl.dead;pl.bubble.position.copy(pl.mesh.position);pl.bubble.position.z-=SHIELD_FWD;pl.bubble.position.y+=.5;pl.bubble.rotation.y+=.03;}
- layerTick();renderer.render(scene,cam);lastInfo={calls:renderer.info.render.calls,tris:renderer.info.render.triangles,objs:stageG.children.length};
+ layerTick();present();
  const bw=$('#box').clientWidth,bh=$('#box').clientHeight;
  for(const p of pops){p.t+=1/60;v3.set(p.x,FLY+1+p.t*3,-p.p).project(cam);p.el.style.left=((v3.x+1)/2*bw)+'px';p.el.style.top=((1-v3.y)/2*bh)+'px';p.el.style.opacity=Math.max(0,1-p.t/.9);}
  pops=pops.filter(p=>{if(p.t<.9)return true;p.el.remove();return false;});
@@ -1928,8 +1950,8 @@ $('#fly').onclick=()=>{introOK=true;startRun(parseSeed($('#seed').value));introO
 $('#go').onclick=go;
 $('#reroll').onclick=()=>{runSeed=newSeed();$('#seed').value=runSeed;level=1;resetLevel();};
 $('#seed').addEventListener('change',()=>{runSeed=parseSeed($('#seed').value);level=1;resetLevel();});
-$('#camb').onclick=()=>setCam(camMode==='chase'?'classic':'chase');setCam(camMode);
-$('#pix').onclick=()=>{pixMode=pixMode==='chunky'?'crisp':'chunky';$('#pix').textContent='PIXELS: '+pixMode.toUpperCase();resize();};
+setCam('chase');
+$('#pix').onclick=()=>{pixMode=pixMode==='crt'?'clean':'crt';try{localStorage.setItem('gg_scr',pixMode);}catch(e){}resize();};
 $('#resume').onclick=()=>setPause(false);
 for(const b of document.querySelectorAll('.cueTog'))b.onclick=()=>Cue.setEnabled(!Cue.enabled);
 addEventListener('keydown',e=>{if(e.code==='KeyC'&&e.target.tagName!=='INPUT')Cue.setEnabled(!Cue.enabled);});
@@ -1941,7 +1963,12 @@ function resize(){applyDeck();const bx=$('#box'),b=bx.getBoundingClientRect();
  {const room=b.left-14,w=Math.min(room-10,b.height/1.5,420),on=!document.body.dataset.deck&&room>=170;
   for(const[id,x]of[['#sideL',b.left-14-w],['#sideR',b.right+14]]){const el=$(id);el.classList.toggle('on',on);if(on){el.style.width=w+'px';el.style.left=x+'px';el.style.top=(b.top+b.height/2-w*.75)+'px';}}}bx.classList.toggle('narrow',b.width<560);bx.classList.toggle('short',b.height<430);
  const dm=document.body.dataset.deck;if(dm){const pad=dm==='bottom'?Math.min(170,innerHeight-b.bottom-58,innerWidth*.36):Math.min(165,(innerWidth-b.width)/2-40,innerHeight*.42);document.documentElement.style.setProperty('--pad',Math.max(92,pad|0)+'px');}document.documentElement.style.setProperty('--u',(b.width/100).toFixed(2)+'px');
- const iw=pixMode==='chunky'?420:700;renderer.setPixelRatio(1);renderer.setSize(iw,Math.round(iw*4/3),false);}
+ {const cv=$('#gl').getBoundingClientRect(),touch=matchMedia('(pointer:coarse)').matches,dpr=Math.min(devicePixelRatio||1,touch?1.5:2),crt=pixMode==='crt';
+  const ow=Math.max(300,Math.min(1400,Math.round((cv.width||b.width)*dpr))),oh=Math.round(ow*4/3);
+  const iw=crt?Math.min(ow,touch?500:600):Math.min(ow,touch?760:1000),ih=Math.round(iw*4/3);
+  renderer.setPixelRatio(1);renderer.setSize(ow,oh,false);RT.setSize(iw,ih);postM.uniforms.res.value.set(iw,ih);postM.uniforms.crt.value=crt?1:0;
+  postM.uniforms.scan.value=Math.max(2,Math.round(oh/(crt?330:9999)))|0||3;
+  const pb=$('#pix');if(pb)pb.textContent='SCREEN: '+(crt?'CRT':'CLEAN');}}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,150));
 
 let last=performance.now(),acc=0;const STEP=1/60;
