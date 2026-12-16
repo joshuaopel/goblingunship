@@ -1255,9 +1255,30 @@ function updBoss(dt){const b=boss,u=b.m.userData,tempo=tempoB(),ch=b.def.chassis
  b.m.position.x=b.x;b.m.position.z=-b.p;if(!b.shOv)b.sh.position.set(b.x,.05,-b.p);$('#bossBar i').style.width=(b.hp/b.max*100)+'%';}
 
 /* ---------- Damage, chain, rage ---------- */
+/* Building hit feedback: the impact lands on the face you can see (not inside the model), chips fly back at you,
+   the building flashes and jolts, and a small health bar shows how close it is to breaking. */
+const impTex=ctex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.25,'rgba(255,230,140,.95)');g.addColorStop(.6,'rgba(255,140,40,.35)');g.addColorStop(1,'rgba(255,100,20,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.strokeStyle='rgba(255,255,220,.95)';x.lineWidth=3;for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,r=i%2?18:30;x.beginPath();x.moveTo(32,32);x.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r);x.stroke();}},null);
+impTex.magFilter=impTex.minFilter=THREE.LinearFilter;
+const barBgM=new THREE.SpriteMaterial({color:0x140c08,depthTest:false,transparent:true}),barFgM=new THREE.SpriteMaterial({color:0x7cff6a,depthTest:false,transparent:true});
+function coverBox(c){if(!c.box){const B=new THREE.Box3().setFromObject(c.mesh);c.box={x0:B.min.x,x1:B.max.x,p0:-B.max.z,p1:-B.min.z,top:B.max.y};}return c.box;}
+let clankT=0;
+function coverImpact(c,x,big,foe){const b=coverBox(c),ix=Math.min(b.x1-.2,Math.max(b.x0+.2,x)),ip=foe?b.p1+.1:b.p0-.1,iy=Math.max(.6,Math.min(FLY,b.top-.3));
+ if(fx.length<200){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:impTex,color:foe?0xff9a50:0xffffff,transparent:true,depthTest:false,blending:THREE.AdditiveBlending}));m.position.set(ix,iy,-ip);m.renderOrder=5;dyn.add(m);fx.push({m,t:0,dur:big?.16:.11,s0:big?2.4:1.4,s1:big?3.6:2.2});}
+ if(foe)return;for(let i=0;i<(big?4:R()<.5?1:0);i++)addBit('debris',ix,ip,iy,(R()-.5)*6,-(2+R()*5),3+R()*5);
+ c.hitT=.1;c.barT=1.2;const n=performance.now();if(n-clankT>70){clankT=n;SFX.clank();}}
+function coverFlash(c,on){if(!c.fl){c.fl=[];c.mesh.traverse(o=>{if(!o.isMesh||o.material===inkMat)return;const ms=Array.isArray(o.material)?o.material.map(m=>m.clone()):[o.material.clone()];o.material=Array.isArray(o.material)?ms:ms[0];
+  for(const m of ms)if(m.emissive)c.fl.push([m,m.emissive.clone()]);});c.base=c.mesh.scale.clone();}
+ for(const[m,e]of c.fl){if(on)m.emissive.setRGB(1.6,1.5,1.3);else m.emissive.copy(e);}}
+function coverFxTick(dt){for(const c of covers){if(c.state>=2){if(c.bar){c.bar.visible=false;}continue;}
+ if(c.hitT>0){if(!c.fl)coverFlash(c,true);c.hitT-=dt;const k=Math.max(0,c.hitT)/.1;coverFlash(c,k>.35);
+  c.mesh.scale.set(c.base.x*(1+.07*k),c.base.y*(1-.06*k),c.base.z*(1+.07*k));if(c.hitT<=0)c.mesh.scale.copy(c.base);}
+ if(c.barT>0){c.barT-=dt;const b=coverBox(c);if(!c.bar){const g=new THREE.Group(),bg=new THREE.Sprite(barBgM.clone()),fg=new THREE.Sprite(barFgM.clone());bg.scale.set(2.6,.42,1);fg.center.set(0,.5);fg.position.x=-1.18;fg.scale.set(2.36,.24,1);bg.renderOrder=6;fg.renderOrder=7;g.add(bg,fg);g.position.set(c.x,b.top+.9,-c.p);stageG.add(g);c.bar={g,bg,fg};}
+  const r=Math.max(0,c.hp/c.max),a=Math.min(1,c.barT/.3);c.bar.g.visible=true;c.bar.fg.scale.x=2.36*r;c.bar.fg.material.color.setHex(r>.6?0x7cff6a:r>.3?0xffd040:0xff4a3a);c.bar.fg.material.opacity=a;c.bar.bg.material.opacity=a*.85;
+  if(c.barT<=0)c.bar.g.visible=false;}}}
 function hurtCover(c,d){if(c.state>=2)return;c.hp-=d;
- if(c.state===0&&c.hp<c.max*.5){c.state=1;c.mesh.rotation.z=(R()-.5)*.12;c.mesh.scale.y=.86;smoke(c.x,c.p,4);}
- if(c.hp<=0){c.state=2;c.mesh.visible=false;const r=PROXY.rubble();r.position.set(c.x,0,-c.p);stageG.add(r);boomFx(c.x,c.p,2,5);smoke(c.x,c.p,3);burst(c.x,c.p,4,10);SFX.boom();shake=Math.max(shake,.3);}}
+ if(c.state===0&&c.hp<c.max*.5){c.state=1;c.mesh.rotation.z=(R()-.5)*.12;if(c.base)c.base.y*=.86;else c.mesh.scale.y*=.86;smoke(c.x,c.p,4);}
+ if(c.hp<=0){c.state=2;c.mesh.visible=false;if(c.bar)c.bar.g.visible=false;const r=PROXY.rubble();r.position.set(c.x,0,-c.p);stageG.add(r);boomFx(c.x,c.p,2,5);smoke(c.x,c.p,3);burst(c.x,c.p,4,10);SFX.boom();shake=Math.max(shake,.3);}}
 function whiteout(up){if(whiteT<0||whiteT>.2){whiteT=0;if(up!==undefined&&state==='play'){Cue.emit(up?'sky.up':'sky.down');toast(up?'TO THE SKIES!':'BACK TO THE FLOOR!',true);}}}
 function altSwitch(hi){whiteout();noise(1.2,.18,hi?2400:900);$('#box').classList.toggle('sky',!!hi);
  if(hi){toast('UPDRAFT!');tone(220,880,.5,'sawtooth',.05);for(let i=0;i<4;i++)later(i*.08,()=>smoke(pl.x+(R()-.5)*2,pl.p-1,FLY));return;}
@@ -1781,7 +1802,7 @@ function update(dt){
  // --- friendly shots
  const pierce=rage>0;
  for(const s of shots){s.x+=s.vx*dt;s.p+=s.vp*dt;s.life-=dt;
-  const c=s.alt?null:coverAt(s.x,s.p);if(c){hurtCover(c,1);s.life=0;spark(s.x,s.p);continue;}
+  const c=s.alt?null:coverAt(s.x,s.p);if(c){hurtCover(c,1);s.life=0;coverImpact(c,s.x,(s.dmg||1)>1);continue;}
   if(!s.alt&&barrelShot(s))continue;
   for(const h of hazards)if(!s.alt&&h.type==='mine'&&!h.dead&&Math.hypot(s.x-h.x,s.p-h.p)<.9){h.dead=1;dyn.remove(h.m);explodeAt(h.x,h.p,2.8,10,'player');score+=50;s.life=0;}
   for(const e of enemies){if(e.dead||(s.hit&&s.hit.has(e))||(e.alt||0)!==s.alt)continue;if(e.hidden){if(Math.hypot(s.x-e.x,s.p-e.p)<e.r){s.life=0;spark(s.x,s.p);SFX.clank();break;}continue;}const hit=e.type==='barge'?Math.abs(s.x-e.x)<2.3&&Math.abs(s.p-e.p)<1.1:Math.hypot(s.x-e.x,s.p-e.p)<e.r;
@@ -1792,7 +1813,7 @@ function update(dt){
  shots=cull(shots);
  // --- enemy pips
  for(const b of pips){b.x+=b.vx*dt;b.p+=b.vp*dt;b.life-=dt;
-  const c=b.alt?null:coverAt(b.x,b.p,b.r*.5),sp=(b.alt||0)===plHi;if(c){hurtCover(c,b.r>.38?3:1);b.life=0;spark(b.x,b.p);}
+  const c=b.alt?null:coverAt(b.x,b.p,b.r*.5),sp=(b.alt||0)===plHi;if(c){const big=b.r>.38;hurtCover(c,big?3:1);b.life=0;coverImpact(c,b.x,big,true);}
   else if(!sp){}
   else if(!pl.dead&&Math.hypot(b.x-pl.x,b.p-pl.p)<b.r+.5){hitPlayer();b.life=0;}
   else if(!pl.dead&&Math.hypot(b.x-pl.x,b.p-pl.p)<b.r+1.4&&!b.grazed){b.grazed=1;score+=5*mult();chainT=Math.max(chainT,1.2);}
@@ -1819,7 +1840,7 @@ function update(dt){
    else{Cue.emit('pickup.repair');if(pl.hull<3){pl.hull++;toast('REPAIRED!');}else{score+=500;toast('+500');}}}}
  pickups=pickups.filter(k=>{if(!k.got)return true;dyn.remove(k.m);dyn.remove(k.sh);return false;});
  // --- fx, telegraphs
- for(const f of fx){f.t+=dt;const k=f.t/f.dur;f.m.scale.setScalar(f.s0+(f.s1-f.s0)*Math.sqrt(k));f.m.material.opacity=Math.max(0,1-k)*(f.rise?.7:.85);if(f.rise)f.m.position.y+=f.rise*dt;}
+ coverFxTick(dt);for(const f of fx){f.t+=dt;const k=f.t/f.dur;f.m.scale.setScalar(f.s0+(f.s1-f.s0)*Math.sqrt(k));f.m.material.opacity=Math.max(0,1-k)*(f.rise?.7:.85);if(f.rise)f.m.position.y+=f.rise*dt;}
  fx=fx.filter(f=>{if(f.t<f.dur)return true;dyn.remove(f.m);f.m.material.dispose();return false;});
  for(const t of teles){t.t-=dt;t.m.material.opacity=.5+.4*Math.sin(t.t*30);}
  teles=teles.filter(t=>{if(t.t>0)return true;dyn.remove(t.m);return false;});
@@ -2047,7 +2068,7 @@ function frame(t){requestAnimationFrame(frame);let dt=Math.min(.1,(t-last)/1000)
  Cue.tick(performance.now());draw(t);}
 
 runSeed=271828;$('#seed').value=runSeed;resize();resetLevel();show('title');loadTextures();loadTripo();Cue.setEnabled(Cue.enabled);Cue.load();addEventListener('hashchange',()=>{if(Cue.data&&location.hash==='#cue-preview'&&!$('#cueDev').classList.contains('on'))buildCueDev();});requestAnimationFrame(frame);
-window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{level(lv){level=lv;resetLevel();return plan.biome;},overlaps(){/* every static footprint in the field and behind the stands; any two that touch are reported */
+window.__gg={get pre(){return PRE},Cue,showSplash,dismissSplash,dev:{coverAhead(){let best=null;for(const c of covers)if(c.state<2&&c.p>pl.p+2&&c.p<pl.p+D*1.4&&(!best||c.p<best.p))best=c;return best;},level(lv){level=lv;resetLevel();return plan.biome;},overlaps(){/* every static footprint in the field and behind the stands; any two that touch are reported */
  const F=[],rect=(k,x0,x1,p0,p1)=>F.push({k,x0:Math.min(x0,x1),x1:Math.max(x0,x1),p0:Math.min(p0,p1),p1:Math.max(p0,p1)}),sq=(k,x,p,r)=>rect(k,x-r,x+r,p-r,p+r);
  const B=new THREE.Box3();for(const c of covers)if(c.state<2){B.setFromObject(c.mesh);rect('cover',B.min.x,B.max.x,-B.max.z,-B.min.z);}
  for(const h of hzs){if(h.dead)continue;if(h.k==='crush')sq('crusher',h.x,h.p,1.9);else if(h.k==='flame')sq('flamejet',h.x,h.p,1.3);else if(h.k==='barrel')sq('barrel',h.x,h.p,.8);
