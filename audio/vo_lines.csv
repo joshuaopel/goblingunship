@@ -1,0 +1,139 @@
+file_id,character,trigger,when_it_plays,line,delivery,status
+vo_vince_title_01,vince,title,Title screen (once per visit),Goblin Gunship! Steam and Scrap!,"Big, booming; the title sting.",new
+vo_vince_title_02,vince,title,Title screen (once per visit),It's SCRAP HOUR!,"Big, booming; the title sting.",new
+vo_vince_intro_01,vince,intro,"TV cold open, line 1","Gooood evening, Copperworks! It's time for... SCRAP HOUR!","Huge build on ""Gooood"", pause before SCRAP HOUR.",existing
+vo_vince_intro_02,vince,intro,"TV cold open, line 2","Tonight's contestant: one goblin, one gunship, and absolutely NO insurance!","Rapid-fire, gleeful on NO insurance.",existing
+vo_vince_intro_03,vince,intro,"TV cold open, line 3",Give it up for the lovely Sprocket Sisters!,Showman presenting.,existing
+vo_vince_intro_04,vince,intro,"TV cold open, line 4",Pilot... START! YOUR! ROTORS!,Each word a hit; last word stretched.,existing
+vo_sisters_intro_01,sisters,intro,"Cold open, during dancers",SCRAP! HOUR! SCRAP! HOUR!,"Unison cheer, layered three times.",new
+vo_sisters_intro_02,sisters,intro,"Cold open, during dancers","Two, four, six, eight, who do we incinerate?","Unison cheer, layered three times.",new
+vo_crowd_intro_01,crowd,intro,Cold open bed,"Crowd roars and chants ""SCRAP! HOUR!""",Crowd SFX.,new
+vo_crowd_intro_02,crowd,intro,Cold open bed,"Crowd applause swell, whistles",Crowd SFX.,new
+vo_vince_run_start_01,vince,run.start,First seconds of a run,Tonight's grand prize: getting back down.,"Bright, quick.",mixed
+vo_vince_run_start_02,vince,run.start,First seconds of a run,Contestant is airborne! Our lawyers are crying!,"Bright, quick.",mixed
+vo_vince_run_start_03,vince,run.start,First seconds of a run,"Rotors up, standards down, folks!","Bright, quick.",mixed
+vo_vince_level_card_01,vince,level.card,Level title card: Copperworks,"Round one: THE COPPERWORKS! Mind the pipes, they bite!","Card read, punchy.",new
+vo_vince_level_card_02,vince,level.card,Level title card: Mosswater,Round two: MOSSWATER! Smells like victory. And swamp.,Card read.,new
+vo_vince_level_card_03,vince,level.card,Level title card: Slag Spire,"Final round: SLAG SPIRE! It's hot, it's molten, it's sponsored!","Card read, peak energy.",new
+vo_vince_boss_intro_01,vince,boss.intro,Boss host card: Walking Furnace,Give it up for the Walking Furnace. Not literally.,"Grand, then a dry aside.",existing
+vo_vince_boss_intro_02,vince,boss.intro,Boss host card: Crusher,Give it up for the Crusher! It's asking for your helicopter.,Grand presenter.,existing
+vo_vince_boss_intro_03,vince,boss.intro,Boss host card: Zeppelin,It's the Zeppelin! Mind the hot air. Most of it's mine.,"Grand, self-deprecating wink.",existing
+vo_furnace_boss_taunt_01,furnace,boss.taunt,Walking Furnace enters,MORE... COAL.,"Slow, booming; roar under it.",new
+vo_furnace_boss_taunt_02,furnace,boss.taunt,Walking Furnace enters,I WILL... SMELT... YOU.,"Slow, booming; roar under it.",new
+vo_furnace_boss_half_01,furnace,boss.half,Walking Furnace at half health,MY... PILOT LIGHT...!,Pained rumble.,new
+vo_furnace_boss_die_01,furnace,boss.die,Walking Furnace destroyed,Ohhh... I'm... going out...,"Fading, a dying ember.",new
+vo_crusher_boss_taunt_01,crusher,boss.taunt,Crusher enters,You're not on the list.,Flat bouncer monotone.,new
+vo_crusher_boss_taunt_02,crusher,boss.taunt,Crusher enters,Nobody gets past the Crusher.,Flat bouncer monotone.,new
+vo_crusher_boss_half_01,crusher,boss.half,Crusher at half health,That's... gonna leave a dent.,"Monotone, slightly hurt.",new
+vo_crusher_boss_die_01,crusher,boss.die,Crusher destroyed,Fine. You're on the list.,Defeated monotone.,new
+vo_zeppelin_boss_taunt_01,zeppelin,boss.taunt,Zeppelin enters,Hah! Peasants in a flying teapot!,"Plummy, theatrical.",new
+vo_zeppelin_boss_taunt_02,zeppelin,boss.taunt,Zeppelin enters,Bombardiers! Rain upon the rabble!,"Plummy, theatrical.",new
+vo_zeppelin_boss_raid_01,zeppelin,boss.raid,Zeppelin drops out of view for a bombing run,"From above, you cads! Bombs away!",Gleeful aristocrat.,new
+vo_zeppelin_boss_half_01,zeppelin,boss.half,Zeppelin at half health,We're losing altitude! And dignity!,Rising panic.,new
+vo_zeppelin_boss_die_01,zeppelin,boss.die,Zeppelin destroyed,I'll be writing to your MOTHER!,Shriek as it deflates.,new
+vo_vince_boss_raid_01,vince,boss.raid,Boss leaves the screen to bomb from above,"He's gone up top, folks! Watch the shadows — LOOK OUT BELOW!",Urgent.,existing
+vo_vince_boss_half_01,vince,boss.half,Boss at half health,"It's leaking, folks! That's either great or terrible!",Excited.,mixed
+vo_vince_boss_half_02,vince,boss.half,Boss at half health,Halfway there! Somebody get a bucket!,Excited.,mixed
+vo_vince_boss_die_01,vince,boss.die,Boss destroyed,"DOWN SHE GOES! Somebody call the insurance company... oh wait, we ARE the insurance company!",Explosive glee.,new
+vo_vince_boss_die_02,vince,boss.die,Boss destroyed,KA-BLOOEY! That's going on the highlight reel!,Explosive glee.,new
+vo_crowd_boss_die_01,crowd,boss.die,Boss destroyed,"Crowd erupts: cheers, horns, stomping",Crowd SFX.,new
+vo_vince_twist_heat_01,vince,twist.heat,Turn Up the Heat segment,Let's TURN UP THE HEAT!!,Peak hype.,mixed
+vo_vince_twist_heat_02,vince,twist.heat,Turn Up the Heat segment,Somebody crank the furnace! It's HEAT TIME!,Peak hype.,mixed
+vo_vince_twist_bonus_01,vince,twist.bonus,Bonus Round segment,"BONUS ROUND! It's raining scrap, folks! Grab it before the floor does!",Peak hype.,mixed
+vo_vince_twist_bonus_02,vince,twist.bonus,Bonus Round segment,BONUS ROUND! Free scrap! Legally free!,Peak hype.,mixed
+vo_vince_twist_double_01,vince,twist.double,Double Points segment,DOUBLE POINTS! Our accountant just fainted.,Peak hype.,mixed
+vo_vince_twist_double_02,vince,twist.double,Double Points segment,Everything counts DOUBLE! Even the mistakes!,Peak hype.,mixed
+vo_vince_fork_01,vince,fork,Route fork appears,"Door number one or door number two, folks! One's got prizes. One's got... fewer explosions.",Teasing.,mixed
+vo_vince_fork_02,vince,fork,Route fork appears,"Left or right? Choose wisely! Or don't, it's funnier.",Teasing.,mixed
+vo_vince_ratings_prime_01,vince,ratings.prime,Ratings hit PRIME TIME,"We're in PRIME TIME, baby! Sponsors, open those wallets!",Ecstatic.,mixed
+vo_vince_ratings_prime_02,vince,ratings.prime,Ratings hit PRIME TIME,The ratings are ON FIRE! Not the studio. Probably.,Ecstatic.,mixed
+vo_vince_ratings_low_01,vince,ratings.low,Ratings tanking,Ratings are tanking! The producer's sending in some friends!,Nervous showman.,mixed
+vo_vince_ratings_low_02,vince,ratings.low,Ratings tanking,Folks are changing the channel! Do something EXPLODY!,Nervous showman.,mixed
+vo_producer_ratings_low_01,producer,ratings.low,"Plays after Vince, ratings tanking",Send in the friends.,"Calm, menacing, intercom.",new
+vo_producer_ratings_low_02,producer,ratings.low,"Plays after Vince, ratings tanking",Release the hornets. The tin ones.,"Calm, menacing, intercom.",new
+vo_producer_ratings_prime_01,producer,ratings.prime,After PRIME TIME,Good. Keep him alive. For now.,"Calm, intercom.",new
+vo_vince_sky_up_01,vince,sky.up,Climb into the sky map (with white flash),Let's take this show to HIGHER ELEVATION!,Soaring.,mixed
+vo_vince_sky_up_02,vince,sky.up,Climb into the sky map (with white flash),"UP, UP and OVER BUDGET!",Soaring.,mixed
+vo_vince_sky_down_01,vince,sky.down,Dive back to the ground,"Back to the ground floor, folks! Mind the landing!","Urgent, playful.",mixed
+vo_vince_sky_down_02,vince,sky.down,Dive back to the ground,"Coming in hot! As in, actually on fire!","Urgent, playful.",mixed
+vo_vince_foot_sabotage_01,vince,foot.sabotage,"Gunship sabotaged, forced landing",Uh-oh! Looks like SOMEBODY cut our contestant's fuel line. No idea who. Definitely not the producer.,Fake innocent.,existing
+vo_producer_foot_sabotage_01,producer,foot.sabotage,Right after Vince,Oops.,"Deadpan, intercom.",new
+vo_vince_foot_start_01,vince,foot.start,Rivet steps out of the gunship,"Our pilot's on foot, folks! The only way out is THEIR gunship — and they want it back!",Hype.,existing
+vo_rivet_foot_start_01,rivet,foot.start,Rivet lands on foot,Great. Cardio.,Grumbling.,new
+vo_rivet_foot_start_02,rivet,foot.start,Rivet lands on foot,"I'm a PILOT, not a pedestrian!",Grumbling.,new
+vo_grunt_foot_spot_01,grunt,foot.spot,Grunt spots Rivet,HEY! You!,"Barked, three different voices.",new
+vo_grunt_foot_spot_02,grunt,foot.spot,Grunt spots Rivet,Intruder! I think!,"Barked, three different voices.",new
+vo_grunt_foot_spot_03,grunt,foot.spot,Grunt spots Rivet,Get 'im!,"Barked, three different voices.",new
+vo_grunt_foot_hit_01,grunt,foot.hit,Grunt is hit,OW!,Yelps.,new
+vo_grunt_foot_hit_02,grunt,foot.hit,Grunt is hit,Not the face!,Yelps.,new
+vo_grunt_foot_hit_03,grunt,foot.hit,Grunt is hit,Ow! Ow! Ow!,Yelps.,new
+vo_grunt_foot_die_01,grunt,foot.die,Grunt defeated,I quit!,Comic collapse.,new
+vo_grunt_foot_die_02,grunt,foot.die,Grunt defeated,Tell my mum...,Comic collapse.,new
+vo_grunt_foot_die_03,grunt,foot.die,Grunt defeated,Worth it!,Comic collapse.,new
+vo_rival_foot_rival_01,rival,foot.rival,Rival chopper revealed,Hey! That's MY chopper! I just waxed it!,Outraged.,new
+vo_rivet_foot_win_01,rivet,foot.win,Rivet steals the chopper,Finders keepers!,Smug.,new
+vo_rivet_foot_win_02,rivet,foot.win,Rivet steals the chopper,Nice ride. I'll take it.,Smug.,new
+vo_rival_foot_win_01,rival,foot.win,After the steal,I'm calling the cops! ...We don't have cops.,Whiny then deflated.,new
+vo_vince_foot_win_01,vince,foot.win,Steal complete,GRAND THEFT GUNSHIP! I didn't see that. My lawyer didn't see that.,Gleeful.,existing
+vo_rivet_rage_start_01,rivet,rage.start,Rage mode,NOBODY scrapes this chopper but ME!,Hoarse yell.,mixed
+vo_rivet_rage_start_02,rivet,rage.start,Rage mode,THAT'S IT! EVERYBODY OUT OF MY SKY!,Hoarse yell.,mixed
+vo_rivet_enemy_nearMiss_01,rivet,enemy.nearMiss,Bullet just misses,That was on purpose. The second one wasn't.,"Quick, shaky.",mixed
+vo_rivet_enemy_nearMiss_02,rivet,enemy.nearMiss,Bullet just misses,Missed me! Mostly!,"Quick, shaky.",mixed
+vo_rivet_enemy_nearMiss_03,rivet,enemy.nearMiss,Bullet just misses,"Whoa, that one had my name on it!","Quick, shaky.",mixed
+vo_rivet_pickup_spread_01,rivet,pickup.spread,Spread-shot power-up,Now it's a three-barrel safety violation.,Delighted.,mixed
+vo_rivet_pickup_spread_02,rivet,pickup.spread,Spread-shot power-up,"More barrels, more problems. For THEM.",Delighted.,mixed
+vo_rivet_pickup_power_01,rivet,pickup.power,Power level up,"Oh, that's the good stuff.",Excited.,new
+vo_rivet_pickup_power_02,rivet,pickup.power,Power level up,Feels like... violence!,Excited.,new
+vo_rivet_pickup_bomb_01,rivet,pickup.bomb,Bomb picked up,"Boiler bomb! Handle with... no, just throw it.",Gleeful.,new
+vo_rivet_pickup_bomb_02,rivet,pickup.bomb,Bomb picked up,"Ooh, a spicy one.",Gleeful.,new
+vo_rivet_pickup_shield_01,rivet,pickup.shield,Shield picked up,Shield's up! Courage pending.,Relieved.,new
+vo_rivet_pickup_shield_02,rivet,pickup.shield,Shield picked up,Bubble wrap! My favourite.,Relieved.,new
+vo_rivet_bomb_drop_01,rivet,bomb.drop,Bomb dropped,FIRE IN THE HOLE!,"Shouted, quick.",new
+vo_rivet_bomb_drop_02,rivet,bomb.drop,Bomb dropped,Catch!,"Shouted, quick.",new
+vo_rivet_bomb_drop_03,rivet,bomb.drop,Bomb dropped,Bombs away!,"Shouted, quick.",new
+vo_rivet_shield_pop_01,rivet,shield.pop,Shield breaks,Shield's gone. Courage is next.,Dry.,mixed
+vo_rivet_shield_pop_02,rivet,shield.pop,Shield breaks,Ah. That was the expensive part.,Dry.,mixed
+vo_rivet_chain_max_01,rivet,chain.max,Kill chain maxed,I'm on FIRE! Not literally! ...Hang on.,Manic.,new
+vo_rivet_chain_max_02,rivet,chain.max,Kill chain maxed,Can't stop! Won't stop! Brakes are broken!,Manic.,new
+vo_rivet_chain_broken_01,rivet,chain.broken,Kill chain broken,"Aw, scrap.",Deflated.,new
+vo_rivet_chain_broken_02,rivet,chain.broken,Kill chain broken,There goes the streak.,Deflated.,new
+vo_rivet_run_death_01,rivet,run.death,Run lost,Put 'wind' on the insurance form.,Dazed.,mixed
+vo_rivet_run_death_02,rivet,run.death,Run lost,I meant to do that. All of it.,Dazed.,mixed
+vo_rivet_alt_bark_01,rivet,alt.bark,Random bark (quiet moments),It's not a leak. It's a feature.,Casual.,existing
+vo_rivet_alt_bark_02,rivet,alt.bark,Random bark (quiet moments),"If it's got a warranty, aim for that.",Casual.,existing
+vo_auntie_pickup_repair_01,auntie,pickup.repair,Repair pickup,That tape is load-bearing now.,"Warm, chuckling.",mixed
+vo_auntie_pickup_repair_02,auntie,pickup.repair,Repair pickup,"Hold still, sugar. This won't hurt. Much.","Warm, chuckling.",mixed
+vo_auntie_hull_damage_01,auntie,hull.damage,Gunship takes a hit,Not the paint job! I JUST did the paint job!,Scolding.,mixed
+vo_auntie_hull_damage_02,auntie,hull.damage,Gunship takes a hit,"I heard that from the pit, baby!",Scolding.,mixed
+vo_auntie_hull_low_01,auntie,hull.low,Hull critical,"Honey, she's holding together with prayers and gum!",Worried.,new
+vo_auntie_hull_low_02,auntie,hull.low,Hull critical,One more hit and you're walking home!,Worried.,new
+vo_auntie_level_clear_01,auntie,level.clear,Level cleared,"Held together! Mostly by spite, but held!",Proud.,mixed
+vo_auntie_level_clear_02,auntie,level.clear,Level cleared,"Bring her in, sugar. I'll get the hammer.",Proud.,mixed
+vo_auntie_alt_bark_01,auntie,alt.bark,Random bark,That part's been missing since Tuesday.,Wheezy laugh.,existing
+vo_vince_hull_low_01,vince,hull.low,Hull critical,Good news! You can see daylight through it.,Gleeful.,mixed
+vo_vince_hull_low_02,vince,hull.low,Hull critical,That chopper's more hole than helicopter!,Gleeful.,mixed
+vo_vince_alt_bark_01,vince,alt.bark,Random bark,That was dangerously close to competence!,Shocked delight.,existing
+vo_wasp_wave_ambush_01,wasp,wave.ambush,Ambush wave,Surprise! We charge by the bullet!,Smug buzz.,mixed
+vo_wasp_wave_ambush_02,wasp,wave.ambush,Ambush wave,Toll booth's open! Pay up!,Smug buzz.,mixed
+vo_wasp_wave_elite_01,wasp,wave.elite,Elite wave,The premium package has arrived!,Smug buzz.,new
+vo_wasp_wave_elite_02,wasp,wave.elite,Elite wave,"Platinum-tier stinging, coming up!",Smug buzz.,new
+vo_kamikaze_wave_kamikaze_01,kamikaze,wave.kamikaze,Kamikaze wave,I don't have a plan! I have a FUSE!,"Shrill, cackling.",mixed
+vo_kamikaze_wave_kamikaze_02,kamikaze,wave.kamikaze,Kamikaze wave,Wheeeee-hee-hee!,"Shrill, cackling.",mixed
+vo_vince_recap_01,vince,recap,End-of-level recap video (over the airship explosion),"Let's go to the replay! Our contestant lines up the shot... the Zeppelin doesn't see it coming... and... KA-BLOOEY! Absolute textbook demolition, folks!","Sportscaster replay energy; slows down on the build-up, explodes on KA-BLOOEY.",new
+vo_vince_recap_02,vince,recap,End-of-level recap video (over the airship explosion),"Look at that! Ten thousand cubic feet of hot air, and not ONE of them was mine! What a round!","Sportscaster replay energy; slows down on the build-up, explodes on KA-BLOOEY.",new
+vo_vince_level_clear_01,vince,level.clear,Level clear bumper,And THAT's a round! Don't touch that dial!,Upbeat.,new
+vo_vince_level_clear_02,vince,level.clear,Level clear bumper,Still airborne! Mostly!,Upbeat.,new
+vo_vince_run_win_01,vince,run.win,Run won,Congratulations! You now owe us one helicopter.,Triumphant.,mixed
+vo_vince_run_win_02,vince,run.win,Run won,A WINNER! Please collect your prize at the door. The door is also on fire.,Triumphant.,mixed
+vo_vince_run_death_01,vince,run.death,Game over,And that's the show! Tune in next week for another contestant!,Mock sympathy.,new
+vo_vince_run_death_02,vince,run.death,Game over,"Ooh, so close! Well, not really. Next!",Mock sympathy.,new
+vo_vince_best_01,vince,best,New high score,A NEW RECORD! Somebody tell the record!,Big.,new
+vo_vince_continue_01,vince,continue,Continue screen,Another go? The meter's running!,Inviting.,new
+vo_vince_pause_01,vince,pause,Pause,We'll pause for station identification!,Quick aside.,new
+vo_vince_ad_out_01,vince,ad.out,Going to a commercial break,Stay right there! We'll be back after these messages!,Showman.,new
+vo_vince_ad_out_02,vince,ad.out,Going to a commercial break,"Quick word from our sponsors, who are definitely real!",Showman.,new
+vo_vince_ad_in_01,vince,ad.in,Back from the break,And we're BACK!,Burst of energy.,new
+vo_vince_ad_in_02,vince,ad.in,Back from the break,Welcome back to SCRAP HOUR!,Burst of energy.,new
+vo_adguy_ad_spot1_01,adguy,ad.spot1,Commercial: Rustbuster Tonic,"Rustbuster Tonic. For when your joints squeak and your engine weeps. Rustbuster: drink it, or pour it on your gears. We don't judge. Side effects may include sparks, sparkles and spontaneous tap dancing.","Smooth, sincere; last sentence twice as fast.",new
+vo_adguy_ad_spot2_01,adguy,ad.spot2,Commercial: Gnasher Gum,Gnasher Gum. Chew the flavor. Chew the wrapper. Chew the table. Gnasher: the gum that chews back. Not suitable for anyone with teeth.,"Smooth, sincere; fine print fast.",new
+vo_adguy_ad_spot3_01,adguy,ad.spot3,Commercial: Copperworks Mutual,"Copperworks Mutual Insurance. We cover everything. Except fire, explosions, gunships, goblins, weather and Tuesdays. Copperworks Mutual: we're here for you. Mostly.","Warm, reassuring; tiny hesitation on Mostly.",new

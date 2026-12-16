@@ -1,0 +1,170 @@
+{
+ "flow_id": "iOieSs7dKNojn8W2FjTv",
+ "music": [
+  {
+   "file": "mus_title",
+   "session": "p80ZrjopbA8BODMgr0NO",
+   "secs": 60
+  },
+  {
+   "file": "mus_level_copperworks",
+   "session": "L6fQW3PDw4x2jYa7oTyK",
+   "secs": 75
+  },
+  {
+   "file": "mus_level_mosswater",
+   "session": "5yNAD6Wvq1XF00dUtwwx",
+   "secs": 75
+  },
+  {
+   "file": "mus_level_slagspire",
+   "session": "CDrRFzD27uNtxXliN9S2",
+   "secs": 75
+  },
+  {
+   "file": "mus_boss",
+   "session": "M7DsumQRo5KIVThzL0dJ",
+   "secs": 75
+  },
+  {
+   "file": "mus_sky",
+   "session": "zL8Q3UjxFEBxA1fUcqqc",
+   "secs": 60
+  },
+  {
+   "file": "mus_onfoot",
+   "session": "mIaEoD5lLF5xy1e9N3ch",
+   "secs": 60
+  },
+  {
+   "file": "mus_commercial",
+   "session": "wxm0bENNm1zUk5M3KYBD",
+   "secs": 20
+  },
+  {
+   "file": "mus_level_clear",
+   "session": "rImTE37rWP9kWB98Uuq5",
+   "secs": 8
+  },
+  {
+   "file": "mus_game_over",
+   "session": "nKJZhzzyUMtsJpN2q90S",
+   "secs": 8
+  },
+  {
+   "file": "mus_intro_sting",
+   "session": "R75wSLmuVMrguCLxcp6h",
+   "secs": 12
+  }
+ ],
+ "sfx": [
+  {
+   "file": "sfx_pew",
+   "session": "U2mj9gSDlqq1qnLZ4cCP"
+  },
+  {
+   "file": "sfx_clank",
+   "session": "6gujXb96tekca50i3ujp"
+  },
+  {
+   "file": "sfx_boom",
+   "session": "wLDxcRdudBiDByGqGdaX"
+  },
+  {
+   "file": "sfx_boom_big",
+   "session": "uXvBg7PaaGfpIarvOSAG"
+  },
+  {
+   "file": "sfx_thud",
+   "session": "7mxKYVB5aB1iqAjkF0Uc"
+  },
+  {
+   "file": "sfx_warn",
+   "session": "0CwIW4EIxH8Od2JC4Kq0"
+  },
+  {
+   "file": "sfx_whistle",
+   "session": "N08cYyw9N3n9jdboLLk3"
+  },
+  {
+   "file": "sfx_bomb",
+   "session": "22CHGuNvPqLiV1C9jo8v"
+  },
+  {
+   "file": "sfx_pick",
+   "session": "C9gbaRlk56y6uNz8bFHe"
+  },
+  {
+   "file": "sfx_pling",
+   "session": "puztkC7RsqGtVUf1IhQu"
+  },
+  {
+   "file": "sfx_zap",
+   "session": "J8mPwX6J8GvMgtOJ9v00"
+  },
+  {
+   "file": "sfx_vent",
+   "session": "9WjSAqA2OVho0csbE0zC"
+  },
+  {
+   "file": "sfx_hurt",
+   "session": "OuDtgwiMuFxuwPpxEjm2"
+  },
+  {
+   "file": "sfx_rage",
+   "session": "tVToysj2KmyABvYiOFzP"
+  },
+  {
+   "file": "sfx_rotor",
+   "session": "QIJy4JSpWQWTOJAjPW7w"
+  },
+  {
+   "file": "sfx_crowd_cheer",
+   "session": "AAPI1i6kFT6nlM0X4cWy"
+  },
+  {
+   "file": "sfx_crowd_boo",
+   "session": "RGtudbUxBxAFeMkczd6d"
+  },
+  {
+   "file": "sfx_crowd_gasp",
+   "session": "setQIVi5zYhWCRqai4uc"
+  },
+  {
+   "file": "sfx_crowd_chant",
+   "session": "hASRuZBiHWIaqSonq9eD"
+  },
+  {
+   "file": "sfx_buzzer",
+   "session": "6fpui6EbAXNPhrjuSNEo"
+  },
+  {
+   "file": "sfx_ding",
+   "session": "YieG4obn7iyJ27lKzyZg"
+  },
+  {
+   "file": "sfx_channel",
+   "session": "Z7MbpajI4IBlHoqJuTaJ"
+  },
+  {
+   "file": "sfx_shield_up",
+   "session": "5OmY3TFPUfXdWj4r7Aqf"
+  },
+  {
+   "file": "sfx_shield_break",
+   "session": "xBJsJ4Bp02KAPzUu6X1A"
+  },
+  {
+   "file": "sfx_flame",
+   "session": "3AMx3RHtjQsAfcYh4GKJ"
+  },
+  {
+   "file": "sfx_stomp",
+   "session": "e9wLmfE3P2b3vT9sUrlL"
+  },
+  {
+   "file": "sfx_blip",
+   "session": "sRfPHjCeuWGt8SpzjHVH"
+  }
+ ]
+}
