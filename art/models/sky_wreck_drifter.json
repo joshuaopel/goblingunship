@@ -1,0 +1,21 @@
+{
+ "slot": "sky_wreck_drifter",
+ "src": "sky_wreck_drifter.glb",
+ "tris_in": 17844,
+ "verts_in": 13738,
+ "textures": [
+  [
+   "Color_aa786917-25ca-4e97-8b77-69d867238923",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "sky_wreck_drifter"
+ ],
+ "size_units": 7,
+ "bytes": 203028
+}

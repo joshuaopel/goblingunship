@@ -1,0 +1,21 @@
+{
+ "slot": "sky_balloon_buoy",
+ "src": "sky_balloon_buoy.glb",
+ "tris_in": 16066,
+ "verts_in": 10349,
+ "textures": [
+  [
+   "Color_7abfe539-3d56-4d07-8819-fdee3db74621",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2000,
+ "nodes": [
+  "sky_balloon_buoy"
+ ],
+ "size_units": 5,
+ "bytes": 119408
+}

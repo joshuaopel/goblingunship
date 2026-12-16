@@ -1,0 +1,21 @@
+{
+ "slot": "env_vent_stack",
+ "src": "env_vent_stack.glb",
+ "tris_in": 13470,
+ "verts_in": 9148,
+ "textures": [
+  [
+   "Color_598a11c8-78b5-4d19-bc7c-a18ed1ac09a2",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 500,
+ "nodes": [
+  "env_vent_stack"
+ ],
+ "size_units": 3,
+ "bytes": 80736
+}

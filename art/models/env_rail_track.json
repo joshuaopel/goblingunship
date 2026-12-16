@@ -1,0 +1,21 @@
+{
+ "slot": "env_rail_track",
+ "src": "env_rail_track.glb",
+ "tris_in": 11644,
+ "verts_in": 7997,
+ "textures": [
+  [
+   "Color_f51e344e-efb7-4ea9-b390-10108019ad27",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1200,
+ "nodes": [
+  "env_rail_track"
+ ],
+ "size_units": 8,
+ "bytes": 100632
+}

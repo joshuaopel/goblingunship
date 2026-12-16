@@ -1,0 +1,21 @@
+{
+ "slot": "env_floor_hatch",
+ "src": "env_floor_hatch.glb",
+ "tris_in": 8818,
+ "verts_in": 6267,
+ "textures": [
+  [
+   "Color_bd1c5bed-dfb8-4edc-967c-28ce60efcce3",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 800,
+ "nodes": [
+  "env_floor_hatch"
+ ],
+ "size_units": 3,
+ "bytes": 94228
+}

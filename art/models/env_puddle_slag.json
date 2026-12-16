@@ -1,0 +1,21 @@
+{
+ "slot": "env_puddle_slag",
+ "src": "env_puddle_slag.glb",
+ "tris_in": 9462,
+ "verts_in": 6138,
+ "textures": [
+  [
+   "Color_db2dba62-4e02-4291-84cb-9411e6cd38b4",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 800,
+ "nodes": [
+  "env_puddle_slag"
+ ],
+ "size_units": 3,
+ "bytes": 74128
+}

@@ -1,0 +1,21 @@
+{
+ "slot": "env_landing_strip",
+ "src": "env_landing_strip.glb",
+ "tris_in": 14984,
+ "verts_in": 10024,
+ "textures": [
+  [
+   "Color_77896ab5-839c-4162-adb8-31ec334c1e46",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2000,
+ "nodes": [
+  "env_landing_strip"
+ ],
+ "size_units": 10,
+ "bytes": 134964
+}

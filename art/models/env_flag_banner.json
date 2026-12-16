@@ -1,0 +1,21 @@
+{
+ "slot": "env_flag_banner",
+ "src": "env_flag_banner.glb",
+ "tris_in": 13094,
+ "verts_in": 8211,
+ "textures": [
+  [
+   "Color_0d3dfaa8-5b94-4238-a8d3-453c8bd895ca",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1000,
+ "nodes": [
+  "env_flag_banner"
+ ],
+ "size_units": 4,
+ "bytes": 82976
+}

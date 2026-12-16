@@ -1,0 +1,21 @@
+{
+ "slot": "sky_floating_island",
+ "src": "sky_floating_island.glb",
+ "tris_in": 19596,
+ "verts_in": 13022,
+ "textures": [
+  [
+   "Color_42e08281-99f0-4d3a-ba26-60c7a1d3bc17",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 4000,
+ "nodes": [
+  "sky_floating_island"
+ ],
+ "size_units": 10,
+ "bytes": 202372
+}

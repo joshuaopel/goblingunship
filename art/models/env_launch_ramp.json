@@ -1,0 +1,21 @@
+{
+ "slot": "env_launch_ramp",
+ "src": "env_launch_ramp.glb",
+ "tris_in": 14946,
+ "verts_in": 10004,
+ "textures": [
+  [
+   "Color_0474ce1e-bd07-43a6-85cf-9d5dc06d6b26",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2500,
+ "nodes": [
+  "env_launch_ramp"
+ ],
+ "size_units": 8,
+ "bytes": 148384
+}

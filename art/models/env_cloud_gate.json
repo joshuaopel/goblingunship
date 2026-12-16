@@ -1,0 +1,21 @@
+{
+ "slot": "env_cloud_gate",
+ "src": "env_cloud_gate.glb",
+ "tris_in": 17770,
+ "verts_in": 11708,
+ "textures": [
+  [
+   "Color_88a521b8-dc3f-4d20-8496-16526a6ffe59",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2998,
+ "nodes": [
+  "env_cloud_gate"
+ ],
+ "size_units": 9,
+ "bytes": 165932
+}

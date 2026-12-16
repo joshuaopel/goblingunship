@@ -1,0 +1,21 @@
+{
+ "slot": "env_pipe_corner",
+ "src": "env_pipe_corner.glb",
+ "tris_in": 15698,
+ "verts_in": 9876,
+ "textures": [
+  [
+   "Color_2931ab09-0323-43d6-9568-7d2952242930",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1500,
+ "nodes": [
+  "env_pipe_corner"
+ ],
+ "size_units": 3,
+ "bytes": 112256
+}

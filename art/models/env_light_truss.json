@@ -1,0 +1,21 @@
+{
+ "slot": "env_light_truss",
+ "src": "env_light_truss.glb",
+ "tris_in": 16974,
+ "verts_in": 13715,
+ "textures": [
+  [
+   "Color_67870010-2ac7-44c6-a5e3-d0e50d9c20a3",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "env_light_truss"
+ ],
+ "size_units": 9,
+ "bytes": 204876
+}

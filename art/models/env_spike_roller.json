@@ -1,0 +1,21 @@
+{
+ "slot": "env_spike_roller",
+ "src": "env_spike_roller.glb",
+ "tris_in": 17644,
+ "verts_in": 11702,
+ "textures": [
+  [
+   "Color_a9fbea58-5fb8-4b79-b97a-c6705f2f7d8f",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2000,
+ "nodes": [
+  "env_spike_roller"
+ ],
+ "size_units": 3,
+ "bytes": 129772
+}

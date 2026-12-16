@@ -1,0 +1,21 @@
+{
+ "slot": "env_manhole_steam",
+ "src": "env_manhole_steam.glb",
+ "tris_in": 9890,
+ "verts_in": 9587,
+ "textures": [
+  [
+   "Color_5103b1af-4fb1-47f5-ab35-6c19c6992b3b",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2164,
+ "nodes": [
+  "env_manhole_steam"
+ ],
+ "size_units": 2,
+ "bytes": 165464
+}

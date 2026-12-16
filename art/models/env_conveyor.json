@@ -1,0 +1,21 @@
+{
+ "slot": "env_conveyor",
+ "src": "env_conveyor.glb",
+ "tris_in": 15042,
+ "verts_in": 11082,
+ "textures": [
+  [
+   "Color_6272b77b-deb8-4fbc-af89-59e4b913962c",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2000,
+ "nodes": [
+  "env_conveyor"
+ ],
+ "size_units": 8,
+ "bytes": 152244
+}

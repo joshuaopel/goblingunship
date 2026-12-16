@@ -1,0 +1,21 @@
+{
+ "slot": "env_catwalk_bridge",
+ "src": "env_catwalk_bridge.glb",
+ "tris_in": 19152,
+ "verts_in": 15192,
+ "textures": [
+  [
+   "Color_b89913c9-9202-4268-b02d-097469ea167b",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3998,
+ "nodes": [
+  "env_catwalk_bridge"
+ ],
+ "size_units": 30,
+ "bytes": 249364
+}

@@ -1,0 +1,21 @@
+{
+ "slot": "env_stepped_terrace",
+ "src": "env_stepped_terrace.glb",
+ "tris_in": 14626,
+ "verts_in": 9871,
+ "textures": [
+  [
+   "Color_381f7e34-3d28-4518-8db0-3623a02f7ecf",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2500,
+ "nodes": [
+  "env_stepped_terrace"
+ ],
+ "size_units": 8,
+ "bytes": 138724
+}

@@ -1,0 +1,21 @@
+{
+ "slot": "env_cargo_pallet",
+ "src": "env_cargo_pallet.glb",
+ "tris_in": 12710,
+ "verts_in": 10764,
+ "textures": [
+  [
+   "Color_6c7ab623-6e08-48b5-9862-ecfaeb0cee75",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1500,
+ "nodes": [
+  "env_cargo_pallet"
+ ],
+ "size_units": 2.5,
+ "bytes": 147048
+}

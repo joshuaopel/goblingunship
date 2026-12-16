@@ -1,0 +1,21 @@
+{
+ "slot": "env_cable_spool",
+ "src": "env_cable_spool.glb",
+ "tris_in": 13732,
+ "verts_in": 9029,
+ "textures": [
+  [
+   "Color_151ed792-3328-44a5-96e8-e735c9a2f74c",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 1500,
+ "nodes": [
+  "env_cable_spool"
+ ],
+ "size_units": 2.5,
+ "bytes": 115100
+}

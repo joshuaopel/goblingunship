@@ -1,0 +1,21 @@
+{
+ "slot": "sky_rock_spire",
+ "src": "sky_rock_spire.glb",
+ "tris_in": 13910,
+ "verts_in": 8783,
+ "textures": [
+  [
+   "Color_42c9f092-9cbd-464f-a0d0-fad6149bf004",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2500,
+ "nodes": [
+  "sky_rock_spire"
+ ],
+ "size_units": 10,
+ "bytes": 122260
+}

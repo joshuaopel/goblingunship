@@ -48,7 +48,24 @@
   "env_jumbotron": "env_jumbotron.glb.json",
   "env_crusher_press": "env_crusher_press.glb.json",
   "env_flame_jet": "env_flame_jet.glb.json",
-  "env_barrel_hazard": "env_barrel_hazard.glb.json"
+  "env_barrel_hazard": "env_barrel_hazard.glb.json",
+  "env_pipe_run": "env_pipe_run.glb.json",
+  "env_vent_stack": "env_vent_stack.glb.json",
+  "env_cable_spool": "env_cable_spool.glb.json",
+  "env_lamp_post": "env_lamp_post.glb.json",
+  "env_manhole_steam": "env_manhole_steam.glb.json",
+  "env_rail_track": "env_rail_track.glb.json",
+  "env_floor_hatch": "env_floor_hatch.glb.json",
+  "env_cargo_pallet": "env_cargo_pallet.glb.json",
+  "env_puddle_slag": "env_puddle_slag.glb.json",
+  "env_stepped_terrace": "env_stepped_terrace.glb.json",
+  "env_scaffold_tower": "env_scaffold_tower.glb.json",
+  "env_catwalk_bridge": "env_catwalk_bridge.glb.json",
+  "sky_floating_island": "sky_floating_island.glb.json",
+  "sky_balloon_buoy": "sky_balloon_buoy.glb.json",
+  "sky_rock_spire": "sky_rock_spire.glb.json",
+  "sky_mooring_mast": "sky_mooring_mast.glb.json",
+  "sky_wreck_drifter": "sky_wreck_drifter.glb.json"
  },
  "note": "*.glb.json = a GLB packed as base64 (artifact hosting cannot serve .glb). Plain .glb paths also work when self-hosting."
 }

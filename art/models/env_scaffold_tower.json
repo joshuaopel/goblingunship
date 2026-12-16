@@ -1,0 +1,21 @@
+{
+ "slot": "env_scaffold_tower",
+ "src": "env_scaffold_tower.glb",
+ "tris_in": 16488,
+ "verts_in": 12306,
+ "textures": [
+  [
+   "Color_d0bcffa5-969c-423d-9e50-9268fb8bde0d",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 3000,
+ "nodes": [
+  "env_scaffold_tower"
+ ],
+ "size_units": 8,
+ "bytes": 180460
+}

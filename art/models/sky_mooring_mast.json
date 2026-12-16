@@ -1,0 +1,21 @@
+{
+ "slot": "sky_mooring_mast",
+ "src": "sky_mooring_mast.glb",
+ "tris_in": 17464,
+ "verts_in": 11897,
+ "textures": [
+  [
+   "Color_c24f84ac-161b-4f6d-a758-298423c5264a",
+   [
+    512,
+    512
+   ]
+  ]
+ ],
+ "tris_out": 2500,
+ "nodes": [
+  "sky_mooring_mast"
+ ],
+ "size_units": 9,
+ "bytes": 148036
+}
