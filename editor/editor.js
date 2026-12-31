@@ -82,14 +82,14 @@ const SKYI=()=>DECK_Y+.6;
 const showSky=()=>E.layer==='sky'||E.layer==='both'||(E.layer==='auto'&&altAt(E.focusP)>.5);
 const groundY=()=>E.layer==='sky'||(E.layer==='auto'&&altAt(E.focusP)>.5)?SKYI():0;
 E.render=function(){if(!view||!E.active)return;const w=view.clientWidth,hh=view.clientHeight;if(!w||!hh)return;const key=w+'x'+hh;
- if(key!==lastSize){lastSize=key;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(w,hh,false);ecam.aspect=w/hh;ecam.updateProjectionMatrix();}
+ if(key!==lastSize){lastSize=key;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(w,hh,false);{const pr=renderer.getPixelRatio();gfxSize(Math.round(w*pr),Math.round(hh*pr));}ecam.aspect=w/hh;ecam.updateProjectionMatrix();}
  const C=E.cam,T=new THREE.Vector3(C.tx,groundY(),-E.focusP),cp=Math.cos(C.pitch);ecam.position.set(T.x+Math.sin(C.yaw)*cp*C.dist,T.y+Math.sin(C.pitch)*C.dist,T.z+Math.cos(C.yaw)*cp*C.dist);ecam.lookAt(T);
  camP=E.focusP;try{winTick();standTick();}catch(e){}
  const sky=showSky();if(stageG)stageG.visible=E.layer!=='sky';if(skyG){skyG.visible=sky;if(sky)skyFloor.position.set(0,DECK_Y-.6,-E.focusP);}
  for(const k of pickups)if(k.m)k.m.visible=k.alt?sky:E.layer!=='sky';
  if(overlay){overlay.visible=E.icons||E.grid;for(const o of overlay.children){if(o.userData.grid)o.visible=E.grid;else if(o.userData.layer==='sky')o.visible=E.icons&&sky;else if(o.userData.layer==='ground')o.visible=E.icons&&E.layer!=='sky';}
   if(E.ghost)E.ghost.visible=!!E.placing;const s=overlay.userData.selRing;if(s)s.material.opacity=.55+.35*Math.sin(performance.now()/180);}
- const fog=scene.fog;scene.fog=null;renderer.setRenderTarget(null);renderer.render(scene,ecam);scene.fog=fog;
+ const fog=scene.fog;scene.fog=null;present(ecam,{tilt:false,crt:false});scene.fog=fog;
  const vi=$e('.vinfo',root);if(vi){const i=secAt(E.L,E.focusP),c=E.L.chunks[i];vi.textContent=`p ${E.focusP.toFixed(1)}  ·  section #${i} ${c?ROLES[c.role]?.[0]||c.role:''}  ·  ${E.layer==='auto'?(sky?'sky':'ground'):E.layer} layer${E.cursor?`  ·  cursor x ${E.cursor.x.toFixed(1)} p ${E.cursor.p.toFixed(1)}`:''}`;}};
 const TEX={};
 function glyphTex(g,bg,ring){const k=g+bg+ring;if(TEX[k])return TEX[k];const cv=document.createElement('canvas');cv.width=cv.height=72;const x=cv.getContext('2d');
@@ -539,7 +539,7 @@ function stopUsing(){try{localStorage.removeItem('gg_level_play');}catch(e){}E.p
 
 /* ---------- play mode ---------- */
 function play(fromP=0){if(E.playing)return;validate();if(E.msgs.some(m=>m.k==='e'))note('Playing with errors — see the Console','w');
- const L=clone(E.L);E.playing=true;E.active=false;root.classList.remove('on');document.body.classList.remove('editing');restoreCanvas();setCustomLevel(L);$e('#edStop').classList.add('on');
+ if(overlay)overlay.visible=false;if(E.ghost)E.ghost.visible=false;const L=clone(E.L);E.playing=true;E.active=false;root.classList.remove('on');document.body.classList.remove('editing');restoreCanvas();setCustomLevel(L);$e('#edStop').classList.add('on');
  state='title';resize();const io=introOK;introOK=false;startRun(runSeed||1);introOK=io;try{go();}catch(e){console.error(e);}
  if(fromP>1){const p=clamp(fromP,8,arenaP-2);camP=p;pl.p=p-D+7;for(const e of encs)if(e.trig<pl.p+2)e.done=true;for(const ev of plan.events||[]){const ep=ev.trigger&&ev.trigger.type==='at'?+ev.trigger.p:ev.trigger&&ev.trigger.type==='section'?plan.chunks[ev.trigger.section|0].s0+(+ev.trigger.y||0):null;if(ep!=null&&ep<pl.p)EV.fired.add(ev.id);}
   pl.altP=-1e9;}
